@@ -8474,15 +8474,76 @@ _GFM_DELIMITER_ROW_RE = _re.compile(
     r"^\s{0,3}\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$")
 
 
+# A line that opens a heading, a blockquote or a list item (any indent:
+# fail-closed) starts its own block, so it is never a GFM table header or row
+# (OVN-1128-M2b: `- Alder Haulage [S1] |` + `|---|` escaped R3 as a "table").
+_GFM_BLOCK_START_RE = _re.compile(r"^\s*(?:#{1,6}(?:\s|$)|>)")
+_LEADING_WS_RE = _re.compile(r"^\s*")
+
+
+def _opens_non_table_block(line: str) -> bool:
+    """True iff *line* opens a heading, blockquote or list item. Pure."""
+    return bool(_GFM_BLOCK_START_RE.match(line) or _LIST_ITEM_RE.match(line))
+
+
+def _gfm_cell_count(line: str) -> int:
+    """Cells of a table line split on `|` after trimming outer pipes. Pure."""
+    return len(line.strip().strip("|").split("|"))
+
+
+def _paragraph_opens_in_list_or_quote(lines: list[str], i: int,
+                                      in_fence: list[bool]) -> bool:
+    """True iff the non-blank lines directly above line *i* (the paragraph a
+    header line would continue) include a list item or blockquote line, so
+    line *i* may be a lazy continuation inside that container. Climbing stops
+    at a blank line, a heading or a fenced line. Pure."""
+    for k in range(i - 1, -1, -1):
+        line = lines[k]
+        if not line.strip() or in_fence[k] or _MARKDOWN_HEADING_RE.match(line):
+            return False
+        if _opens_non_table_block(line):
+            return True
+    return False
+
+
+def _is_gfm_table_start(lines: list[str], i: int, in_fence: list[bool]) -> bool:
+    """True iff lines *i*, *i+1* are a GFM table header + delimiter row.
+
+    Fail-closed beyond GFM (each refusal only keeps a line in R3 scope): the
+    header must not open a heading/blockquote/list item, must not hold an
+    escaped pipe (its real cell count differs from the naive split), must have
+    the delimiter row's exact indentation (an indented header over an
+    unindented delimiter is a list-item paragraph plus a lazy line, not a
+    table), and must not continue a paragraph that opened in a list item or
+    blockquote. Pure."""
+    header, delimiter = lines[i], lines[i + 1]
+    return (not in_fence[i] and not in_fence[i + 1]
+            and "|" in header and "|" in delimiter
+            and "\\|" not in header
+            and not _opens_non_table_block(header)
+            and not _opens_non_table_block(delimiter)
+            and bool(_GFM_DELIMITER_ROW_RE.match(delimiter))
+            and _LEADING_WS_RE.match(header).group()
+            == _LEADING_WS_RE.match(delimiter).group()
+            and _gfm_cell_count(header) == _gfm_cell_count(delimiter)
+            and not _paragraph_opens_in_list_or_quote(lines, i, in_fence))
+
+
 def _gfm_table_line_flags(lines: list[str]) -> list[bool]:
     """Per line: True iff it is a row of a GFM table the renderer would draw —
     a header line containing `|`, immediately followed by a delimiter row
-    (`|---|---|`) with the same cell count, then each following non-blank line
-    containing `|`. Lines inside a fenced code block are never table rows.
+    (`|---|---|`) with the same cell count (`_is_gfm_table_start`), then each
+    following non-blank line containing `|` until a line that opens a heading,
+    blockquote or list item. Lines inside a fenced code block are never table
+    rows. A heading, blockquote or list-item line is never a header or row.
 
     CEILING: line-level GFM only; a table nested in a list item or blockquote
     (prefixed lines) is not recognised, so its cells fall INTO R3 scope
-    (refusal-side). Upgrade path: the R1 render step's real table nodes.
+    (refusal-side), and a real table whose header holds an escaped pipe
+    (`a \\| b | c`) or whose header and delimiter are indented differently is
+    refused the exemption (refusal-side). A real table indented 0-3 spaces
+    under a list item IS recognised and its cells are exempt (D-144 sibling).
+    Upgrade path: the R1 render step's real table nodes.
 
     Pure function.
     """
@@ -8500,16 +8561,11 @@ def _gfm_table_line_flags(lines: list[str]) -> list[bool]:
     flags = [False] * len(lines)
     i = 0
     while i + 1 < len(lines):
-        header, delimiter = lines[i], lines[i + 1]
-        if (not in_fence[i] and not in_fence[i + 1]
-                and "|" in header and "|" in delimiter
-                and _GFM_DELIMITER_ROW_RE.match(delimiter)
-                and len(header.strip().strip("|").split("|"))
-                == len(delimiter.strip().strip("|").split("|"))):
+        if _is_gfm_table_start(lines, i, in_fence):
             flags[i] = flags[i + 1] = True
             j = i + 2
             while j < len(lines) and not in_fence[j] and "|" in lines[j] \
-                    and lines[j].strip():
+                    and lines[j].strip() and not _opens_non_table_block(lines[j]):
                 flags[j] = True
                 j += 1
             i = j
