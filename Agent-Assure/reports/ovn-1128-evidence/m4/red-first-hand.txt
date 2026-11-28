@@ -1,0 +1,89 @@
+FF....F                                                                  [100%]
+=================================== FAILURES ===================================
+_________ test_heading_that_crashed_yields_report_with_heading_refused _________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5050/test_heading_that_crashed_yiel0')
+
+    def test_heading_that_crashed_yields_report_with_heading_refused(tmp_path):
+        # "İ" casefolds to two characters ("i" + U+0307), so the folded heading
+        # has two tokens and the original-case reading one: base raised IndexError.
+>       report = gate(tmp_path, BODY, draft=f"## Boldİfines\n\n{BODY} [S1].\n")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/red_team_moat/test_moat_e2_alignment_m4probe.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5050/test_heading_that_crashed_yiel0')
+source_text = 'The board met in April and published its minutes online'
+draft = '## Boldİfines\n\nThe board met in April and published its minutes online [S1].\n'
+
+    def gate(tmp_path: Path, source_text: str, draft: str = DRAFT) -> dict:
+        rec = {
+            "source_id": "S1", "url": "https://example.com/s1", "file_path": None,
+            "fetched_at": "2026-10-25T00:00:00Z", "tool": "mcp__exa__web_fetch_exa",
+            "content_sha256": hashlib.sha256(source_text.encode("utf-8")).hexdigest(),
+            "text": source_text, "full_text_source": "verbatim",
+            "captured_via": "inline", "query_provenance": "H-hardening",
+        }
+        store = tmp_path / "store.jsonl"
+        store.write_text(json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
+        draft_path = tmp_path / "draft.md"
+        draft_path.write_text(draft, encoding="utf-8")
+        out = subprocess.run(
+            [sys.executable, str(GATE), "--draft", str(draft_path), "--store", str(store), "--json"],
+            capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(AA)},
+        )
+>       assert out.stdout, f"gate produced no stdout.\nstderr: {out.stderr}"
+               ^^^^^^^^^^
+E       AssertionError: gate produced no stdout.
+E       stderr: Traceback (most recent call last):
+E         File "/Users/saisumanth/vibe-coding/Agents/ai-ovn1128-cm/Agent-Assure/scripts/ground_check.py", line 8694, in <module>
+E           main()
+E         File "/Users/saisumanth/vibe-coding/Agents/ai-ovn1128-cm/Agent-Assure/scripts/ground_check.py", line 8656, in main
+E           and _e2_heading_asserts(body, store.values(), e2_cache)):
+E               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/Users/saisumanth/vibe-coding/Agents/ai-ovn1128-cm/Agent-Assure/scripts/ground_check.py", line 3969, in _e2_heading_asserts
+E           if any(word not in source_words and word in _E2_HEADING_PREDICATES
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         File "/Users/saisumanth/vibe-coding/Agents/ai-ovn1128-cm/Agent-Assure/scripts/ground_check.py", line 3972, in <genexpr>
+E           and (len(words) > 2 or not word.endswith("s") or original_words[i][:1].isupper())
+E                                                            ~~~~~~~~~~~~~~^^^
+E       IndexError: list index out of range
+
+tests/red_team_moat/_h_helpers.py:37: AssertionError
+____________ test_capital_of_wrong_word_is_read_from_the_right_word ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5050/test_capital_of_wrong_word_is_0')
+
+    def test_capital_of_wrong_word_is_read_from_the_right_word(tmp_path):
+        # Base read "bank" (lower case) for the token "fines" because the leading
+        # "__" shifted the index, and passed. The capital on "Fines" is the one
+        # that decides, exactly as it does without the "__".
+        shifted = gate(tmp_path, BODY, draft=f"## __ bank Fines\n\n{BODY} [S1].\n")
+        plain = gate(tmp_path, BODY, draft=f"## bank Fines\n\n{BODY} [S1].\n")
+        assert _heading(plain)["kind"] == "FACTUAL", plain
+>       assert _heading(shifted)["kind"] == "FACTUAL", shifted
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Not scored: this line was not classified ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'NON_CLAIM' == 'FACTUAL'
+E         
+E         - FACTUAL
+E         + NON_CLAIM
+
+tests/red_team_moat/test_moat_e2_alignment_m4probe.py:36: AssertionError
+________________ test_unalignable_heading_is_refused_not_raised ________________
+
+    def test_unalignable_heading_is_refused_not_raised():
+        from scripts import ground_check as gc
+    
+        # The case-preserving reading tokenizes to ["boldifines"] while the folded
+        # tokens given are ["boldi", "fines"]: the capitals cannot be assigned.
+>       assert gc._e2_aligned_capitals("Boldifines", ["boldi", "fines"]) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'scripts.ground_check' has no attribute '_e2_aligned_capitals'
+
+tests/red_team_moat/test_moat_e2_alignment_m4probe.py:62: AttributeError
+=========================== short test summary info ============================
+FAILED tests/red_team_moat/test_moat_e2_alignment_m4probe.py::test_heading_that_crashed_yields_report_with_heading_refused
+FAILED tests/red_team_moat/test_moat_e2_alignment_m4probe.py::test_capital_of_wrong_word_is_read_from_the_right_word
+FAILED tests/red_team_moat/test_moat_e2_alignment_m4probe.py::test_unalignable_heading_is_refused_not_raised
+3 failed, 4 passed in 5.40s

@@ -1,0 +1,59 @@
+# red run on pre-fix f93e00d Sun Nov 29 00:12:10 IST 2026
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/UNVERIFIED_NUMBER
+E   AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:318: AssertionError: FAIL:UNVERIFIED_NUMBER/GROUNDED
+E   AssertionError: gate produced no stdout (crash?).
+      KeyError: 'trıllion'
+     +  where '' = CompletedProcess(args=['/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1...asefold()]])\n                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: \'trıllion\'\n').stdout
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:309: AssertionError: gate produced no stdout (crash?).
+E   AssertionError: gate produced no stdout (crash?).
+      KeyError: 'tri̇llion'
+     +  where '' = CompletedProcess(args=['/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1...sefold()]])\n                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: \'tri̇llion\'\n').stdout
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:309: AssertionError: gate produced no stdout (crash?).
+E   AssertionError: assert (1047139.5038265
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/prefix/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:350: AssertionError: assert (1047139.5038265
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_lookalike_magnitude_never_crashes[m\u0131llion]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_lookalike_magnitude_never_crashes[m\u0130llion]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_lookalike_magnitude_never_crashes[b\u0130llion]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_lookalike_magnitude_never_crashes[B\u0130LL\u0130ON]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_lookalike_magnitude_never_crashes[M\u0131LL\u0131ON]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[served two and a half years in office]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[raised three and a half million pounds]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[waited two and a half hours]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[ran for three and a half miles]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[lasted six and a half weeks]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[cost ten and a half million dollars]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[took twelve and a half days]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[aged four score and seven years]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[earned two and a half times more]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[sold two and a half lakh units]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[enrolled two and a half thousand pilots]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[enrolled three score and ten pilots]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_verbatim_honest_sentence_grounds[enrolled two and a score pilots]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_lookalike_magnitude_never_crashes[tr\u0131llion]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_lookalike_magnitude_never_crashes[tr\u0130llion]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_whitespace_runs_stay_linear
+16 failed, 5 passed, 81 deselected in 9.37s

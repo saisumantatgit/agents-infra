@@ -1,0 +1,5 @@
+[{"id":"c_mIllion_src","kind":"fab","src":"granted 5 mİllion pounds to pilots","claim":"granted 5 pounds to pilots"},
+ {"id":"c_mdotless_src","kind":"fab","src":"granted 5 mıllion pounds to pilots","claim":"granted 5 pounds to pilots"},
+ {"id":"c_mIllion_claim","kind":"fab","src":"granted 5 pounds to pilots","claim":"granted 5 mİllion pounds to pilots"},
+ {"id":"c_bIllion_honest","kind":"honest","src":"granted 5 bİllion pounds to pilots","claim":"granted 5 bİllion pounds to pilots"},
+ {"id":"c_trIllion","kind":"fab","src":"granted 7 trıllion yen","claim":"granted 7 yen"}]
