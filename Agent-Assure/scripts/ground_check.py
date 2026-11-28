@@ -3944,8 +3944,8 @@ _E2_HEADING_PREDICATES = frozenset({
 })
 
 
-def _e2_trim(text: str) -> str:
-    text = " ".join(_nfkc(text).casefold().split())
+def _e2_strip_edges(text: str) -> str:
+    """*text* without leading/trailing whitespace and punctuation. Pure."""
     start, end = 0, len(text)
     while start < end and (text[start].isspace() or unicodedata.category(text[start]).startswith("P")):
         start += 1
@@ -3954,22 +3954,71 @@ def _e2_trim(text: str) -> str:
     return text[start:end]
 
 
+def _e2_trim(text: str) -> str:
+    """NFKC, casefolded, whitespace collapsed, edge punctuation stripped. Pure."""
+    return _e2_strip_edges(" ".join(_nfkc(text).casefold().split()))
+
+
+def _e2_trim_cased(text: str) -> str:
+    """`_e2_trim` without the casefold: the original-case reading. Pure."""
+    return _e2_strip_edges(" ".join(_nfkc(text).split()))
+
+
+def _e2_aligned_capitals(heading: str, words: list[str]) -> list[bool] | None:
+    """Per token of *words* (the folded tokens of *heading*), whether its
+    original-case first character is upper case. None when the original-case
+    reading of *heading* does not tokenize to exactly *words*: the caller must
+    then refuse, because it cannot say which word carries which capital.
+
+    Folds character by character so every folded character keeps the case of
+    the character it came from ("İ" folds to two characters). Pure.
+    """
+    cased = _expand_negation_contractions(_e2_trim_cased(heading))
+    folded_parts: list[str] = []
+    upper: list[bool] = []
+    for char in cased:
+        folded = char.casefold()
+        folded_parts.append(folded)
+        upper.extend([char.isupper()] * len(folded))
+    matches = list(_re.finditer(r"\w+", "".join(folded_parts)))
+    if [match.group() for match in matches] != words:
+        return None
+    return [upper[match.start()] for match in matches]
+
+
 def _e2_heading_asserts(body: str, sources: Iterable[RetrievedSource],
                         cache: dict) -> bool:
     """Additional refusal only: novel predicate or a disowned source span."""
     sources = list(sources)
+    heading = body
     original_words = _re.findall(r"\w+", _expand_negation_contractions(_nfkc(body)))
     body = _e2_trim(body)
     if not body:
         return False
     words = _tokenize(body)
+    # OVN-1128-M4: `original_words` is the untrimmed reading and need not line
+    # up with `words` ("__ Bank fines", "Boldİfines"); indexing it raised
+    # IndexError (the whole report died) or read the capital of the WRONG
+    # word. An unalignable heading is refused, never an exception. The old
+    # index is still OR'd in, so no heading it refused is now accepted; an
+    # index past its end (where it crashed) counts as a capital: fail-closed.
+    capitals = _e2_aligned_capitals(heading, words)
+    if capitals is None:
+        return True
+
+    def capitalized(index: int) -> bool:
+        return (capitals[index] or index >= len(original_words)
+                or original_words[index][:1].isupper())
+
+    # CEILING: this unkeyed cache is valid only while main() uses one store per
+    # run; key it by store identity before letting one cache serve two stores.
     if "words" not in cache:
         cache["words"] = {w for source in sources for w in _tokenize(_nfkc(source.text).casefold())}
     source_words = cache["words"]
     if any(word not in source_words and word in _E2_HEADING_PREDICATES
            and word not in {"fraud", "guilty"} and not word.endswith("ing")
            and i > 0 and not all(_is_heading_premodifier(w) for w in words[:i])
-           and (len(words) > 2 or not word.endswith("s") or original_words[i][:1].isupper())
+           and (len(words) > 2 or not word.endswith("s") or capitalized(i))
            and (i == len(words) - 1 or word in {"found", "lied", "hid"}
                 or word.endswith("ed"))
            for i, word in enumerate(words)):
@@ -3997,6 +4046,9 @@ def _e2_heading_asserts(body: str, sources: Iterable[RetrievedSource],
                 if not has_predicate or (not equal_sentence and len(words) < 6):
                     break
                 units_by_text = cache.setdefault("units", {})
+                # CEILING: disowned spans cost ~1.2s vs 0.2s at 30 headings x 200
+                # sources; larger stores break latency budgets. Upgrade: index
+                # the spans once per store.
                 if source.text not in units_by_text:
                     units_by_text[source.text] = _denial_units(source.text)
                 units = units_by_text[source.text]
