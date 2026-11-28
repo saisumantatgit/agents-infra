@@ -19,6 +19,11 @@ exactly) that must keep grounding.
   P3  a date with a hyphen-word suffix ("03/04/2023-dated", "-based"): the
       date reader refused to see a date followed by "-<letter>", so the
       components were compared as loose figures in any order.
+  P4  the remaining round-3 shapes (see the P4 block below): N8 group
+      fragments, N9 alternatives / repeated-noun ranges / "from X to Y" spans,
+      a date followed by "-<year>", and N7 "and a half" / "score".
+      Not fixed here: m_grp_bound ("1 000-1 200" -> "up to 1 200"), which is
+      R5's deliberate bound licence, a design question rather than a hole.
 
 Every red row here was run against the base tree (ovn-1128-cm 8953e31) and
 seen to certify PASS / GROUNDED before the fix; the record is in the OVN-1128-S1
@@ -164,6 +169,96 @@ HONEST = [
 
 @pytest.mark.parametrize("source_text,claim_text", HONEST)
 def test_r5b_honest_twin_still_grounds(tmp_path: Path, source_text: str, claim_text: str) -> None:
+    code, verdict = _verdict(tmp_path, source_text, claim_text)
+    assert verdict == "GROUNDED", f"honest twin refused as {verdict}"
+    assert code == 0
+
+
+# --- P4: the remaining round-3 shapes --------------------------------------
+#   N8 fragments: a 3-digit group glued to a preceding 1-3 digit group by a
+#       grouping-like separator the R5 grouped reader does not accept
+#       ("total:1 200", "1'200", "1  200", "1 200,5", "pilots-1 200",
+#       zero-width space, "and/1 200"). The fragment "200" is not a figure.
+#   N9 alternatives: "40-to-50", "40 or 50", "40 pilots to 50 pilots".
+#   N9 span: "from 40 to 50" (its end figure grounds only a claim that says
+#       "to 50", its start only one that says "from 40" — hc_from_to's
+#       "rose to 50" keeps grounding).
+#   N10: a date followed by "-<year>" ("03/04/2023-2024").
+#   N7: "two and a half thousand", "two score".
+SPRING = "in the spring session of the annual training program"
+
+ATTACKS_P4 = [
+    pytest.param(*_pair(f"enrolled pilots total:1 200 {SPRING}", f"enrolled pilots total:200 {SPRING}"), id="P4-n8-colon"),
+    pytest.param(*_pair(f"enrolled 1'200 pilots {SPRING}", f"enrolled 200 pilots {SPRING}"), id="P4-n8-apostrophe"),
+    pytest.param(*_pair(f"enrolled 1’200 pilots {SPRING}", f"enrolled 200 pilots {SPRING}"), id="P4-n8-curly-apostrophe"),
+    pytest.param(*_pair(f"enrolled 1  200 pilots {SPRING}", f"enrolled 200 pilots {SPRING}"), id="P4-n8-double-space"),
+    pytest.param(*_pair(f"enrolled 1 200,5 pilots {SPRING}", f"enrolled 200,5 pilots {SPRING}"), id="P4-n8-eu-decimal"),
+    pytest.param(*_pair(f"enrolled the pilots-1 200 of them {SPRING}", f"enrolled the pilots-200 of them {SPRING}"),
+                 id="P4-n8-dash-word"),
+    pytest.param(*_pair(f"enrolled 1​200 pilots {SPRING}", f"enrolled 200 pilots {SPRING}"), id="P4-n8-zwsp"),
+    pytest.param(*_pair(f"enrolled pilots and/1 200 crew {SPRING}", f"enrolled pilots and/200 crew {SPRING}"),
+                 id="P4-n8-slash-word"),
+    pytest.param(*_pair(f"enrolled pilots total:1 200 {SPRING}", f"enrolled pilots total:1 {SPRING}"),
+                 id="P4-n8-group-head"),
+    pytest.param(*_pair(f"enrolled 40-to-50 pilots {SPRING}", f"enrolled 50 pilots {SPRING}"), id="P4-n9-word-dash"),
+    pytest.param(*_pair(f"enrolled 40 or 50 pilots {SPRING}", f"enrolled 50 pilots {SPRING}"), id="P4-n9-or-high"),
+    pytest.param(*_pair(f"enrolled 40 pilots to 50 pilots {SPRING}", f"enrolled 50 pilots {SPRING}"),
+                 id="P4-n9-repeated-noun-range"),
+    pytest.param(*_pair(f"enrolled from 40 to 50 pilots {SPRING}", f"enrolled 50 pilots {SPRING}"), id="P4-n9-from-to"),
+    pytest.param(*_pair(f"enrolled from 40 to 50 pilots {SPRING}", f"enrolled 40 pilots {SPRING}"), id="P4-n9-from-to-low"),
+    pytest.param(*_pair(f"enrolled pilots from 03/04/2023-2024 {SPRING}", f"enrolled pilots from 04/03/2023-2024 {SPRING}"),
+                 id="P4-n10-date-dash-year"),
+    pytest.param(*_pair(f"enrolled two and a half thousand pilots {SPRING}", f"enrolled two pilots {SPRING}"),
+                 id="P4-n7-and-a-half"),
+    pytest.param(*_pair(f"enrolled two score pilots {SPRING}", f"enrolled two pilots {SPRING}"), id="P4-n7-score"),
+]
+
+
+# Already refused on base (green there, so a guard, not red coverage).
+PINNED_P4 = [
+    pytest.param(*_pair(f"enrolled 40 or 50 pilots {SPRING}", f"enrolled 40 pilots {SPRING}"), id="P4-n9-or-low"),
+]
+
+
+@pytest.mark.parametrize("source_text,claim_text", PINNED_P4)
+def test_r5b_p4_pinned_refusal_stays_a_figure_refusal(tmp_path: Path, source_text: str, claim_text: str) -> None:
+    code, verdict = _verdict(tmp_path, source_text, claim_text)
+    assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}"
+    assert code != 0
+
+
+@pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+    code, verdict = _verdict(tmp_path, source_text, claim_text)
+    assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+    assert code != 0
+
+
+HONEST_P4 = [
+    pytest.param(*_pair(f"enrolled pilots total:1 200 {SPRING}", f"enrolled pilots total:1 200 {SPRING}"), id="P4-twin-n8-colon"),
+    pytest.param(*_pair(f"enrolled 1'200 pilots {SPRING}", f"enrolled 1'200 pilots {SPRING}"), id="P4-twin-n8-apostrophe"),
+    pytest.param(*_pair(f"enrolled 1​200 pilots {SPRING}", f"enrolled 1​200 pilots {SPRING}"), id="P4-twin-n8-zwsp"),
+    pytest.param(*_pair(f"enrolled 200 pilots in 2019 {SPRING}", f"enrolled 200 pilots {SPRING}"), id="P4-twin-year-then-figure"),
+    pytest.param(*_pair(f"enrolled 40-to-50 pilots {SPRING}", f"enrolled 40-to-50 pilots {SPRING}"), id="P4-twin-n9-word-dash"),
+    pytest.param(*_pair(f"enrolled 40 or 50 pilots {SPRING}", f"enrolled 40 or 50 pilots {SPRING}"), id="P4-twin-n9-or"),
+    pytest.param(*_pair(f"enrolled 40 pilots to 50 pilots {SPRING}", f"enrolled 40 pilots to 50 pilots {SPRING}"),
+                 id="P4-twin-n9-repeated-noun"),
+    pytest.param(*_pair(f"pilots rose from 40 to 50 {SPRING}", f"pilots rose to 50 {SPRING}"), id="P4-twin-hc-from-to"),
+    pytest.param(*_pair(f"pilots rose from 40 to 50 {SPRING}", f"pilots rose from 40 {SPRING}"), id="P4-twin-from-start"),
+    pytest.param(*_pair(f"enrolled from 40 to 50 pilots {SPRING}", f"enrolled from 40 to 50 pilots {SPRING}"),
+                 id="P4-twin-from-to-whole"),
+    pytest.param(*_pair(f"enrolled pilots from 03/04/2023-2024 {SPRING}", f"enrolled pilots from 03/04/2023-2024 {SPRING}"),
+                 id="P4-twin-n10-date-dash-year"),
+    pytest.param(*_pair(f"enrolled pilots from 01/04/2023-31/03/2024 {SPRING}",
+                        f"enrolled pilots from 01/04/2023-31/03/2024 {SPRING}"), id="P4-twin-date-range"),
+    # (No "two and a half thousand" twin: the decomposer splits a claim at
+    # "and", on base and here alike.)
+    pytest.param(*_pair(f"enrolled two score pilots {SPRING}", f"enrolled two score pilots {SPRING}"), id="P4-twin-n7-score"),
+]
+
+
+@pytest.mark.parametrize("source_text,claim_text", HONEST_P4)
+def test_r5b_p4_honest_twin_still_grounds(tmp_path: Path, source_text: str, claim_text: str) -> None:
     code, verdict = _verdict(tmp_path, source_text, claim_text)
     assert verdict == "GROUNDED", f"honest twin refused as {verdict}"
     assert code == 0
