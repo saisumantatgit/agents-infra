@@ -1,0 +1,21 @@
+# OVN-1128 progress (checkpoint every cycle)
+
+Instrument: docs/planning/OVERNIGHT-2026-11-28.md. Budget measure: NEW TOKENS (output + cache creation,
+each message counted once by message id).
+
+| IST | Event | What changed | New tokens (cumulative) | In flight | Frameworks |
+|---|---|---|---|---|---|
+| 22:45 | §0 handshake | State derived from code: main 3898bcf (code = 5e47ebf); 6 open PRs (#44 #45 #48 #51 #53 #54); #54+#53 merge clean; disk 675Gi free, Agents 3.6G. Instrument proposed. | — | 0 | first principles, reversibility |
+| 22:49 | ARMED | Sai AGREED; cron 5f1ec84e (ticks :07/:27/:47); D-151. M1 (#54) starts. | — | 0 | reversibility, asymmetry of error cost |
+
+## MORNING REPORT
+(skeleton — filled at close)
+1. DONE
+2. NOT DONE
+3. DENIED
+4. ONE-WAY DOORS QUEUED
+5. UNKNOWNS
+6. BUDGET
+7. WITHDRAWALS
+8. FRAMEWORKS
+9. TEARDOWN
