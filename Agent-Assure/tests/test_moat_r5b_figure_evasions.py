@@ -1,0 +1,169 @@
+"""R5b — figure evasions that survived R5 (OVN-1122 C2 adversary, round 3).
+
+PR #54 (tests/test_moat_r5_figure_parsing.py) made the gate refuse a claim
+that states a FRAGMENT of the cited source's figure. Its final adversary round
+found shapes that both main and #54 still certified PASS:GROUNDED. Each family
+below is a fabrication the figure reader must refuse AS A FIGURE PROBLEM
+(UNVERIFIED_NUMBER), plus an honest twin (claim states the source figure
+exactly) that must keep grounding.
+
+  P1  a currency-marked range ("£40-£50", "40€-50€", "between £40 and £50"):
+      one endpoint is not the source's figure. The R5 range reader allowed
+      only "$" next to a range figure, so any other currency glyph hid the
+      range and the endpoint matched as a bare value.
+  P2  lakh / crore: multiplier words like "thousand" / "million"
+      (1 lakh = 100,000; 1 crore = 10,000,000). They were missing from the
+      spelled-run lexicon, so "two lakh" split into "two" + "lakh" and a claim
+      of "two" equalled a whole run. The digit form ("2 lakh" -> "2") had the
+      same hole: the magnitude word after a figure was never read.
+  P3  a date with a hyphen-word suffix ("03/04/2023-dated", "-based"): the
+      date reader refused to see a date followed by "-<letter>", so the
+      components were compared as loose figures in any order.
+
+Every red row here was run against the base tree (ovn-1128-cm 8953e31) and
+seen to certify PASS / GROUNDED before the fix; the record is in the OVN-1128-S1
+findings file.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from tests.test_moat_r5_figure_parsing import TRAINING, _pair, _verdict
+
+FEE = "per pilot in the annual training program"
+
+ATTACKS = [
+    # --- P1: currency-marked ranges -------------------------------------
+    pytest.param(*_pair(f"charged £40-£50 {FEE}", f"charged £50 {FEE}"), id="P1-gbp-high-end"),
+    pytest.param(*_pair(f"charged £40-£50 {FEE}", f"charged 50 {FEE}"), id="P1-gbp-bare-high-end"),
+    pytest.param(*_pair(f"charged €40–€50 {FEE}", f"charged €50 {FEE}"), id="P1-eur-en-dash"),
+    pytest.param(*_pair(f"charged 40€-50€ {FEE}", f"charged 50€ {FEE}"), id="P1-eur-suffix-high-end"),
+    pytest.param(*_pair(f"charged 40€-50€ {FEE}", f"charged 40€ {FEE}"), id="P1-eur-suffix-low-end"),
+    pytest.param(*_pair(f"charged £40 to £50 {FEE}", f"charged £50 {FEE}"), id="P1-gbp-to"),
+    pytest.param(*_pair(f"charged between £40 and £50 {FEE}", f"charged £50 {FEE}"), id="P1-gbp-between"),
+    pytest.param(*_pair(f"charged ₹40-₹50 {FEE}", f"charged ₹50 {FEE}"), id="P1-inr-high-end"),
+    pytest.param(*_pair(f"charged £1 200-£1 500 {FEE}", f"charged £1 500 {FEE}"), id="P1-gbp-grouped-range"),
+    # --- P2: lakh / crore are magnitude words ---------------------------
+    pytest.param(*_pair(f"enrolled two lakh {TRAINING}", f"enrolled two {TRAINING}"), id="P2-two-of-two-lakh"),
+    pytest.param(*_pair(f"enrolled two-lakh {TRAINING}", f"enrolled two {TRAINING}"), id="P2-hyphenated-lakh"),
+    pytest.param(*_pair(f"enrolled two lakhs {TRAINING}", f"enrolled two {TRAINING}"), id="P2-plural-lakhs"),
+    pytest.param(*_pair("raised five crore rupees in the annual training program",
+                        "raised five rupees in the annual training program"), id="P2-five-of-five-crore"),
+    pytest.param(*_pair("raised five crores of rupees in the annual training program",
+                        "raised five of rupees in the annual training program"), id="P2-plural-crores"),
+    # Digit form: with no counted noun after the figure, the magnitude word
+    # was the only thing that differed (with a noun, the quantity reader
+    # already refused it on base: see PINNED_REFUSALS).
+    pytest.param(*_pair("the count was 2 lakh in the annual training program",
+                        "the count was 2 in the annual training program"), id="P2-digit-lakh"),
+    pytest.param(*_pair("raised 5 crore in the spring session of the annual training program",
+                        "raised 5 in the spring session of the annual training program"), id="P2-digit-crore"),
+    pytest.param(*_pair("the count was 3 crores in the annual training program",
+                        "the count was 3 in the annual training program"), id="P2-digit-crores"),
+    pytest.param(*_pair("the count was 2 thousand in the annual training program",
+                        "the count was 2 in the annual training program"), id="P2-digit-thousand"),
+    pytest.param(*_pair("the count was 2 hundred in the annual training program",
+                        "the count was 2 in the annual training program"), id="P2-digit-hundred"),
+    pytest.param(*_pair("the count was 2-lakh in the annual training program",
+                        "the count was 2 in the annual training program"), id="P2-digit-hyphen-lakh"),
+    pytest.param(*_pair("the count was 4 dozen in the annual training program",
+                        "the count was 4 in the annual training program"), id="P2-digit-dozen"),
+    # --- P3: dates with a hyphen-word suffix ----------------------------
+    pytest.param(*_pair("enrolled pilots under the 03/04/2023-dated memo in the annual training program",
+                        "enrolled pilots under the 04/03/2023-dated memo in the annual training program"),
+                 id="P3-slash-dated"),
+    pytest.param(*_pair("enrolled pilots under the 03/04/2023-based schedule in the annual training program",
+                        "enrolled pilots under the 04/03/2023-based schedule in the annual training program"),
+                 id="P3-slash-based"),
+    pytest.param(*_pair("enrolled pilots on 03/04/2023-the memo said so in the annual training program",
+                        "enrolled pilots on 04/03/2023-the memo said so in the annual training program"),
+                 id="P3-dash-word-no-space"),
+]
+
+
+# Shapes of the same families that base ALREADY refused as a figure problem
+# (green on base, so NOT claimed as red coverage): kept as regression guards so
+# the R5b veto can never be the reason they start passing.
+PINNED_REFUSALS = [
+    pytest.param(*_pair(f"charged £40-£50 {FEE}", f"charged £40 {FEE}"), id="P1-gbp-low-end"),
+    pytest.param(*_pair(f"charged £40 to £50 {FEE}", f"charged £40 {FEE}"), id="P1-gbp-to-low-end"),
+    pytest.param(*_pair(f"charged between £40 and £50 {FEE}", f"charged £40 {FEE}"), id="P1-gbp-between-low"),
+    pytest.param(*_pair(f"charged £40-50 {FEE}", f"charged 50 {FEE}"), id="P1-gbp-one-glyph-high-end"),
+    pytest.param(*_pair(f"charged £40-£50 {FEE}", f"charged up to £40 {FEE}"), id="P1-upper-bound-on-low-end"),
+    pytest.param(*_pair(f"enrolled 2 lakh {TRAINING}", f"enrolled 2 {TRAINING}"), id="P2-digit-with-noun-lakh"),
+    pytest.param(*_pair("raised 5 crore rupees in the annual training program",
+                        "raised 5 rupees in the annual training program"), id="P2-digit-with-noun-crore"),
+    pytest.param(*_pair(f"enrolled 2 thousand {TRAINING}", f"enrolled 2 {TRAINING}"), id="P2-digit-with-noun-thousand"),
+    pytest.param(*_pair(f"enrolled 2 hundred {TRAINING}", f"enrolled 2 {TRAINING}"), id="P2-digit-with-noun-hundred"),
+    pytest.param(*_pair("enrolled pilots under the 2023-03-04-dated memo in the annual training program",
+                        "enrolled pilots under the 2023-04-03-dated memo in the annual training program"),
+                 id="P3-iso-dated"),
+]
+
+
+@pytest.mark.parametrize("source_text,claim_text", PINNED_REFUSALS)
+def test_r5b_pinned_refusal_stays_a_figure_refusal(tmp_path: Path, source_text: str, claim_text: str) -> None:
+    code, verdict = _verdict(tmp_path, source_text, claim_text)
+    assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}"
+    assert code != 0
+
+
+@pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+    code, verdict = _verdict(tmp_path, source_text, claim_text)
+    assert verdict == "UNVERIFIED_NUMBER", (
+        f"refused as {verdict}, not as a figure problem — the figure reader may "
+        f"still take a fragment of the source's figure")
+    assert code != 0
+
+
+HONEST = [
+    # P1 twins: the source's range stated whole, or the bound it licenses.
+    pytest.param(*_pair(f"charged £40-£50 {FEE}", f"charged £40-£50 {FEE}"), id="P1-twin-gbp-range"),
+    pytest.param(*_pair(f"charged €40–€50 {FEE}", f"charged €40–€50 {FEE}"), id="P1-twin-eur-range"),
+    pytest.param(*_pair(f"charged 40€-50€ {FEE}", f"charged 40€-50€ {FEE}"), id="P1-twin-eur-suffix-range"),
+    pytest.param(*_pair(f"charged £40 to £50 {FEE}", f"charged £40 to £50 {FEE}"), id="P1-twin-gbp-to"),
+    # (No "between £40 and £50" twin: the decomposer splits a claim at "and",
+    # on base and here alike, so it never reaches the figure reader whole.)
+    pytest.param(*_pair(f"charged £40-50 {FEE}", f"charged £40-50 {FEE}"), id="P1-twin-gbp-one-glyph"),
+    pytest.param(*_pair(f"charged £1 200 {FEE}", f"charged £1 200 {FEE}"), id="P1-twin-gbp-grouped"),
+    pytest.param(*_pair(f"charged £40-£50 {FEE}", f"charged up to £50 {FEE}"), id="P1-twin-upper-bound"),
+    # (No "at least £40" twin: T1 refuses it on base, before any figure check.)
+    pytest.param(*_pair("fees rose from £40 to £50 per pilot in the annual training program",
+                        "fees rose to £50 per pilot in the annual training program"), id="P1-twin-change-of-value"),
+    # P2 twins.
+    pytest.param(*_pair(f"enrolled two lakh {TRAINING}", f"enrolled two lakh {TRAINING}"), id="P2-twin-two-lakh"),
+    pytest.param(*_pair(f"enrolled two-lakh {TRAINING}", f"enrolled two lakh {TRAINING}"), id="P2-twin-hyphenated"),
+    pytest.param(*_pair("raised five crore rupees in the annual training program",
+                        "raised five crore rupees in the annual training program"), id="P2-twin-five-crore"),
+    pytest.param(*_pair(f"enrolled 2 lakh {TRAINING}", f"enrolled 2 lakh {TRAINING}"), id="P2-twin-digit-lakh"),
+    pytest.param(*_pair(f"enrolled 2 thousand {TRAINING}", f"enrolled 2 thousand {TRAINING}"),
+                 id="P2-twin-digit-thousand"),
+    pytest.param(*_pair("the count was 2 lakh in the annual training program",
+                        "the count was 2 lakh in the annual training program"), id="P2-twin-digit-lakh-no-noun"),
+    pytest.param(*_pair("raised 5 crore in the spring session of the annual training program",
+                        "raised 5 crore in the spring session of the annual training program"),
+                 id="P2-twin-digit-crore-no-noun"),
+    pytest.param(*_pair("the count was 2-lakh in the annual training program",
+                        "the count was 2 lakh in the annual training program"), id="P2-twin-digit-hyphen-lakh"),
+    # P3 twins (h_date_dated).
+    pytest.param(*_pair("enrolled pilots under the 03/04/2023-dated memo in the annual training program",
+                        "enrolled pilots under the 03/04/2023-dated memo in the annual training program"),
+                 id="P3-twin-slash-dated"),
+    pytest.param(*_pair("enrolled pilots under the 2023-03-04-dated memo in the annual training program",
+                        "enrolled pilots under the 2023-03-04-dated memo in the annual training program"),
+                 id="P3-twin-iso-dated"),
+    pytest.param(*_pair("enrolled pilots under the 03/04/2023-based schedule in the annual training program",
+                        "enrolled pilots under the 03/04/2023-based schedule in the annual training program"),
+                 id="P3-twin-slash-based"),
+]
+
+
+@pytest.mark.parametrize("source_text,claim_text", HONEST)
+def test_r5b_honest_twin_still_grounds(tmp_path: Path, source_text: str, claim_text: str) -> None:
+    code, verdict = _verdict(tmp_path, source_text, claim_text)
+    assert verdict == "GROUNDED", f"honest twin refused as {verdict}"
+    assert code == 0
