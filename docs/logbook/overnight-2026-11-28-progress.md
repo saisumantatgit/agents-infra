@@ -56,7 +56,7 @@ Main at 2e8ecfb, measured: suite 1850 passed / 2 skipped / 97 xfailed (start: 15
 - m_grp_bound ("1 000-1 200" claimed as "up to 1 200") still PASSes: #54 deliberately lets "up to N" match a range's top end. Whether that is right is a domain reading, not a parser fact. Owner: Sai.
 - The one load-bearing assumption under the M2b review: a longer composed reading cannot newly reach T1's 8-token bar; 2,304 chain probes say no, not proven.
 
-- Disk: 60 GiB of free space disappeared between 22:41 and 00:48 from something outside this run. Not investigated past a first look; nothing deleted. Owner: Sai.
+- Disk: free space swung 675 → 615 → 654 Gi during the night from activity outside this run (macOS update staging and colima VM disks are the candidates the capture shows; not proven). ~/.cache at 53G is the largest reclaimable candidate. Owner: Sai.
 
 ### 6. BUDGET
 2.21M new tokens (output 0.185M + cache creation 2.02M; each message counted once by message id; timestamps from 22:35 IST) of 10M sanctioned = 22%. Main loop 0.38M; 8 Claude agents 1.83M (S1 builder 0.95M incl. its fix round; S1 adversary 0.25M over two rounds; the other six 0.09-0.13M each). No Codex. Breakdown: scratch budget.txt, copied to reports/ovn-1128-evidence/budget.txt. One earlier progress row said '~1.9M' as an estimate; this is the measurement.
@@ -79,5 +79,5 @@ Main at 2e8ecfb, measured: suite 1850 passed / 2 skipped / 97 xfailed (start: 15
 - Worktrees removed: ai-ovn1128-m1, -cm, -m4, -m2b, -c1, -mainref, -mainnow, -s1, -s1c, -s2, plus two builder-made base worktrees under scratch; ai-overnight-1128 goes after this PR merges. No .claude/worktrees left.
 - Branches deleted local + remote once merged: ovn-1122-c1, ovn-1122-c2, ovn-1128-m4, ovn-1128-m2b, ovn-1128-s1c, ovn-1128-s2 (local only: ovn-1128-m1, -cm, -s1). overnight-2026-11-28 is deleted after this PR merges. Branches of closed PRs #45 #48 #51 kept (reopenable).
 - Scratch: 102 MB removed after 492 KB of evidence (briefs, findings, harness scripts, red outputs, probe definitions, budget) was copied to Agent-Assure/reports/ovn-1128-evidence/. Bulk probe stores and fuzz outputs were regenerable from those scripts, so nothing went to Drive (no dataset over 5 MB needed keeping).
-- Disk: ~/vibe-coding/Agents 3.6G at start, 3.6G at close. Free space on / fell from 675Gi (22:41) to 615Gi (00:48): 60 GiB, NOT from this run (worktrees and scratch peaked near 0.3 GB). Cause not established; a capture of /private/tmp, ~/.claude, caches and local snapshots was started and is recorded in UNKNOWNS. Owner: Sai. Nothing was deleted to chase it.
+- Disk: ~/vibe-coding/Agents 3.6G at start, 3.6G at close. Free space on /: 675Gi (22:41), 615Gi (00:48), 654Gi (00:53) — it moves on its own, NOT from this run (worktrees and scratch peaked near 0.3 GB). Capture at 00:50: a pending macOS update snapshot (com.apple.os.update-MSUPrepareUpdate) and colima VM disks (~/.colima/_lima/.../disk, datadisk) written within the last 150 min; ~/.cache holds 53G, ~/.claude 9.1G, /private/tmp 4.4G (not attributed to tonight). Nothing deleted.
 - Cron 5f1ec84e deleted at close.
