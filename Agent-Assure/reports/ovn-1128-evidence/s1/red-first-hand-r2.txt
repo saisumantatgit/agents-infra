@@ -1,0 +1,755 @@
+..........FFFFFFFFFFFFFFFFFFFFFFFF....................FFFFFFFFFFFFFFF... [ 70%]
+..............................                                           [100%]
+=================================== FAILURES ===================================
+___________ test_r5b_evasion_is_refused_as_a_figure[P1-gbp-high-end] ___________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as0')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged £40-£50 per pilot in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged £50 per pilot in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+________ test_r5b_evasion_is_refused_as_a_figure[P1-gbp-bare-high-end] _________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as1')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged £40-£50 per pilot in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged 50 per pilot in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_evasion_is_refused_as_a_figure[P1-eur-en-dash] ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as2')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged €40–€50 per pilot in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged €50 per pilot in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+_______ test_r5b_evasion_is_refused_as_a_figure[P1-eur-suffix-high-end] ________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as3')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged 40€-50€ per pilot in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged 50€ per pilot in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+________ test_r5b_evasion_is_refused_as_a_figure[P1-eur-suffix-low-end] ________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as4')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged 40€-50€ per pilot in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged 40€ per pilot in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+______________ test_r5b_evasion_is_refused_as_a_figure[P1-gbp-to] ______________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as5')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged £40 to £50 per pilot in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged £50 per pilot in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_evasion_is_refused_as_a_figure[P1-gbp-between] ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as6')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged between £40 and £50 per pilot in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged £50 per pilot in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_evasion_is_refused_as_a_figure[P1-inr-high-end] ___________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as7')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged ₹40-₹50 per pilot in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged ₹50 per pilot in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+________ test_r5b_evasion_is_refused_as_a_figure[P1-gbp-grouped-range] _________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as8')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged £1 200-£1 500 per pilot in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, charged £1 500 per pilot in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+_________ test_r5b_evasion_is_refused_as_a_figure[P2-two-of-two-lakh] __________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as9')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled two lakh pilots in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled two pilots in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+_________ test_r5b_evasion_is_refused_as_a_figure[P2-hyphenated-lakh] __________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as10')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled two-lakh pilots in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled two pilots in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_evasion_is_refused_as_a_figure[P2-plural-lakhs] ___________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as11')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled two lakhs pilots in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled two pilots in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+________ test_r5b_evasion_is_refused_as_a_figure[P2-five-of-five-crore] ________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as12')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, raised five crore rupees in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, raised five rupees in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+__________ test_r5b_evasion_is_refused_as_a_figure[P2-plural-crores] ___________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as13')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, raised five crores of rupees in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, raised five of rupees in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+____________ test_r5b_evasion_is_refused_as_a_figure[P2-digit-lakh] ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as14')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 2 lakh in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 2 in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_evasion_is_refused_as_a_figure[P2-digit-crore] ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as15')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, raised 5 crore in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, raised 5 in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_evasion_is_refused_as_a_figure[P2-digit-crores] ___________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as16')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 3 crores in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 3 in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+__________ test_r5b_evasion_is_refused_as_a_figure[P2-digit-thousand] __________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as17')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 2 thousand in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 2 in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+__________ test_r5b_evasion_is_refused_as_a_figure[P2-digit-hundred] ___________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as18')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 2 hundred in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 2 in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+________ test_r5b_evasion_is_refused_as_a_figure[P2-digit-hyphen-lakh] _________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as19')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 2-lakh in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 2 in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_evasion_is_refused_as_a_figure[P2-digit-dozen] ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as20')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 4 dozen in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, the count was 4 in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_evasion_is_refused_as_a_figure[P3-slash-dated] ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as21')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots under the 03/04/2023-dated memo in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots under the 04/03/2023-dated memo in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_evasion_is_refused_as_a_figure[P3-slash-based] ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as22')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots under the 03/04/2023-based schedule in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots under the 04/03/2023-based schedule in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+________ test_r5b_evasion_is_refused_as_a_figure[P3-dash-word-no-space] ________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_evasion_is_refused_as23')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots on 03/04/2023-the memo said so in the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots on 04/03/2023-the memo said so in the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS)
+    def test_r5b_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", (
+            f"refused as {verdict}, not as a figure problem — the figure reader may "
+            f"still take a fragment of the source's figure")
+E       AssertionError: refused as GROUNDED, not as a figure problem — the figure reader may still take a fragment of the source's figure
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:123: AssertionError
+___________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-colon] ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused0')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots total:1 200 in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots total:200 in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+_________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-apostrophe] _________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused1')
+source_text = "The Harbor Board, following a detailed review of the annual records by staff, enrolled 1'200 pilots in the spring session of the annual training program. The figures are unaudited."
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 200 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+______ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-curly-apostrophe] ______
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused2')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 1’200 pilots in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 200 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-double-space] ________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused3')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 1  200 pilots in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 200 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+_________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-eu-decimal] _________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused4')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 1 200,5 pilots in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 200,5 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+_________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-dash-word] __________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused5')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled the pilots-1 200 of them in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled the pilots-200 of them in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+____________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-zwsp] ____________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused6')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 1\u200b200 pilots in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 200 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+_________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-slash-word] _________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused7')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots and/1 200 crew in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots and/200 crew in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+_________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-group-head] _________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused8')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots total:1 200 in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots total:1 in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+_________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-word-dash] __________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused9')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 40-to-50 pilots in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 50 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+__________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-or-high] ___________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused10')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 40 or 50 pilots in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 50 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+____ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-repeated-noun-range] _____
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused11')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 40 pilots to 50 pilots in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 50 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+__________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-from-to] ___________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused12')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled from 40 to 50 pilots in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 50 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+________ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-from-to-low] _________
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused13')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled from 40 to 50 pilots in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled 40 pilots in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+______ test_r5b_p4_evasion_is_refused_as_a_figure[P4-n10-date-dash-year] _______
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5174/test_r5b_p4_evasion_is_refused14')
+source_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots from 03/04/2023-2024 in the spring session of the annual training program. The figures are unaudited.'
+claim_text = 'The Harbor Board, following a detailed review of the annual records by staff, enrolled pilots from 04/03/2023-2024 in the spring session of the annual training program'
+
+    @pytest.mark.parametrize("source_text,claim_text", ATTACKS_P4)
+    def test_r5b_p4_evasion_is_refused_as_a_figure(tmp_path: Path, source_text: str, claim_text: str) -> None:
+        code, verdict = _verdict(tmp_path, source_text, claim_text)
+>       assert verdict == "UNVERIFIED_NUMBER", f"refused as {verdict}, not as a figure problem"
+E       AssertionError: refused as GROUNDED, not as a figure problem
+E       assert 'GROUNDED' == 'UNVERIFIED_NUMBER'
+E         
+E         - UNVERIFIED_NUMBER
+E         + GROUNDED
+
+tests/test_moat_r5b_figure_evasions.py:235: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P1-gbp-high-end]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P1-gbp-bare-high-end]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P1-eur-en-dash]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P1-eur-suffix-high-end]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P1-eur-suffix-low-end]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P1-gbp-to]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P1-gbp-between]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P1-inr-high-end]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P1-gbp-grouped-range]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-two-of-two-lakh]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-hyphenated-lakh]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-plural-lakhs]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-five-of-five-crore]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-plural-crores]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-digit-lakh]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-digit-crore]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-digit-crores]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-digit-thousand]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-digit-hundred]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-digit-hyphen-lakh]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P2-digit-dozen]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P3-slash-dated]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P3-slash-based]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_evasion_is_refused_as_a_figure[P3-dash-word-no-space]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-colon]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-apostrophe]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-curly-apostrophe]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-double-space]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-eu-decimal]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-dash-word]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-zwsp]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-slash-word]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-group-head]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-word-dash]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-or-high]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-repeated-noun-range]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-from-to]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-from-to-low]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n10-date-dash-year]
+39 failed, 63 passed in 16.45s

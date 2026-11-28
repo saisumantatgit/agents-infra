@@ -1,0 +1,67 @@
+# red run (P4 rows) on base ovn-1128-cm 8953e31, Sat Nov 28 23:51:55 IST 2026
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+E   AssertionError: refused as GROUNDED, not as a figure problem
+/private/tmp/claude-501/-Users-saisumanth/d2b27b1f-f3bd-4dea-8c6a-e58508ad626d/scratchpad/ovn1128/s1/basewt/Agent-Assure/tests/test_moat_r5b_figure_evasions.py:228: AssertionError: refused as GROUNDED, not as a figure problem
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_pinned_refusal_stays_a_figure_refusal[P4-n9-or-low]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-n8-colon]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-n8-apostrophe]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-n8-zwsp]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-year-then-figure]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-n9-word-dash]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-n9-or]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-n9-repeated-noun]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-hc-from-to]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-from-start]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-from-to-whole]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-n10-date-dash-year]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-date-range]
+PASSED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_honest_twin_still_grounds[P4-twin-n7-score]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-colon]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-apostrophe]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-curly-apostrophe]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-double-space]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-eu-decimal]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-dash-word]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-zwsp]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-slash-word]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n8-group-head]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-word-dash]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-or-high]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-repeated-noun-range]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-from-to]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n9-from-to-low]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n10-date-dash-year]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n7-and-a-half]
+FAILED tests/test_moat_r5b_figure_evasions.py::test_r5b_p4_evasion_is_refused_as_a_figure[P4-n7-score]
+17 failed, 14 passed, 53 deselected in 4.93s

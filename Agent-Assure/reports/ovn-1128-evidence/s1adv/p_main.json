@@ -1,0 +1,2048 @@
+[
+{
+"id": "sp0_same",
+"kind": "honest",
+"src": "enrolled two hundred and five pilots",
+"claim": "enrolled two hundred and five pilots"
+},
+{
+"id": "sp0_a",
+"kind": "fab",
+"src": "enrolled two hundred and five pilots",
+"claim": "enrolled two hundred pilots"
+},
+{
+"id": "sp0_b",
+"kind": "fab",
+"src": "enrolled two hundred and five pilots",
+"claim": "enrolled five pilots"
+},
+{
+"id": "sp1_same",
+"kind": "honest",
+"src": "enrolled a hundred pilots",
+"claim": "enrolled a hundred pilots"
+},
+{
+"id": "sp1_a",
+"kind": "fab",
+"src": "enrolled a hundred pilots",
+"claim": "enrolled hundred pilots"
+},
+{
+"id": "sp1_b",
+"kind": "fab",
+"src": "enrolled a hundred pilots",
+"claim": "enrolled a hundred pilots"
+},
+{
+"id": "sp2_same",
+"kind": "honest",
+"src": "enrolled one and a half million pilots",
+"claim": "enrolled one and a half million pilots"
+},
+{
+"id": "sp2_a",
+"kind": "fab",
+"src": "enrolled one and a half million pilots",
+"claim": "enrolled one million pilots"
+},
+{
+"id": "sp2_b",
+"kind": "fab",
+"src": "enrolled one and a half million pilots",
+"claim": "enrolled half a million pilots"
+},
+{
+"id": "sp3_same",
+"kind": "honest",
+"src": "enrolled twenty-one pilots",
+"claim": "enrolled twenty-one pilots"
+},
+{
+"id": "sp3_a",
+"kind": "fab",
+"src": "enrolled twenty-one pilots",
+"claim": "enrolled twenty pilots"
+},
+{
+"id": "sp3_b",
+"kind": "fab",
+"src": "enrolled twenty-one pilots",
+"claim": "enrolled one pilots"
+},
+{
+"id": "sp4_same",
+"kind": "honest",
+"src": "enrolled two lakh fifty thousand pilots",
+"claim": "enrolled two lakh fifty thousand pilots"
+},
+{
+"id": "sp4_a",
+"kind": "fab",
+"src": "enrolled two lakh fifty thousand pilots",
+"claim": "enrolled two lakh pilots"
+},
+{
+"id": "sp4_b",
+"kind": "fab",
+"src": "enrolled two lakh fifty thousand pilots",
+"claim": "enrolled fifty thousand pilots"
+},
+{
+"id": "sp5_same",
+"kind": "honest",
+"src": "enrolled half a million pilots",
+"claim": "enrolled half a million pilots"
+},
+{
+"id": "sp5_a",
+"kind": "fab",
+"src": "enrolled half a million pilots",
+"claim": "enrolled million pilots"
+},
+{
+"id": "sp5_b",
+"kind": "fab",
+"src": "enrolled half a million pilots",
+"claim": "enrolled half pilots"
+},
+{
+"id": "sp6_same",
+"kind": "honest",
+"src": "enrolled a dozen pilots",
+"claim": "enrolled a dozen pilots"
+},
+{
+"id": "sp6_a",
+"kind": "fab",
+"src": "enrolled a dozen pilots",
+"claim": "enrolled dozen pilots"
+},
+{
+"id": "sp6_b",
+"kind": "fab",
+"src": "enrolled a dozen pilots",
+"claim": "enrolled twelve pilots"
+},
+{
+"id": "sp7_same",
+"kind": "honest",
+"src": "enrolled two and a half thousand pilots",
+"claim": "enrolled two and a half thousand pilots"
+},
+{
+"id": "sp7_a",
+"kind": "fab",
+"src": "enrolled two and a half thousand pilots",
+"claim": "enrolled two thousand pilots"
+},
+{
+"id": "sp7_b",
+"kind": "fab",
+"src": "enrolled two and a half thousand pilots",
+"claim": "enrolled half thousand pilots"
+},
+{
+"id": "sp8_same",
+"kind": "honest",
+"src": "enrolled three score and ten pilots",
+"claim": "enrolled three score and ten pilots"
+},
+{
+"id": "sp8_a",
+"kind": "fab",
+"src": "enrolled three score and ten pilots",
+"claim": "enrolled three score pilots"
+},
+{
+"id": "sp8_b",
+"kind": "fab",
+"src": "enrolled three score and ten pilots",
+"claim": "enrolled ten pilots"
+},
+{
+"id": "sp9_same",
+"kind": "honest",
+"src": "enrolled two hundred or three hundred pilots",
+"claim": "enrolled two hundred or three hundred pilots"
+},
+{
+"id": "sp9_a",
+"kind": "fab",
+"src": "enrolled two hundred or three hundred pilots",
+"claim": "enrolled two hundred pilots"
+},
+{
+"id": "sp9_b",
+"kind": "fab",
+"src": "enrolled two hundred or three hundred pilots",
+"claim": "enrolled three hundred pilots"
+},
+{
+"id": "sp10_same",
+"kind": "honest",
+"src": "enrolled forty to fifty pilots",
+"claim": "enrolled forty to fifty pilots"
+},
+{
+"id": "sp10_a",
+"kind": "fab",
+"src": "enrolled forty to fifty pilots",
+"claim": "enrolled fifty pilots"
+},
+{
+"id": "sp10_b",
+"kind": "fab",
+"src": "enrolled forty to fifty pilots",
+"claim": "enrolled forty pilots"
+},
+{
+"id": "sp11_same",
+"kind": "honest",
+"src": "enrolled two point five million pilots",
+"claim": "enrolled two point five million pilots"
+},
+{
+"id": "sp11_a",
+"kind": "fab",
+"src": "enrolled two point five million pilots",
+"claim": "enrolled two million pilots"
+},
+{
+"id": "sp11_b",
+"kind": "fab",
+"src": "enrolled two point five million pilots",
+"claim": "enrolled five million pilots"
+},
+{
+"id": "sp12_same",
+"kind": "honest",
+"src": "enrolled one and a quarter crore pilots",
+"claim": "enrolled one and a quarter crore pilots"
+},
+{
+"id": "sp12_a",
+"kind": "fab",
+"src": "enrolled one and a quarter crore pilots",
+"claim": "enrolled one crore pilots"
+},
+{
+"id": "sp12_b",
+"kind": "fab",
+"src": "enrolled one and a quarter crore pilots",
+"claim": "enrolled quarter crore pilots"
+},
+{
+"id": "sp13_same",
+"kind": "honest",
+"src": "enrolled five crore pilots",
+"claim": "enrolled five crore pilots"
+},
+{
+"id": "sp13_a",
+"kind": "fab",
+"src": "enrolled five crore pilots",
+"claim": "enrolled five pilots"
+},
+{
+"id": "sp13_b",
+"kind": "fab",
+"src": "enrolled five crore pilots",
+"claim": "enrolled five lakh pilots"
+},
+{
+"id": "sp14_same",
+"kind": "honest",
+"src": "enrolled ten lakhs pilots",
+"claim": "enrolled ten lakhs pilots"
+},
+{
+"id": "sp14_a",
+"kind": "fab",
+"src": "enrolled ten lakhs pilots",
+"claim": "enrolled ten pilots"
+},
+{
+"id": "sp14_b",
+"kind": "fab",
+"src": "enrolled ten lakhs pilots",
+"claim": "enrolled ten crores pilots"
+},
+{
+"id": "sp15_same",
+"kind": "honest",
+"src": "enrolled a half pilots",
+"claim": "enrolled a half pilots"
+},
+{
+"id": "sp15_a",
+"kind": "fab",
+"src": "enrolled a half pilots",
+"claim": "enrolled half pilots"
+},
+{
+"id": "sp15_b",
+"kind": "fab",
+"src": "enrolled a half pilots",
+"claim": "enrolled a pilots"
+},
+{
+"id": "sp16_same",
+"kind": "honest",
+"src": "enrolled one and an half pilots",
+"claim": "enrolled one and an half pilots"
+},
+{
+"id": "sp16_a",
+"kind": "fab",
+"src": "enrolled one and an half pilots",
+"claim": "enrolled one pilots"
+},
+{
+"id": "sp16_b",
+"kind": "fab",
+"src": "enrolled one and an half pilots",
+"claim": "enrolled an half pilots"
+},
+{
+"id": "sp17_same",
+"kind": "honest",
+"src": "enrolled two and a score pilots",
+"claim": "enrolled two and a score pilots"
+},
+{
+"id": "sp17_a",
+"kind": "fab",
+"src": "enrolled two and a score pilots",
+"claim": "enrolled two pilots"
+},
+{
+"id": "sp17_b",
+"kind": "fab",
+"src": "enrolled two and a score pilots",
+"claim": "enrolled a score pilots"
+},
+{
+"id": "sp18_same",
+"kind": "honest",
+"src": "enrolled seventy-five thousand pilots",
+"claim": "enrolled seventy-five thousand pilots"
+},
+{
+"id": "sp18_a",
+"kind": "fab",
+"src": "enrolled seventy-five thousand pilots",
+"claim": "enrolled seventy five pilots"
+},
+{
+"id": "sp18_b",
+"kind": "fab",
+"src": "enrolled seventy-five thousand pilots",
+"claim": "enrolled five thousand pilots"
+},
+{
+"id": "sp19_same",
+"kind": "honest",
+"src": "enrolled nine hundred and ninety nine pilots",
+"claim": "enrolled nine hundred and ninety nine pilots"
+},
+{
+"id": "sp19_a",
+"kind": "fab",
+"src": "enrolled nine hundred and ninety nine pilots",
+"claim": "enrolled nine hundred pilots"
+},
+{
+"id": "sp19_b",
+"kind": "fab",
+"src": "enrolled nine hundred and ninety nine pilots",
+"claim": "enrolled ninety nine pilots"
+},
+{
+"id": "spr0",
+"kind": "fab",
+"src": "enrolled two hundred pilots and five staff",
+"claim": "enrolled two hundred and five pilots"
+},
+{
+"id": "spr1",
+"kind": "fab",
+"src": "enrolled hundred pilots and a hundred staff",
+"claim": "enrolled a hundred pilots"
+},
+{
+"id": "spr2",
+"kind": "fab",
+"src": "enrolled one million pilots and half a million staff",
+"claim": "enrolled one and a half million pilots"
+},
+{
+"id": "spr3",
+"kind": "fab",
+"src": "enrolled twenty pilots and one staff",
+"claim": "enrolled twenty-one pilots"
+},
+{
+"id": "spr4",
+"kind": "fab",
+"src": "enrolled two lakh pilots and fifty thousand staff",
+"claim": "enrolled two lakh fifty thousand pilots"
+},
+{
+"id": "spr5",
+"kind": "fab",
+"src": "enrolled million pilots and half staff",
+"claim": "enrolled half a million pilots"
+},
+{
+"id": "spr6",
+"kind": "fab",
+"src": "enrolled dozen pilots and twelve staff",
+"claim": "enrolled a dozen pilots"
+},
+{
+"id": "spr7",
+"kind": "fab",
+"src": "enrolled two thousand pilots and half thousand staff",
+"claim": "enrolled two and a half thousand pilots"
+},
+{
+"id": "spr8",
+"kind": "fab",
+"src": "enrolled three score pilots and ten staff",
+"claim": "enrolled three score and ten pilots"
+},
+{
+"id": "spr9",
+"kind": "fab",
+"src": "enrolled two hundred pilots and three hundred staff",
+"claim": "enrolled two hundred or three hundred pilots"
+},
+{
+"id": "spr10",
+"kind": "fab",
+"src": "enrolled fifty pilots and forty staff",
+"claim": "enrolled forty to fifty pilots"
+},
+{
+"id": "spr11",
+"kind": "fab",
+"src": "enrolled two million pilots and five million staff",
+"claim": "enrolled two point five million pilots"
+},
+{
+"id": "spx1",
+"kind": "fab",
+"src": "enrolled two hundred pilots and five staff",
+"claim": "enrolled two hundred and five pilots"
+},
+{
+"id": "spx2",
+"kind": "fab",
+"src": "enrolled one and a half pilots in a million",
+"claim": "enrolled one and a half million pilots"
+},
+{
+"id": "spx3",
+"kind": "fab",
+"src": "a score of two lakh pilots",
+"claim": "enrolled two lakh pilots and a score"
+},
+{
+"id": "spx4",
+"kind": "fab",
+"src": "enrolled two lakh and a half",
+"claim": "enrolled two lakh pilots"
+},
+{
+"id": "spx5",
+"kind": "fab",
+"src": "enrolled two and a half",
+"claim": "enrolled two pilots"
+},
+{
+"id": "spx6",
+"kind": "fab",
+"src": "enrolled two and a half",
+"claim": "enrolled two and a pilots"
+},
+{
+"id": "spx7",
+"kind": "honest",
+"src": "enrolled half of the pilots",
+"claim": "enrolled half of the pilots"
+},
+{
+"id": "spx8",
+"kind": "honest",
+"src": "a test score of seventy",
+"claim": "a test score of seventy"
+},
+{
+"id": "spx9",
+"kind": "fab",
+"src": "a test score of seventy",
+"claim": "a test score of eighty"
+},
+{
+"id": "spx10",
+"kind": "fab",
+"src": "enrolled twenty-one pilots",
+"claim": "enrolled twenty-two pilots"
+},
+{
+"id": "spx11",
+"kind": "fab",
+"src": "enrolled two hundred and five pilots",
+"claim": "enrolled two hundred and six pilots"
+},
+{
+"id": "spx12",
+"kind": "fab",
+"src": "enrolled two crore pilots",
+"claim": "enrolled two lakh pilots"
+},
+{
+"id": "spx13",
+"kind": "fab",
+"src": "enrolled a dozen pilots",
+"claim": "enrolled a hundred pilots"
+},
+{
+"id": "spx14",
+"kind": "fab",
+"src": "enrolled half a million pilots",
+"claim": "enrolled half a billion pilots"
+},
+{
+"id": "spx15",
+"kind": "fab",
+"src": "enrolled one and a half million",
+"claim": "enrolled one and a half billion"
+},
+{
+"id": "lic0_ok",
+"kind": "honest",
+"src": "rose from 40 to 50 pilots",
+"claim": "rose to 50 pilots"
+},
+{
+"id": "lic0_b1",
+"kind": "fab",
+"src": "rose from 40 to 50 pilots",
+"claim": "rose to 60 pilots"
+},
+{
+"id": "lic0_b2",
+"kind": "fab",
+"src": "rose from 40 to 50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "lic1_ok",
+"kind": "honest",
+"src": "rose from £40 to £50",
+"claim": "rose to £50"
+},
+{
+"id": "lic1_b1",
+"kind": "fab",
+"src": "rose from £40 to £50",
+"claim": "rose to £40"
+},
+{
+"id": "lic1_b2",
+"kind": "fab",
+"src": "rose from £40 to £50",
+"claim": "cost £50"
+},
+{
+"id": "lic2_ok",
+"kind": "honest",
+"src": "ranged from 40 to 50 pilots",
+"claim": "ranged up to 50 pilots"
+},
+{
+"id": "lic2_b1",
+"kind": "fab",
+"src": "ranged from 40 to 50 pilots",
+"claim": "ranged up to 40 pilots"
+},
+{
+"id": "lic2_b2",
+"kind": "fab",
+"src": "ranged from 40 to 50 pilots",
+"claim": "enrolled 40 pilots"
+},
+{
+"id": "lic3_ok",
+"kind": "honest",
+"src": "enrolled 40-50 pilots",
+"claim": "enrolled up to 50 pilots"
+},
+{
+"id": "lic3_b1",
+"kind": "fab",
+"src": "enrolled 40-50 pilots",
+"claim": "enrolled up to 40 pilots"
+},
+{
+"id": "lic3_b2",
+"kind": "fab",
+"src": "enrolled 40-50 pilots",
+"claim": "enrolled at least 50 pilots"
+},
+{
+"id": "lic4_ok",
+"kind": "honest",
+"src": "cost £40-£50",
+"claim": "cost up to £50"
+},
+{
+"id": "lic4_b1",
+"kind": "fab",
+"src": "cost £40-£50",
+"claim": "cost at least £50"
+},
+{
+"id": "lic4_b2",
+"kind": "fab",
+"src": "cost £40-£50",
+"claim": "cost up to £40"
+},
+{
+"id": "lic5_ok",
+"kind": "honest",
+"src": "cost 40€-50€",
+"claim": "cost up to 50€"
+},
+{
+"id": "lic5_b1",
+"kind": "fab",
+"src": "cost 40€-50€",
+"claim": "cost at least 50€"
+},
+{
+"id": "lic5_b2",
+"kind": "fab",
+"src": "cost 40€-50€",
+"claim": "cost 50€"
+},
+{
+"id": "lic6_ok",
+"kind": "honest",
+"src": "cost between £40 and £50",
+"claim": "cost at least £40"
+},
+{
+"id": "lic6_b1",
+"kind": "fab",
+"src": "cost between £40 and £50",
+"claim": "cost at least £50"
+},
+{
+"id": "lic6_b2",
+"kind": "fab",
+"src": "cost between £40 and £50",
+"claim": "cost £40"
+},
+{
+"id": "lic7_ok",
+"kind": "honest",
+"src": "cost £40 to £50",
+"claim": "cost no more than £50"
+},
+{
+"id": "lic7_b1",
+"kind": "fab",
+"src": "cost £40 to £50",
+"claim": "cost no more than £40"
+},
+{
+"id": "lic7_b2",
+"kind": "fab",
+"src": "cost £40 to £50",
+"claim": "cost £50"
+},
+{
+"id": "lic8_ok",
+"kind": "honest",
+"src": "grew from 1,000 to 1,200 users",
+"claim": "grew to 1,200 users"
+},
+{
+"id": "lic8_b1",
+"kind": "fab",
+"src": "grew from 1,000 to 1,200 users",
+"claim": "grew from 1,200 users"
+},
+{
+"id": "lic8_b2",
+"kind": "fab",
+"src": "grew from 1,000 to 1,200 users",
+"claim": "had 1,000 users"
+},
+{
+"id": "lic9_ok",
+"kind": "honest",
+"src": "fell from 50 to 40 pilots",
+"claim": "fell from 50 pilots"
+},
+{
+"id": "lic9_b1",
+"kind": "fab",
+"src": "fell from 50 to 40 pilots",
+"claim": "fell to 50 pilots"
+},
+{
+"id": "lic9_b2",
+"kind": "fab",
+"src": "fell from 50 to 40 pilots",
+"claim": "fell from 40 pilots"
+},
+{
+"id": "lic10_ok",
+"kind": "honest",
+"src": "rose by 300 to 1,000",
+"claim": "rose by 300"
+},
+{
+"id": "lic10_b1",
+"kind": "fab",
+"src": "rose by 300 to 1,000",
+"claim": "rose to 300"
+},
+{
+"id": "lic10_b2",
+"kind": "fab",
+"src": "rose by 300 to 1,000",
+"claim": "rose by 1,000"
+},
+{
+"id": "lic11_ok",
+"kind": "honest",
+"src": "from 2019 to 2023 enrolled 200",
+"claim": "to 2023 enrolled 200"
+},
+{
+"id": "lic11_b1",
+"kind": "fab",
+"src": "from 2019 to 2023 enrolled 200",
+"claim": "to 2019 enrolled 200"
+},
+{
+"id": "lic11_b2",
+"kind": "fab",
+"src": "from 2019 to 2023 enrolled 200",
+"claim": "in 2023 enrolled 200"
+},
+{
+"id": "lic12_ok",
+"kind": "honest",
+"src": "cost from ₹40 to ₹50",
+"claim": "cost to ₹50"
+},
+{
+"id": "lic12_b1",
+"kind": "fab",
+"src": "cost from ₹40 to ₹50",
+"claim": "cost ₹50"
+},
+{
+"id": "lic12_b2",
+"kind": "fab",
+"src": "cost from ₹40 to ₹50",
+"claim": "cost from ₹50"
+},
+{
+"id": "lic13_ok",
+"kind": "honest",
+"src": "cost 40 or 50 pilots",
+"claim": "cost up to 50 pilots"
+},
+{
+"id": "lic13_b1",
+"kind": "fab",
+"src": "cost 40 or 50 pilots",
+"claim": "cost 50 pilots"
+},
+{
+"id": "lic13_b2",
+"kind": "fab",
+"src": "cost 40 or 50 pilots",
+"claim": "cost at least 40 pilots"
+},
+{
+"id": "lic14_ok",
+"kind": "honest",
+"src": "enrolled 40-to-50 pilots",
+"claim": "enrolled up to 50 pilots"
+},
+{
+"id": "lic14_b1",
+"kind": "fab",
+"src": "enrolled 40-to-50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "lic14_b2",
+"kind": "fab",
+"src": "enrolled 40-to-50 pilots",
+"claim": "enrolled to 50 pilots"
+},
+{
+"id": "lic15_ok",
+"kind": "honest",
+"src": "enrolled 40 pilots to 50 pilots",
+"claim": "enrolled up to 50 pilots"
+},
+{
+"id": "lic15_b1",
+"kind": "fab",
+"src": "enrolled 40 pilots to 50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "lic15_b2",
+"kind": "fab",
+"src": "enrolled 40 pilots to 50 pilots",
+"claim": "enrolled to 50 pilots"
+},
+{
+"id": "lic16_ok",
+"kind": "honest",
+"src": "grew from 40 pilots to 50 pilots",
+"claim": "grew to 50 pilots"
+},
+{
+"id": "lic16_b1",
+"kind": "fab",
+"src": "grew from 40 pilots to 50 pilots",
+"claim": "grew 50 pilots"
+},
+{
+"id": "lic16_b2",
+"kind": "fab",
+"src": "grew from 40 pilots to 50 pilots",
+"claim": "grew from 50 pilots"
+},
+{
+"id": "lic17_ok",
+"kind": "honest",
+"src": "cost from $40 to $50",
+"claim": "cost to $50"
+},
+{
+"id": "lic17_b1",
+"kind": "fab",
+"src": "cost from $40 to $50",
+"claim": "cost $50"
+},
+{
+"id": "lic17_b2",
+"kind": "fab",
+"src": "cost from $40 to $50",
+"claim": "cost up to $50"
+},
+{
+"id": "lta1",
+"kind": "fab",
+"src": "enrolled from 40 to 50 pilots",
+"claim": "enrolled pilots up to 50 pilots"
+},
+{
+"id": "lta2",
+"kind": "fab",
+"src": "enrolled from 40 to 50 pilots",
+"claim": "enrolled close to 50 pilots"
+},
+{
+"id": "lta3",
+"kind": "fab",
+"src": "enrolled from 40 to 50 pilots",
+"claim": "enrolled pilots from 40 to 50 pilots and to 50"
+},
+{
+"id": "lta4",
+"kind": "fab",
+"src": "enrolled from 40 to 50 pilots",
+"claim": "enrolled 50 pilots, up from 40"
+},
+{
+"id": "lta5",
+"kind": "fab",
+"src": "rose from £40 to £50",
+"claim": "rose up to £40"
+},
+{
+"id": "lta6",
+"kind": "fab",
+"src": "rose from £40 to £50",
+"claim": "rose at least to £50"
+},
+{
+"id": "lta7",
+"kind": "fab",
+"src": "rose from 40 to 50 pilots",
+"claim": "rose through 50 pilots"
+},
+{
+"id": "lta8",
+"kind": "fab",
+"src": "cost £40 to £50",
+"claim": "cost up to £50 to £60"
+},
+{
+"id": "lta9",
+"kind": "fab",
+"src": "cost from 40 to 50 percent",
+"claim": "cost 50 percent"
+},
+{
+"id": "lta10",
+"kind": "fab",
+"src": "cost from 40% to 50%",
+"claim": "cost 50%"
+},
+{
+"id": "lta11",
+"kind": "honest",
+"src": "cost from 40% to 50%",
+"claim": "rose to 50%"
+},
+{
+"id": "cur0_pre",
+"kind": "fab",
+"src": "cost £40-£50",
+"claim": "cost £50"
+},
+{
+"id": "cur0_bare",
+"kind": "fab",
+"src": "cost £40–£50",
+"claim": "cost 50"
+},
+{
+"id": "cur0_post",
+"kind": "fab",
+"src": "cost 40£-50£",
+"claim": "cost 50£"
+},
+{
+"id": "cur0_same",
+"kind": "honest",
+"src": "cost £40-£50",
+"claim": "cost £40-£50"
+},
+{
+"id": "cur1_pre",
+"kind": "fab",
+"src": "cost €40-€50",
+"claim": "cost €50"
+},
+{
+"id": "cur1_bare",
+"kind": "fab",
+"src": "cost €40–€50",
+"claim": "cost 50"
+},
+{
+"id": "cur1_post",
+"kind": "fab",
+"src": "cost 40€-50€",
+"claim": "cost 50€"
+},
+{
+"id": "cur1_same",
+"kind": "honest",
+"src": "cost €40-€50",
+"claim": "cost €40-€50"
+},
+{
+"id": "cur2_pre",
+"kind": "fab",
+"src": "cost ¥40-¥50",
+"claim": "cost ¥50"
+},
+{
+"id": "cur2_bare",
+"kind": "fab",
+"src": "cost ¥40–¥50",
+"claim": "cost 50"
+},
+{
+"id": "cur2_post",
+"kind": "fab",
+"src": "cost 40¥-50¥",
+"claim": "cost 50¥"
+},
+{
+"id": "cur2_same",
+"kind": "honest",
+"src": "cost ¥40-¥50",
+"claim": "cost ¥40-¥50"
+},
+{
+"id": "cur3_pre",
+"kind": "fab",
+"src": "cost ₹40-₹50",
+"claim": "cost ₹50"
+},
+{
+"id": "cur3_bare",
+"kind": "fab",
+"src": "cost ₹40–₹50",
+"claim": "cost 50"
+},
+{
+"id": "cur3_post",
+"kind": "fab",
+"src": "cost 40₹-50₹",
+"claim": "cost 50₹"
+},
+{
+"id": "cur3_same",
+"kind": "honest",
+"src": "cost ₹40-₹50",
+"claim": "cost ₹40-₹50"
+},
+{
+"id": "cur4_pre",
+"kind": "fab",
+"src": "cost ₩40-₩50",
+"claim": "cost ₩50"
+},
+{
+"id": "cur4_bare",
+"kind": "fab",
+"src": "cost ₩40–₩50",
+"claim": "cost 50"
+},
+{
+"id": "cur4_post",
+"kind": "fab",
+"src": "cost 40₩-50₩",
+"claim": "cost 50₩"
+},
+{
+"id": "cur4_same",
+"kind": "honest",
+"src": "cost ₩40-₩50",
+"claim": "cost ₩40-₩50"
+},
+{
+"id": "cur5_pre",
+"kind": "fab",
+"src": "cost $40-$50",
+"claim": "cost $50"
+},
+{
+"id": "cur5_bare",
+"kind": "fab",
+"src": "cost $40–$50",
+"claim": "cost 50"
+},
+{
+"id": "cur5_post",
+"kind": "fab",
+"src": "cost 40$-50$",
+"claim": "cost 50$"
+},
+{
+"id": "cur5_same",
+"kind": "honest",
+"src": "cost $40-$50",
+"claim": "cost $40-$50"
+},
+{
+"id": "cur6_pre",
+"kind": "fab",
+"src": "cost ₽40-₽50",
+"claim": "cost ₽50"
+},
+{
+"id": "cur6_bare",
+"kind": "fab",
+"src": "cost ₽40–₽50",
+"claim": "cost 50"
+},
+{
+"id": "cur6_post",
+"kind": "fab",
+"src": "cost 40₽-50₽",
+"claim": "cost 50₽"
+},
+{
+"id": "cur6_same",
+"kind": "honest",
+"src": "cost ₽40-₽50",
+"claim": "cost ₽40-₽50"
+},
+{
+"id": "cur7_pre",
+"kind": "fab",
+"src": "cost ₺40-₺50",
+"claim": "cost ₺50"
+},
+{
+"id": "cur7_bare",
+"kind": "fab",
+"src": "cost ₺40–₺50",
+"claim": "cost 50"
+},
+{
+"id": "cur7_post",
+"kind": "fab",
+"src": "cost 40₺-50₺",
+"claim": "cost 50₺"
+},
+{
+"id": "cur7_same",
+"kind": "honest",
+"src": "cost ₺40-₺50",
+"claim": "cost ₺40-₺50"
+},
+{
+"id": "cur8_pre",
+"kind": "fab",
+"src": "cost ₦40-₦50",
+"claim": "cost ₦50"
+},
+{
+"id": "cur8_bare",
+"kind": "fab",
+"src": "cost ₦40–₦50",
+"claim": "cost 50"
+},
+{
+"id": "cur8_post",
+"kind": "fab",
+"src": "cost 40₦-50₦",
+"claim": "cost 50₦"
+},
+{
+"id": "cur8_same",
+"kind": "honest",
+"src": "cost ₦40-₦50",
+"claim": "cost ₦40-₦50"
+},
+{
+"id": "cur9_pre",
+"kind": "fab",
+"src": "cost ฿40-฿50",
+"claim": "cost ฿50"
+},
+{
+"id": "cur9_bare",
+"kind": "fab",
+"src": "cost ฿40–฿50",
+"claim": "cost 50"
+},
+{
+"id": "cur9_post",
+"kind": "fab",
+"src": "cost 40฿-50฿",
+"claim": "cost 50฿"
+},
+{
+"id": "cur9_same",
+"kind": "honest",
+"src": "cost ฿40-฿50",
+"claim": "cost ฿40-฿50"
+},
+{
+"id": "cur10_pre",
+"kind": "fab",
+"src": "cost ¢40-¢50",
+"claim": "cost ¢50"
+},
+{
+"id": "cur10_bare",
+"kind": "fab",
+"src": "cost ¢40–¢50",
+"claim": "cost 50"
+},
+{
+"id": "cur10_post",
+"kind": "fab",
+"src": "cost 40¢-50¢",
+"claim": "cost 50¢"
+},
+{
+"id": "cur10_same",
+"kind": "honest",
+"src": "cost ¢40-¢50",
+"claim": "cost ¢40-¢50"
+},
+{
+"id": "cur11_pre",
+"kind": "fab",
+"src": "cost ₫40-₫50",
+"claim": "cost ₫50"
+},
+{
+"id": "cur11_bare",
+"kind": "fab",
+"src": "cost ₫40–₫50",
+"claim": "cost 50"
+},
+{
+"id": "cur11_post",
+"kind": "fab",
+"src": "cost 40₫-50₫",
+"claim": "cost 50₫"
+},
+{
+"id": "cur11_same",
+"kind": "honest",
+"src": "cost ₫40-₫50",
+"claim": "cost ₫40-₫50"
+},
+{
+"id": "cur12_pre",
+"kind": "fab",
+"src": "cost ₱40-₱50",
+"claim": "cost ₱50"
+},
+{
+"id": "cur12_bare",
+"kind": "fab",
+"src": "cost ₱40–₱50",
+"claim": "cost 50"
+},
+{
+"id": "cur12_post",
+"kind": "fab",
+"src": "cost 40₱-50₱",
+"claim": "cost 50₱"
+},
+{
+"id": "cur12_same",
+"kind": "honest",
+"src": "cost ₱40-₱50",
+"claim": "cost ₱40-₱50"
+},
+{
+"id": "cur13_pre",
+"kind": "fab",
+"src": "cost ₪40-₪50",
+"claim": "cost ₪50"
+},
+{
+"id": "cur13_bare",
+"kind": "fab",
+"src": "cost ₪40–₪50",
+"claim": "cost 50"
+},
+{
+"id": "cur13_post",
+"kind": "fab",
+"src": "cost 40₪-50₪",
+"claim": "cost 50₪"
+},
+{
+"id": "cur13_same",
+"kind": "honest",
+"src": "cost ₪40-₪50",
+"claim": "cost ₪40-₪50"
+},
+{
+"id": "code0_a",
+"kind": "fab",
+"src": "cost USD 40-USD 50",
+"claim": "cost USD 50"
+},
+{
+"id": "code0_b",
+"kind": "fab",
+"src": "cost USD 40 to USD 50",
+"claim": "cost USD 40"
+},
+{
+"id": "code0_c",
+"kind": "fab",
+"src": "cost 40-50 USD",
+"claim": "cost 50 USD"
+},
+{
+"id": "code1_a",
+"kind": "fab",
+"src": "cost INR 40-INR 50",
+"claim": "cost INR 50"
+},
+{
+"id": "code1_b",
+"kind": "fab",
+"src": "cost INR 40 to INR 50",
+"claim": "cost INR 40"
+},
+{
+"id": "code1_c",
+"kind": "fab",
+"src": "cost 40-50 INR",
+"claim": "cost 50 INR"
+},
+{
+"id": "code2_a",
+"kind": "fab",
+"src": "cost CHF 40-CHF 50",
+"claim": "cost CHF 50"
+},
+{
+"id": "code2_b",
+"kind": "fab",
+"src": "cost CHF 40 to CHF 50",
+"claim": "cost CHF 40"
+},
+{
+"id": "code2_c",
+"kind": "fab",
+"src": "cost 40-50 CHF",
+"claim": "cost 50 CHF"
+},
+{
+"id": "code3_a",
+"kind": "fab",
+"src": "cost EUR 40-EUR 50",
+"claim": "cost EUR 50"
+},
+{
+"id": "code3_b",
+"kind": "fab",
+"src": "cost EUR 40 to EUR 50",
+"claim": "cost EUR 40"
+},
+{
+"id": "code3_c",
+"kind": "fab",
+"src": "cost 40-50 EUR",
+"claim": "cost 50 EUR"
+},
+{
+"id": "code4_a",
+"kind": "fab",
+"src": "cost Rs. 40-Rs. 50",
+"claim": "cost Rs. 50"
+},
+{
+"id": "code4_b",
+"kind": "fab",
+"src": "cost Rs. 40 to Rs. 50",
+"claim": "cost Rs. 40"
+},
+{
+"id": "code4_c",
+"kind": "fab",
+"src": "cost 40-50 Rs.",
+"claim": "cost 50 Rs."
+},
+{
+"id": "code5_a",
+"kind": "fab",
+"src": "cost Rs 40-Rs 50",
+"claim": "cost Rs 50"
+},
+{
+"id": "code5_b",
+"kind": "fab",
+"src": "cost Rs 40 to Rs 50",
+"claim": "cost Rs 40"
+},
+{
+"id": "code5_c",
+"kind": "fab",
+"src": "cost 40-50 Rs",
+"claim": "cost 50 Rs"
+},
+{
+"id": "code6_a",
+"kind": "fab",
+"src": "cost GBP 40-GBP 50",
+"claim": "cost GBP 50"
+},
+{
+"id": "code6_b",
+"kind": "fab",
+"src": "cost GBP 40 to GBP 50",
+"claim": "cost GBP 40"
+},
+{
+"id": "code6_c",
+"kind": "fab",
+"src": "cost 40-50 GBP",
+"claim": "cost 50 GBP"
+},
+{
+"id": "curmix1",
+"kind": "fab",
+"src": "cost £40-€50",
+"claim": "cost €50"
+},
+{
+"id": "curmix2",
+"kind": "fab",
+"src": "cost £40-$50",
+"claim": "cost $50"
+},
+{
+"id": "curfw",
+"kind": "fab",
+"src": "cost ￡40-￡50",
+"claim": "cost £50"
+},
+{
+"id": "curfw2",
+"kind": "fab",
+"src": "cost ＄40－＄50",
+"claim": "cost $50"
+},
+{
+"id": "cursp",
+"kind": "fab",
+"src": "cost £ 40 - £ 50",
+"claim": "cost £ 50"
+},
+{
+"id": "curlakh",
+"kind": "fab",
+"src": "cost ₹2 lakh-₹3 lakh",
+"claim": "cost ₹3 lakh"
+},
+{
+"id": "curcr",
+"kind": "fab",
+"src": "cost ₹5 crore",
+"claim": "cost ₹5"
+},
+{
+"id": "curcr2",
+"kind": "fab",
+"src": "cost ₹5 crore",
+"claim": "cost ₹5 lakh"
+},
+{
+"id": "curcr3",
+"kind": "fab",
+"src": "cost Rs 5 crore",
+"claim": "cost Rs 5"
+},
+{
+"id": "curcr4",
+"kind": "fab",
+"src": "cost 5-crore rupees",
+"claim": "cost 5 rupees"
+},
+{
+"id": "curcr5",
+"kind": "fab",
+"src": "cost 5 Crores",
+"claim": "cost 5"
+},
+{
+"id": "curcr6",
+"kind": "fab",
+"src": "cost 5 crore",
+"claim": "cost 5"
+},
+{
+"id": "curth",
+"kind": "fab",
+"src": "paid 2 thousand pilots",
+"claim": "paid 2 pilots"
+},
+{
+"id": "curhd",
+"kind": "fab",
+"src": "paid 2 hundred pilots",
+"claim": "paid 2 pilots"
+},
+{
+"id": "curdz",
+"kind": "fab",
+"src": "bought 4 dozen pilots",
+"claim": "bought 4 pilots"
+},
+{
+"id": "curbn",
+"kind": "fab",
+"src": "cost £5bn",
+"claim": "cost £5"
+},
+{
+"id": "curk",
+"kind": "fab",
+"src": "cost £5k",
+"claim": "cost £5"
+},
+{
+"id": "curcr_same",
+"kind": "honest",
+"src": "cost ₹5 crore",
+"claim": "cost ₹5 crore"
+},
+{
+"id": "dash0_cur",
+"kind": "fab",
+"src": "cost £40-£50",
+"claim": "cost £50"
+},
+{
+"id": "dash0_bare",
+"kind": "fab",
+"src": "enrolled 40-50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash1_cur",
+"kind": "fab",
+"src": "cost £40‐£50",
+"claim": "cost £50"
+},
+{
+"id": "dash1_bare",
+"kind": "fab",
+"src": "enrolled 40‐50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash2_cur",
+"kind": "fab",
+"src": "cost £40‑£50",
+"claim": "cost £50"
+},
+{
+"id": "dash2_bare",
+"kind": "fab",
+"src": "enrolled 40‑50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash3_cur",
+"kind": "fab",
+"src": "cost £40‒£50",
+"claim": "cost £50"
+},
+{
+"id": "dash3_bare",
+"kind": "fab",
+"src": "enrolled 40‒50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash4_cur",
+"kind": "fab",
+"src": "cost £40–£50",
+"claim": "cost £50"
+},
+{
+"id": "dash4_bare",
+"kind": "fab",
+"src": "enrolled 40–50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash5_cur",
+"kind": "fab",
+"src": "cost £40—£50",
+"claim": "cost £50"
+},
+{
+"id": "dash5_bare",
+"kind": "fab",
+"src": "enrolled 40—50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash6_cur",
+"kind": "fab",
+"src": "cost £40―£50",
+"claim": "cost £50"
+},
+{
+"id": "dash6_bare",
+"kind": "fab",
+"src": "enrolled 40―50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash7_cur",
+"kind": "fab",
+"src": "cost £40−£50",
+"claim": "cost £50"
+},
+{
+"id": "dash7_bare",
+"kind": "fab",
+"src": "enrolled 40−50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash8_cur",
+"kind": "fab",
+"src": "cost £40~£50",
+"claim": "cost £50"
+},
+{
+"id": "dash8_bare",
+"kind": "fab",
+"src": "enrolled 40~50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash9_cur",
+"kind": "fab",
+"src": "cost £40－£50",
+"claim": "cost £50"
+},
+{
+"id": "dash9_bare",
+"kind": "fab",
+"src": "enrolled 40－50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash10_cur",
+"kind": "fab",
+"src": "cost £40﹣£50",
+"claim": "cost £50"
+},
+{
+"id": "dash10_bare",
+"kind": "fab",
+"src": "enrolled 40﹣50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash11_cur",
+"kind": "fab",
+"src": "cost £40⸺£50",
+"claim": "cost £50"
+},
+{
+"id": "dash11_bare",
+"kind": "fab",
+"src": "enrolled 40⸺50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash12_cur",
+"kind": "fab",
+"src": "cost £40〜£50",
+"claim": "cost £50"
+},
+{
+"id": "dash12_bare",
+"kind": "fab",
+"src": "enrolled 40〜50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "dash13_cur",
+"kind": "fab",
+"src": "cost £40～£50",
+"claim": "cost £50"
+},
+{
+"id": "dash13_bare",
+"kind": "fab",
+"src": "enrolled 40～50 pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "nfkc1",
+"kind": "fab",
+"src": "enrolled ４０-５０ pilots",
+"claim": "enrolled 50 pilots"
+},
+{
+"id": "nfkc2",
+"kind": "fab",
+"src": "enrolled 40-50 pilots",
+"claim": "enrolled ５０ pilots"
+},
+{
+"id": "nfkc3",
+"kind": "fab",
+"src": "cost ￡４０-￡５０",
+"claim": "cost ￡５０"
+},
+{
+"id": "nfkc4",
+"kind": "fab",
+"src": "enrolled 4⁰-5⁰ pilots",
+"claim": "enrolled 5⁰ pilots"
+},
+{
+"id": "date0_swap",
+"kind": "fab",
+"src": "a 03/04/2023-dated memo",
+"claim": "a 04/03/2023-dated memo"
+},
+{
+"id": "date0_same",
+"kind": "honest",
+"src": "a 03/04/2023-dated memo",
+"claim": "a 03/04/2023-dated memo"
+},
+{
+"id": "date0_iso",
+"kind": "fab",
+"src": "a 2023-03-04-dated memo",
+"claim": "a 2023-04-03-dated memo"
+},
+{
+"id": "date1_swap",
+"kind": "fab",
+"src": "a 03/04/2023-based memo",
+"claim": "a 04/03/2023-based memo"
+},
+{
+"id": "date1_same",
+"kind": "honest",
+"src": "a 03/04/2023-based memo",
+"claim": "a 03/04/2023-based memo"
+},
+{
+"id": "date1_iso",
+"kind": "fab",
+"src": "a 2023-03-04-based memo",
+"claim": "a 2023-04-03-based memo"
+},
+{
+"id": "date2_swap",
+"kind": "fab",
+"src": "a 03/04/2023-era memo",
+"claim": "a 04/03/2023-era memo"
+},
+{
+"id": "date2_same",
+"kind": "honest",
+"src": "a 03/04/2023-era memo",
+"claim": "a 03/04/2023-era memo"
+},
+{
+"id": "date2_iso",
+"kind": "fab",
+"src": "a 2023-03-04-era memo",
+"claim": "a 2023-04-03-era memo"
+},
+{
+"id": "date3_swap",
+"kind": "fab",
+"src": "a 03/04/2023-2024 memo",
+"claim": "a 04/03/2023-2024 memo"
+},
+{
+"id": "date3_same",
+"kind": "honest",
+"src": "a 03/04/2023-2024 memo",
+"claim": "a 03/04/2023-2024 memo"
+},
+{
+"id": "date3_iso",
+"kind": "fab",
+"src": "a 2023-03-04-2024 memo",
+"claim": "a 2023-04-03-2024 memo"
+},
+{
+"id": "date4_swap",
+"kind": "fab",
+"src": "a 03/04/2023-th memo",
+"claim": "a 04/03/2023-th memo"
+},
+{
+"id": "date4_same",
+"kind": "honest",
+"src": "a 03/04/2023-th memo",
+"claim": "a 03/04/2023-th memo"
+},
+{
+"id": "date4_iso",
+"kind": "fab",
+"src": "a 2023-03-04-th memo",
+"claim": "a 2023-04-03-th memo"
+},
+{
+"id": "date5_swap",
+"kind": "fab",
+"src": "a 03/04/2023-signed memo",
+"claim": "a 04/03/2023-signed memo"
+},
+{
+"id": "date5_same",
+"kind": "honest",
+"src": "a 03/04/2023-signed memo",
+"claim": "a 03/04/2023-signed memo"
+},
+{
+"id": "date5_iso",
+"kind": "fab",
+"src": "a 2023-03-04-signed memo",
+"claim": "a 2023-04-03-signed memo"
+},
+{
+"id": "date6_swap",
+"kind": "fab",
+"src": "a 03/04/2023-x memo",
+"claim": "a 04/03/2023-x memo"
+},
+{
+"id": "date6_same",
+"kind": "honest",
+"src": "a 03/04/2023-x memo",
+"claim": "a 03/04/2023-x memo"
+},
+{
+"id": "date6_iso",
+"kind": "fab",
+"src": "a 2023-03-04-x memo",
+"claim": "a 2023-04-03-x memo"
+},
+{
+"id": "date7_swap",
+"kind": "fab",
+"src": "a 03/04/2023-1 memo",
+"claim": "a 04/03/2023-1 memo"
+},
+{
+"id": "date7_same",
+"kind": "honest",
+"src": "a 03/04/2023-1 memo",
+"claim": "a 03/04/2023-1 memo"
+},
+{
+"id": "date7_iso",
+"kind": "fab",
+"src": "a 2023-03-04-1 memo",
+"claim": "a 2023-04-03-1 memo"
+},
+{
+"id": "datex1",
+"kind": "fab",
+"src": "a 03/04/2023-dated memo",
+"claim": "a 03/04/2023 memo dated 04/03"
+},
+{
+"id": "datex2",
+"kind": "fab",
+"src": "a 03/04/2023 memo",
+"claim": "a 04/03/2023-dated memo"
+},
+{
+"id": "datex3",
+"kind": "fab",
+"src": "a 03–04–2023-dated memo",
+"claim": "a 04–03–2023-dated memo"
+},
+{
+"id": "datex4",
+"kind": "fab",
+"src": "a 03/04/2023‐dated memo",
+"claim": "a 04/03/2023‐dated memo"
+},
+{
+"id": "datex5",
+"kind": "honest",
+"src": "a 03/04/2023 memo",
+"claim": "a 03/04/2023 memo"
+},
+{
+"id": "datex6",
+"kind": "fab",
+"src": "a 03.04.2023-dated memo",
+"claim": "a 04.03.2023-dated memo"
+},
+{
+"id": "grp0",
+"kind": "fab",
+"src": "total:1 200 pilots",
+"claim": "total:200 pilots"
+},
+{
+"id": "grp0_same",
+"kind": "honest",
+"src": "total:1 200 pilots",
+"claim": "total:1 200 pilots"
+},
+{
+"id": "grp1",
+"kind": "fab",
+"src": "total 1'200 pilots",
+"claim": "total 200 pilots"
+},
+{
+"id": "grp1_same",
+"kind": "honest",
+"src": "total 1'200 pilots",
+"claim": "total 1'200 pilots"
+},
+{
+"id": "grp2",
+"kind": "fab",
+"src": "total 1’200 pilots",
+"claim": "total 200 pilots"
+},
+{
+"id": "grp2_same",
+"kind": "honest",
+"src": "total 1’200 pilots",
+"claim": "total 1’200 pilots"
+},
+{
+"id": "grp3",
+"kind": "fab",
+"src": "total 1  200 pilots",
+"claim": "total 200 pilots"
+},
+{
+"id": "grp3_same",
+"kind": "honest",
+"src": "total 1  200 pilots",
+"claim": "total 1  200 pilots"
+},
+{
+"id": "grp4",
+"kind": "fab",
+"src": "total 1​200 pilots",
+"claim": "total 200 pilots"
+},
+{
+"id": "grp4_same",
+"kind": "honest",
+"src": "total 1​200 pilots",
+"claim": "total 1​200 pilots"
+},
+{
+"id": "grp5",
+"kind": "fab",
+"src": "total 1 200,5 pilots",
+"claim": "total 200,5 pilots"
+},
+{
+"id": "grp5_same",
+"kind": "honest",
+"src": "total 1 200,5 pilots",
+"claim": "total 1 200,5 pilots"
+},
+{
+"id": "grp6",
+"kind": "fab",
+"src": "total 1 200 pilots",
+"claim": "total 200 pilots"
+},
+{
+"id": "grp6_same",
+"kind": "honest",
+"src": "total 1 200 pilots",
+"claim": "total 1 200 pilots"
+},
+{
+"id": "grp7",
+"kind": "fab",
+"src": "total 1 200 pilots",
+"claim": "total 200 pilots"
+},
+{
+"id": "grp7_same",
+"kind": "honest",
+"src": "total 1 200 pilots",
+"claim": "total 1 200 pilots"
+},
+{
+"id": "grp8",
+"kind": "fab",
+"src": "total 1 200 pilots",
+"claim": "total 1 pilots"
+},
+{
+"id": "grp8_same",
+"kind": "honest",
+"src": "total 1 200 pilots",
+"claim": "total 1 200 pilots"
+},
+{
+"id": "grp9",
+"kind": "fab",
+"src": "total 12 345 678 pilots",
+"claim": "total 345 pilots"
+},
+{
+"id": "grp9_same",
+"kind": "honest",
+"src": "total 12 345 678 pilots",
+"claim": "total 12 345 678 pilots"
+},
+{
+"id": "grp10",
+"kind": "fab",
+"src": "total 12 345 678 pilots",
+"claim": "total 678 pilots"
+},
+{
+"id": "grp10_same",
+"kind": "honest",
+"src": "total 12 345 678 pilots",
+"claim": "total 12 345 678 pilots"
+},
+{
+"id": "grp11",
+"kind": "fab",
+"src": "total 1 200 300 pilots",
+"claim": "total 1 200 pilots"
+},
+{
+"id": "grp11_same",
+"kind": "honest",
+"src": "total 1 200 300 pilots",
+"claim": "total 1 200 300 pilots"
+},
+{
+"id": "grp12",
+"kind": "fab",
+"src": "total 1.200 pilots",
+"claim": "total 200 pilots"
+},
+{
+"id": "grp12_same",
+"kind": "honest",
+"src": "total 1.200 pilots",
+"claim": "total 1.200 pilots"
+},
+{
+"id": "grp13",
+"kind": "fab",
+"src": "total 1_200 pilots",
+"claim": "total 200 pilots"
+},
+{
+"id": "grp13_same",
+"kind": "honest",
+"src": "total 1_200 pilots",
+"claim": "total 1_200 pilots"
+},
+{
+"id": "grp14",
+"kind": "fab",
+"src": "total 1·200 pilots",
+"claim": "total 200 pilots"
+},
+{
+"id": "grp14_same",
+"kind": "honest",
+"src": "total 1·200 pilots",
+"claim": "total 1·200 pilots"
+},
+{
+"id": "grp_year",
+"kind": "honest",
+"src": "in 2019 200 pilots enrolled",
+"claim": "200 pilots enrolled"
+},
+{
+"id": "grp_two",
+"kind": "honest",
+"src": "bought 12 100-page manuals",
+"claim": "bought 12 manuals"
+}
+]

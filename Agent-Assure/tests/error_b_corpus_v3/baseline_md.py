@@ -1,6 +1,14 @@
-"""Write the measured v3 baseline; no outcomes are inferred from labels."""
+"""Write the measured v3 baseline; no outcomes are inferred from labels.
+
+    uv run python tests/error_b_corpus_v3/baseline_md.py --commit <sha>
+"""
+import argparse
 import json
 from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--commit", required=True, help="main commit the results.json was measured on")
+args = parser.parse_args()
 
 HERE = Path(__file__).resolve().parent
 manifest = {e['id']: e for e in json.loads((HERE / 'manifest.json').read_text())}
@@ -8,7 +16,7 @@ results = json.loads((HERE / 'results.json').read_text())
 rows = results['drafts']
 lines = [
     '# Error-B corpus v3 baseline', '',
-    'Measured against main `d8c2ec0` (scripts identical to this checkout) with '
+    f'Measured against main `{args.commit}` (scripts identical to this checkout) with '
     '`Agent-Assure/.venv/bin/python Agent-Assure/tests/error_b_corpus_v3/run.py --base Agent-Assure`. '
     'Synthetic fixtures and labels have not been independently reviewed. '
     'Escaped means every checker segment overlapping the marked fabrication is GROUNDED; '

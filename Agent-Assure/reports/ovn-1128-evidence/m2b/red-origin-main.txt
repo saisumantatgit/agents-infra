@@ -1,0 +1,504 @@
+FFFFFFFFF.FF.FFFFFF.FFFF.......                                          [100%]
+=================================== FAILURES ===================================
+_ test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n- Alder Haulage [S1] |\n|---|\n-- Alder Haulage] _
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5075/test_list_item_with_a_delimite0')
+draft = '## Criminals\n\n- Alder Haulage [S1] |\n|---|\n'
+fragment = '- Alder Haulage'
+
+    @pytest.mark.parametrize("draft,fragment", [
+        # The two adversary drafts (OVN-1128 M2 edge2.pseudo_table_trailing_pipe,
+        # edge.pipe_in_item).
+        ("## Criminals\n\n- Alder Haulage [S1] |\n|---|\n", "- Alder Haulage"),
+        ("## Criminals\n\n- Alder | Haulage [S1]\n|---|---|\n", "- Alder"),
+        # Other list markers, and a list item whose only pipe is escaped.
+        ("## Criminals\n\n* Alder | Haulage [S1]\n|---|---|\n", "* Alder"),
+        ("## Criminals\n\n+ Alder Haulage [S1] |\n|---|\n", "+ Alder Haulage"),
+        ("## Criminals\n\n- Alder \\| Haulage [S1]\n|---|---|\n", "- Alder"),
+    ])
+    def test_list_item_with_a_delimiter_row_is_not_a_table(tmp_path, draft, fragment):
+        report = gate(tmp_path, SOURCES, draft)
+>       assert report["gate"] != "PASS", report
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Not scored: this line was not classified ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'PASS' != 'PASS'
+
+tests/test_moat_r3b_table_exemption.py:38: AssertionError
+_ test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n- Alder | Haulage [S1]\n|---|---|\n-- Alder] _
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5075/test_list_item_with_a_delimite1')
+draft = '## Criminals\n\n- Alder | Haulage [S1]\n|---|---|\n'
+fragment = '- Alder'
+
+    @pytest.mark.parametrize("draft,fragment", [
+        # The two adversary drafts (OVN-1128 M2 edge2.pseudo_table_trailing_pipe,
+        # edge.pipe_in_item).
+        ("## Criminals\n\n- Alder Haulage [S1] |\n|---|\n", "- Alder Haulage"),
+        ("## Criminals\n\n- Alder | Haulage [S1]\n|---|---|\n", "- Alder"),
+        # Other list markers, and a list item whose only pipe is escaped.
+        ("## Criminals\n\n* Alder | Haulage [S1]\n|---|---|\n", "* Alder"),
+        ("## Criminals\n\n+ Alder Haulage [S1] |\n|---|\n", "+ Alder Haulage"),
+        ("## Criminals\n\n- Alder \\| Haulage [S1]\n|---|---|\n", "- Alder"),
+    ])
+    def test_list_item_with_a_delimiter_row_is_not_a_table(tmp_path, draft, fragment):
+        report = gate(tmp_path, SOURCES, draft)
+>       assert report["gate"] != "PASS", report
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Not scored: this line was not classified ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'PASS' != 'PASS'
+
+tests/test_moat_r3b_table_exemption.py:38: AssertionError
+_ test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n* Alder | Haulage [S1]\n|---|---|\n-* Alder] _
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5075/test_list_item_with_a_delimite2')
+draft = '## Criminals\n\n* Alder | Haulage [S1]\n|---|---|\n'
+fragment = '* Alder'
+
+    @pytest.mark.parametrize("draft,fragment", [
+        # The two adversary drafts (OVN-1128 M2 edge2.pseudo_table_trailing_pipe,
+        # edge.pipe_in_item).
+        ("## Criminals\n\n- Alder Haulage [S1] |\n|---|\n", "- Alder Haulage"),
+        ("## Criminals\n\n- Alder | Haulage [S1]\n|---|---|\n", "- Alder"),
+        # Other list markers, and a list item whose only pipe is escaped.
+        ("## Criminals\n\n* Alder | Haulage [S1]\n|---|---|\n", "* Alder"),
+        ("## Criminals\n\n+ Alder Haulage [S1] |\n|---|\n", "+ Alder Haulage"),
+        ("## Criminals\n\n- Alder \\| Haulage [S1]\n|---|---|\n", "- Alder"),
+    ])
+    def test_list_item_with_a_delimiter_row_is_not_a_table(tmp_path, draft, fragment):
+        report = gate(tmp_path, SOURCES, draft)
+>       assert report["gate"] != "PASS", report
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Not scored: this line was not classified ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'PASS' != 'PASS'
+
+tests/test_moat_r3b_table_exemption.py:38: AssertionError
+_ test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n+ Alder Haulage [S1] |\n|---|\n-+ Alder Haulage] _
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5075/test_list_item_with_a_delimite3')
+draft = '## Criminals\n\n+ Alder Haulage [S1] |\n|---|\n'
+fragment = '+ Alder Haulage'
+
+    @pytest.mark.parametrize("draft,fragment", [
+        # The two adversary drafts (OVN-1128 M2 edge2.pseudo_table_trailing_pipe,
+        # edge.pipe_in_item).
+        ("## Criminals\n\n- Alder Haulage [S1] |\n|---|\n", "- Alder Haulage"),
+        ("## Criminals\n\n- Alder | Haulage [S1]\n|---|---|\n", "- Alder"),
+        # Other list markers, and a list item whose only pipe is escaped.
+        ("## Criminals\n\n* Alder | Haulage [S1]\n|---|---|\n", "* Alder"),
+        ("## Criminals\n\n+ Alder Haulage [S1] |\n|---|\n", "+ Alder Haulage"),
+        ("## Criminals\n\n- Alder \\| Haulage [S1]\n|---|---|\n", "- Alder"),
+    ])
+    def test_list_item_with_a_delimiter_row_is_not_a_table(tmp_path, draft, fragment):
+        report = gate(tmp_path, SOURCES, draft)
+>       assert report["gate"] != "PASS", report
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Not scored: this line was not classified ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'PASS' != 'PASS'
+
+tests/test_moat_r3b_table_exemption.py:38: AssertionError
+_ test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n- Alder \\| Haulage [S1]\n|---|---|\n-- Alder] _
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5075/test_list_item_with_a_delimite4')
+draft = '## Criminals\n\n- Alder \\| Haulage [S1]\n|---|---|\n'
+fragment = '- Alder'
+
+    @pytest.mark.parametrize("draft,fragment", [
+        # The two adversary drafts (OVN-1128 M2 edge2.pseudo_table_trailing_pipe,
+        # edge.pipe_in_item).
+        ("## Criminals\n\n- Alder Haulage [S1] |\n|---|\n", "- Alder Haulage"),
+        ("## Criminals\n\n- Alder | Haulage [S1]\n|---|---|\n", "- Alder"),
+        # Other list markers, and a list item whose only pipe is escaped.
+        ("## Criminals\n\n* Alder | Haulage [S1]\n|---|---|\n", "* Alder"),
+        ("## Criminals\n\n+ Alder Haulage [S1] |\n|---|\n", "+ Alder Haulage"),
+        ("## Criminals\n\n- Alder \\| Haulage [S1]\n|---|---|\n", "- Alder"),
+    ])
+    def test_list_item_with_a_delimiter_row_is_not_a_table(tmp_path, draft, fragment):
+        report = gate(tmp_path, SOURCES, draft)
+>       assert report["gate"] != "PASS", report
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Not scored: this line was not classified ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'PASS' != 'PASS'
+
+tests/test_moat_r3b_table_exemption.py:38: AssertionError
+_ test_continuation_with_a_fake_table_suffix_is_refused[- Smith Haulage delivers cargo [S1].\n\n    Alder | Haulage [S1]\n|---|---|\n] _
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5075/test_continuation_with_a_fake_0')
+draft = '- Smith Haulage delivers cargo [S1].\n\n    Alder | Haulage [S1]\n|---|---|\n'
+
+    @pytest.mark.parametrize("draft", [
+        # Continuation paragraph indented under the item, delimiter row not
+        # indented: the delimiter is a lazy line of the item's paragraph, no table.
+        FULL_ITEM + "\n    Alder | Haulage [S1]\n|---|---|\n",
+        FULL_ITEM + "\n  Alder | Haulage [S1]\n|---|---|\n",
+        # Lazy continuation of the item's own paragraph: no table either.
+        FULL_ITEM + "Alder | Haulage [S1]\n|---|---|\n",
+        # The header's only pipe is escaped: 1 header cell vs 2 delimiter cells.
+        FULL_ITEM + "\n  Alder \\| Haulage [S1]\n  |---|---|\n",
+    ])
+    def test_continuation_with_a_fake_table_suffix_is_refused(tmp_path, draft):
+        report = gate(tmp_path, SOURCES, draft)
+>       assert report["gate"] != "PASS", report
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Checked verbatim against 1 cited source: ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'PASS' != 'PASS'
+
+tests/test_moat_r3b_table_exemption.py:54: AssertionError
+_ test_continuation_with_a_fake_table_suffix_is_refused[- Smith Haulage delivers cargo [S1].\n\n  Alder | Haulage [S1]\n|---|---|\n] _
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5075/test_continuation_with_a_fake_1')
+draft = '- Smith Haulage delivers cargo [S1].\n\n  Alder | Haulage [S1]\n|---|---|\n'
+
+    @pytest.mark.parametrize("draft", [
+        # Continuation paragraph indented under the item, delimiter row not
+        # indented: the delimiter is a lazy line of the item's paragraph, no table.
+        FULL_ITEM + "\n    Alder | Haulage [S1]\n|---|---|\n",
+        FULL_ITEM + "\n  Alder | Haulage [S1]\n|---|---|\n",
+        # Lazy continuation of the item's own paragraph: no table either.
+        FULL_ITEM + "Alder | Haulage [S1]\n|---|---|\n",
+        # The header's only pipe is escaped: 1 header cell vs 2 delimiter cells.
+        FULL_ITEM + "\n  Alder \\| Haulage [S1]\n  |---|---|\n",
+    ])
+    def test_continuation_with_a_fake_table_suffix_is_refused(tmp_path, draft):
+        report = gate(tmp_path, SOURCES, draft)
+>       assert report["gate"] != "PASS", report
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Checked verbatim against 1 cited source: ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'PASS' != 'PASS'
+
+tests/test_moat_r3b_table_exemption.py:54: AssertionError
+_ test_continuation_with_a_fake_table_suffix_is_refused[- Smith Haulage delivers cargo [S1].\nAlder | Haulage [S1]\n|---|---|\n] _
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5075/test_continuation_with_a_fake_2')
+draft = '- Smith Haulage delivers cargo [S1].\nAlder | Haulage [S1]\n|---|---|\n'
+
+    @pytest.mark.parametrize("draft", [
+        # Continuation paragraph indented under the item, delimiter row not
+        # indented: the delimiter is a lazy line of the item's paragraph, no table.
+        FULL_ITEM + "\n    Alder | Haulage [S1]\n|---|---|\n",
+        FULL_ITEM + "\n  Alder | Haulage [S1]\n|---|---|\n",
+        # Lazy continuation of the item's own paragraph: no table either.
+        FULL_ITEM + "Alder | Haulage [S1]\n|---|---|\n",
+        # The header's only pipe is escaped: 1 header cell vs 2 delimiter cells.
+        FULL_ITEM + "\n  Alder \\| Haulage [S1]\n  |---|---|\n",
+    ])
+    def test_continuation_with_a_fake_table_suffix_is_refused(tmp_path, draft):
+        report = gate(tmp_path, SOURCES, draft)
+>       assert report["gate"] != "PASS", report
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Checked verbatim against 1 cited source: ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'PASS' != 'PASS'
+
+tests/test_moat_r3b_table_exemption.py:54: AssertionError
+_ test_continuation_with_a_fake_table_suffix_is_refused[- Smith Haulage delivers cargo [S1].\n\n  Alder \\| Haulage [S1]\n  |---|---|\n] _
+
+tmp_path = PosixPath('/private/var/folders/ry/kmdls03154s9q4dp4v5nlxxw0000gn/T/pytest-of-saisumanth/pytest-5075/test_continuation_with_a_fake_3')
+draft = '- Smith Haulage delivers cargo [S1].\n\n  Alder \\| Haulage [S1]\n  |---|---|\n'
+
+    @pytest.mark.parametrize("draft", [
+        # Continuation paragraph indented under the item, delimiter row not
+        # indented: the delimiter is a lazy line of the item's paragraph, no table.
+        FULL_ITEM + "\n    Alder | Haulage [S1]\n|---|---|\n",
+        FULL_ITEM + "\n  Alder | Haulage [S1]\n|---|---|\n",
+        # Lazy continuation of the item's own paragraph: no table either.
+        FULL_ITEM + "Alder | Haulage [S1]\n|---|---|\n",
+        # The header's only pipe is escaped: 1 header cell vs 2 delimiter cells.
+        FULL_ITEM + "\n  Alder \\| Haulage [S1]\n  |---|---|\n",
+    ])
+    def test_continuation_with_a_fake_table_suffix_is_refused(tmp_path, draft):
+        report = gate(tmp_path, SOURCES, draft)
+>       assert report["gate"] != "PASS", report
+E       AssertionError: {'gate': 'PASS', 'grounding_score': 100.0, 'per_claim': [{'evidence_basis': 'Checked verbatim against 1 cited source: ...'index': 1, 'kind': 'FACTUAL', 'support_diagnostic': 'no_hedge_in_cited_sentence', ...}], 'retained_appendix': [], ...}
+E       assert 'PASS' != 'PASS'
+
+tests/test_moat_r3b_table_exemption.py:54: AssertionError
+________________ test_non_table_lines_are_never_flagged[lines0] ________________
+
+lines = ['## Criminals | Firm', '|---|---|']
+
+    @pytest.mark.parametrize("lines", [
+        ["## Criminals | Firm", "|---|---|"],
+        ["> Alder | Haulage [S1]", "|---|---|"],
+        ["> - Alder | Haulage [S1]", "> |---|---|"],
+        ["- Alder | Haulage [S1]", "|---|---|"],
+        ["1. Alder | Haulage [S1]", "|---|---|"],
+        ["- Smith", "Alder | Haulage [S1]", "|---|---|"],
+        ["Alder \\| Haulage [S1]", "|---|---|"],
+        ["    Alder | Haulage [S1]", "|---|---|"],
+        ["- | -", "|---|---|"],
+        # Fail-closed ceiling, pinned: a header holding an escaped pipe is refused
+        # even when GFM would draw it (its cells then stay in R3 scope).
+        ["| a \\| b | c |", "|---|---|", "| x | y |"],
+    ])
+    def test_non_table_lines_are_never_flagged(lines):
+>       assert gc._gfm_table_line_flags(lines) == [False] * len(lines)
+E       assert [True, True] == [False, False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:79: AssertionError
+________________ test_non_table_lines_are_never_flagged[lines1] ________________
+
+lines = ['> Alder | Haulage [S1]', '|---|---|']
+
+    @pytest.mark.parametrize("lines", [
+        ["## Criminals | Firm", "|---|---|"],
+        ["> Alder | Haulage [S1]", "|---|---|"],
+        ["> - Alder | Haulage [S1]", "> |---|---|"],
+        ["- Alder | Haulage [S1]", "|---|---|"],
+        ["1. Alder | Haulage [S1]", "|---|---|"],
+        ["- Smith", "Alder | Haulage [S1]", "|---|---|"],
+        ["Alder \\| Haulage [S1]", "|---|---|"],
+        ["    Alder | Haulage [S1]", "|---|---|"],
+        ["- | -", "|---|---|"],
+        # Fail-closed ceiling, pinned: a header holding an escaped pipe is refused
+        # even when GFM would draw it (its cells then stay in R3 scope).
+        ["| a \\| b | c |", "|---|---|", "| x | y |"],
+    ])
+    def test_non_table_lines_are_never_flagged(lines):
+>       assert gc._gfm_table_line_flags(lines) == [False] * len(lines)
+E       assert [True, True] == [False, False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:79: AssertionError
+________________ test_non_table_lines_are_never_flagged[lines3] ________________
+
+lines = ['- Alder | Haulage [S1]', '|---|---|']
+
+    @pytest.mark.parametrize("lines", [
+        ["## Criminals | Firm", "|---|---|"],
+        ["> Alder | Haulage [S1]", "|---|---|"],
+        ["> - Alder | Haulage [S1]", "> |---|---|"],
+        ["- Alder | Haulage [S1]", "|---|---|"],
+        ["1. Alder | Haulage [S1]", "|---|---|"],
+        ["- Smith", "Alder | Haulage [S1]", "|---|---|"],
+        ["Alder \\| Haulage [S1]", "|---|---|"],
+        ["    Alder | Haulage [S1]", "|---|---|"],
+        ["- | -", "|---|---|"],
+        # Fail-closed ceiling, pinned: a header holding an escaped pipe is refused
+        # even when GFM would draw it (its cells then stay in R3 scope).
+        ["| a \\| b | c |", "|---|---|", "| x | y |"],
+    ])
+    def test_non_table_lines_are_never_flagged(lines):
+>       assert gc._gfm_table_line_flags(lines) == [False] * len(lines)
+E       assert [True, True] == [False, False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:79: AssertionError
+________________ test_non_table_lines_are_never_flagged[lines4] ________________
+
+lines = ['1. Alder | Haulage [S1]', '|---|---|']
+
+    @pytest.mark.parametrize("lines", [
+        ["## Criminals | Firm", "|---|---|"],
+        ["> Alder | Haulage [S1]", "|---|---|"],
+        ["> - Alder | Haulage [S1]", "> |---|---|"],
+        ["- Alder | Haulage [S1]", "|---|---|"],
+        ["1. Alder | Haulage [S1]", "|---|---|"],
+        ["- Smith", "Alder | Haulage [S1]", "|---|---|"],
+        ["Alder \\| Haulage [S1]", "|---|---|"],
+        ["    Alder | Haulage [S1]", "|---|---|"],
+        ["- | -", "|---|---|"],
+        # Fail-closed ceiling, pinned: a header holding an escaped pipe is refused
+        # even when GFM would draw it (its cells then stay in R3 scope).
+        ["| a \\| b | c |", "|---|---|", "| x | y |"],
+    ])
+    def test_non_table_lines_are_never_flagged(lines):
+>       assert gc._gfm_table_line_flags(lines) == [False] * len(lines)
+E       assert [True, True] == [False, False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:79: AssertionError
+________________ test_non_table_lines_are_never_flagged[lines5] ________________
+
+lines = ['- Smith', 'Alder | Haulage [S1]', '|---|---|']
+
+    @pytest.mark.parametrize("lines", [
+        ["## Criminals | Firm", "|---|---|"],
+        ["> Alder | Haulage [S1]", "|---|---|"],
+        ["> - Alder | Haulage [S1]", "> |---|---|"],
+        ["- Alder | Haulage [S1]", "|---|---|"],
+        ["1. Alder | Haulage [S1]", "|---|---|"],
+        ["- Smith", "Alder | Haulage [S1]", "|---|---|"],
+        ["Alder \\| Haulage [S1]", "|---|---|"],
+        ["    Alder | Haulage [S1]", "|---|---|"],
+        ["- | -", "|---|---|"],
+        # Fail-closed ceiling, pinned: a header holding an escaped pipe is refused
+        # even when GFM would draw it (its cells then stay in R3 scope).
+        ["| a \\| b | c |", "|---|---|", "| x | y |"],
+    ])
+    def test_non_table_lines_are_never_flagged(lines):
+>       assert gc._gfm_table_line_flags(lines) == [False] * len(lines)
+E       assert [False, True, True] == [False, False, False]
+E         
+E         At index 1 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:79: AssertionError
+________________ test_non_table_lines_are_never_flagged[lines6] ________________
+
+lines = ['Alder \\| Haulage [S1]', '|---|---|']
+
+    @pytest.mark.parametrize("lines", [
+        ["## Criminals | Firm", "|---|---|"],
+        ["> Alder | Haulage [S1]", "|---|---|"],
+        ["> - Alder | Haulage [S1]", "> |---|---|"],
+        ["- Alder | Haulage [S1]", "|---|---|"],
+        ["1. Alder | Haulage [S1]", "|---|---|"],
+        ["- Smith", "Alder | Haulage [S1]", "|---|---|"],
+        ["Alder \\| Haulage [S1]", "|---|---|"],
+        ["    Alder | Haulage [S1]", "|---|---|"],
+        ["- | -", "|---|---|"],
+        # Fail-closed ceiling, pinned: a header holding an escaped pipe is refused
+        # even when GFM would draw it (its cells then stay in R3 scope).
+        ["| a \\| b | c |", "|---|---|", "| x | y |"],
+    ])
+    def test_non_table_lines_are_never_flagged(lines):
+>       assert gc._gfm_table_line_flags(lines) == [False] * len(lines)
+E       assert [True, True] == [False, False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:79: AssertionError
+________________ test_non_table_lines_are_never_flagged[lines7] ________________
+
+lines = ['    Alder | Haulage [S1]', '|---|---|']
+
+    @pytest.mark.parametrize("lines", [
+        ["## Criminals | Firm", "|---|---|"],
+        ["> Alder | Haulage [S1]", "|---|---|"],
+        ["> - Alder | Haulage [S1]", "> |---|---|"],
+        ["- Alder | Haulage [S1]", "|---|---|"],
+        ["1. Alder | Haulage [S1]", "|---|---|"],
+        ["- Smith", "Alder | Haulage [S1]", "|---|---|"],
+        ["Alder \\| Haulage [S1]", "|---|---|"],
+        ["    Alder | Haulage [S1]", "|---|---|"],
+        ["- | -", "|---|---|"],
+        # Fail-closed ceiling, pinned: a header holding an escaped pipe is refused
+        # even when GFM would draw it (its cells then stay in R3 scope).
+        ["| a \\| b | c |", "|---|---|", "| x | y |"],
+    ])
+    def test_non_table_lines_are_never_flagged(lines):
+>       assert gc._gfm_table_line_flags(lines) == [False] * len(lines)
+E       assert [True, True] == [False, False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:79: AssertionError
+________________ test_non_table_lines_are_never_flagged[lines8] ________________
+
+lines = ['- | -', '|---|---|']
+
+    @pytest.mark.parametrize("lines", [
+        ["## Criminals | Firm", "|---|---|"],
+        ["> Alder | Haulage [S1]", "|---|---|"],
+        ["> - Alder | Haulage [S1]", "> |---|---|"],
+        ["- Alder | Haulage [S1]", "|---|---|"],
+        ["1. Alder | Haulage [S1]", "|---|---|"],
+        ["- Smith", "Alder | Haulage [S1]", "|---|---|"],
+        ["Alder \\| Haulage [S1]", "|---|---|"],
+        ["    Alder | Haulage [S1]", "|---|---|"],
+        ["- | -", "|---|---|"],
+        # Fail-closed ceiling, pinned: a header holding an escaped pipe is refused
+        # even when GFM would draw it (its cells then stay in R3 scope).
+        ["| a \\| b | c |", "|---|---|", "| x | y |"],
+    ])
+    def test_non_table_lines_are_never_flagged(lines):
+>       assert gc._gfm_table_line_flags(lines) == [False] * len(lines)
+E       assert [True, True] == [False, False]
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:79: AssertionError
+________ test_a_block_start_line_ends_the_table[- Alder | Haulage [S1]] ________
+
+row = '- Alder | Haulage [S1]'
+
+    @pytest.mark.parametrize("row", [
+        "- Alder | Haulage [S1]", "## Alder | Haulage", "> Alder | Haulage [S1]",
+        "1) Alder | Haulage [S1]",
+    ])
+    def test_a_block_start_line_ends_the_table(row):
+        lines = ["| Firm | Status |", "|---|---|", "| Smith | Yes |", row, "| x | y |"]
+>       assert gc._gfm_table_line_flags(lines) == [True, True, True, False, False]
+E       assert [True, True, True, True, True] == [True, True, ... False, False]
+E         
+E         At index 3 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:88: AssertionError
+__________ test_a_block_start_line_ends_the_table[## Alder | Haulage] __________
+
+row = '## Alder | Haulage'
+
+    @pytest.mark.parametrize("row", [
+        "- Alder | Haulage [S1]", "## Alder | Haulage", "> Alder | Haulage [S1]",
+        "1) Alder | Haulage [S1]",
+    ])
+    def test_a_block_start_line_ends_the_table(row):
+        lines = ["| Firm | Status |", "|---|---|", "| Smith | Yes |", row, "| x | y |"]
+>       assert gc._gfm_table_line_flags(lines) == [True, True, True, False, False]
+E       assert [True, True, True, True, True] == [True, True, ... False, False]
+E         
+E         At index 3 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:88: AssertionError
+________ test_a_block_start_line_ends_the_table[> Alder | Haulage [S1]] ________
+
+row = '> Alder | Haulage [S1]'
+
+    @pytest.mark.parametrize("row", [
+        "- Alder | Haulage [S1]", "## Alder | Haulage", "> Alder | Haulage [S1]",
+        "1) Alder | Haulage [S1]",
+    ])
+    def test_a_block_start_line_ends_the_table(row):
+        lines = ["| Firm | Status |", "|---|---|", "| Smith | Yes |", row, "| x | y |"]
+>       assert gc._gfm_table_line_flags(lines) == [True, True, True, False, False]
+E       assert [True, True, True, True, True] == [True, True, ... False, False]
+E         
+E         At index 3 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:88: AssertionError
+_______ test_a_block_start_line_ends_the_table[1) Alder | Haulage [S1]] ________
+
+row = '1) Alder | Haulage [S1]'
+
+    @pytest.mark.parametrize("row", [
+        "- Alder | Haulage [S1]", "## Alder | Haulage", "> Alder | Haulage [S1]",
+        "1) Alder | Haulage [S1]",
+    ])
+    def test_a_block_start_line_ends_the_table(row):
+        lines = ["| Firm | Status |", "|---|---|", "| Smith | Yes |", row, "| x | y |"]
+>       assert gc._gfm_table_line_flags(lines) == [True, True, True, False, False]
+E       assert [True, True, True, True, True] == [True, True, ... False, False]
+E         
+E         At index 3 diff: True != False
+E         Use -v to get more diff
+
+tests/test_moat_r3b_table_exemption.py:88: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_moat_r3b_table_exemption.py::test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n- Alder Haulage [S1] |\n|---|\n-- Alder Haulage]
+FAILED tests/test_moat_r3b_table_exemption.py::test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n- Alder | Haulage [S1]\n|---|---|\n-- Alder]
+FAILED tests/test_moat_r3b_table_exemption.py::test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n* Alder | Haulage [S1]\n|---|---|\n-* Alder]
+FAILED tests/test_moat_r3b_table_exemption.py::test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n+ Alder Haulage [S1] |\n|---|\n-+ Alder Haulage]
+FAILED tests/test_moat_r3b_table_exemption.py::test_list_item_with_a_delimiter_row_is_not_a_table[## Criminals\n\n- Alder \\| Haulage [S1]\n|---|---|\n-- Alder]
+FAILED tests/test_moat_r3b_table_exemption.py::test_continuation_with_a_fake_table_suffix_is_refused[- Smith Haulage delivers cargo [S1].\n\n    Alder | Haulage [S1]\n|---|---|\n]
+FAILED tests/test_moat_r3b_table_exemption.py::test_continuation_with_a_fake_table_suffix_is_refused[- Smith Haulage delivers cargo [S1].\n\n  Alder | Haulage [S1]\n|---|---|\n]
+FAILED tests/test_moat_r3b_table_exemption.py::test_continuation_with_a_fake_table_suffix_is_refused[- Smith Haulage delivers cargo [S1].\nAlder | Haulage [S1]\n|---|---|\n]
+FAILED tests/test_moat_r3b_table_exemption.py::test_continuation_with_a_fake_table_suffix_is_refused[- Smith Haulage delivers cargo [S1].\n\n  Alder \\| Haulage [S1]\n  |---|---|\n]
+FAILED tests/test_moat_r3b_table_exemption.py::test_non_table_lines_are_never_flagged[lines0]
+FAILED tests/test_moat_r3b_table_exemption.py::test_non_table_lines_are_never_flagged[lines1]
+FAILED tests/test_moat_r3b_table_exemption.py::test_non_table_lines_are_never_flagged[lines3]
+FAILED tests/test_moat_r3b_table_exemption.py::test_non_table_lines_are_never_flagged[lines4]
+FAILED tests/test_moat_r3b_table_exemption.py::test_non_table_lines_are_never_flagged[lines5]
+FAILED tests/test_moat_r3b_table_exemption.py::test_non_table_lines_are_never_flagged[lines6]
+FAILED tests/test_moat_r3b_table_exemption.py::test_non_table_lines_are_never_flagged[lines7]
+FAILED tests/test_moat_r3b_table_exemption.py::test_non_table_lines_are_never_flagged[lines8]
+FAILED tests/test_moat_r3b_table_exemption.py::test_a_block_start_line_ends_the_table[- Alder | Haulage [S1]]
+FAILED tests/test_moat_r3b_table_exemption.py::test_a_block_start_line_ends_the_table[## Alder | Haulage]
+FAILED tests/test_moat_r3b_table_exemption.py::test_a_block_start_line_ends_the_table[> Alder | Haulage [S1]]
+FAILED tests/test_moat_r3b_table_exemption.py::test_a_block_start_line_ends_the_table[1) Alder | Haulage [S1]]
+21 failed, 10 passed in 4.22s
