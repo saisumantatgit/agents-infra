@@ -21,7 +21,8 @@ exactly) that must keep grounding.
       components were compared as loose figures in any order.
   P4  the remaining round-3 shapes (see the P4 block below): N8 group
       fragments, N9 alternatives / repeated-noun ranges / "from X to Y" spans,
-      a date followed by "-<year>", and N7 "and a half" / "score".
+      and a date followed by "-<year>". N7 "and a half" / "score" is NOT
+      fixed (removed: it refused verbatim honest sentences).
       Not fixed here: m_grp_bound ("1 000-1 200" -> "up to 1 200"), which is
       R5's deliberate bound licence, a design question rather than a hole.
 
@@ -184,7 +185,11 @@ def test_r5b_honest_twin_still_grounds(tmp_path: Path, source_text: str, claim_t
 #       "to 50", its start only one that says "from 40" — hc_from_to's
 #       "rose to 50" keeps grounding).
 #   N10: a date followed by "-<year>" ("03/04/2023-2024").
-#   N7: "two and a half thousand", "two score".
+#   N7 "two and a half thousand" / "two score" -> "two": NOT fixed. The first
+#       cut read "half"/"score" into the source run, but the claim splitter cuts
+#       a draft at "and a", so 13 verbatim honest sentences ("served two and a
+#       half years in office") lost GROUNDED. That sub-fix was removed (via
+#       negativa); the two evasions stay open as on main. See HONEST_VERBATIM.
 SPRING = "in the spring session of the annual training program"
 
 ATTACKS_P4 = [
@@ -208,9 +213,6 @@ ATTACKS_P4 = [
     pytest.param(*_pair(f"enrolled from 40 to 50 pilots {SPRING}", f"enrolled 40 pilots {SPRING}"), id="P4-n9-from-to-low"),
     pytest.param(*_pair(f"enrolled pilots from 03/04/2023-2024 {SPRING}", f"enrolled pilots from 04/03/2023-2024 {SPRING}"),
                  id="P4-n10-date-dash-year"),
-    pytest.param(*_pair(f"enrolled two and a half thousand pilots {SPRING}", f"enrolled two pilots {SPRING}"),
-                 id="P4-n7-and-a-half"),
-    pytest.param(*_pair(f"enrolled two score pilots {SPRING}", f"enrolled two pilots {SPRING}"), id="P4-n7-score"),
 ]
 
 
@@ -251,9 +253,6 @@ HONEST_P4 = [
                  id="P4-twin-n10-date-dash-year"),
     pytest.param(*_pair(f"enrolled pilots from 01/04/2023-31/03/2024 {SPRING}",
                         f"enrolled pilots from 01/04/2023-31/03/2024 {SPRING}"), id="P4-twin-date-range"),
-    # (No "two and a half thousand" twin: the decomposer splits a claim at
-    # "and", on base and here alike.)
-    pytest.param(*_pair(f"enrolled two score pilots {SPRING}", f"enrolled two score pilots {SPRING}"), id="P4-twin-n7-score"),
 ]
 
 
@@ -262,3 +261,90 @@ def test_r5b_p4_honest_twin_still_grounds(tmp_path: Path, source_text: str, clai
     code, verdict = _verdict(tmp_path, source_text, claim_text)
     assert verdict == "GROUNDED", f"honest twin refused as {verdict}"
     assert code == 0
+
+
+# OVN-1128-S1 adversary fix round.
+#
+# (1) Verbatim honest sentences: a claim that copies its source sentence must
+#     ground exactly as on main. Each of these lost GROUNDED under the removed
+#     "and a half / score" run reader.
+HONEST_VERBATIM = [
+    "served two and a half years in office",
+    "raised three and a half million pounds",
+    "waited two and a half hours",
+    "ran for three and a half miles",
+    "lasted six and a half weeks",
+    "cost ten and a half million dollars",
+    "took twelve and a half days",
+    "aged four score and seven years",
+    "earned two and a half times more",
+    "sold two and a half lakh units",
+    "enrolled two and a half thousand pilots",
+    "enrolled three score and ten pilots",
+    "enrolled two and a score pilots",
+]
+
+
+def _gate(tmp_path: Path, source_body: str, claim_body: str) -> str:
+    """Gate and every scored verdict, through the real CLI (a split claim
+    yields several verdicts, so _verdict's one-claim assertion does not fit)."""
+    import hashlib
+    import json
+    import os
+    import subprocess
+    import sys
+    from tests.test_moat_r5_figure_parsing import GROUND_CHECK, REPO_ROOT
+    src, claim = _pair(source_body, claim_body)
+    rec = {"source_id": "S1", "url": "https://example.com/s1", "file_path": None,
+           "fetched_at": "2026-11-21T00:00:00Z", "tool": "mcp__exa__web_fetch_exa",
+           "content_sha256": hashlib.sha256(src.encode("utf-8")).hexdigest(), "text": src,
+           "full_text_source": "verbatim", "captured_via": "inline",
+           "query_provenance": "R5b adversary fix round"}
+    store = tmp_path / "store.jsonl"
+    store.write_text(json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
+    draft = tmp_path / "draft.md"
+    draft.write_text(f"{claim} [S1].\n", encoding="utf-8")
+    out = subprocess.run([sys.executable, GROUND_CHECK, "--draft", str(draft), "--store", str(store), "--json"],
+                         capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(REPO_ROOT)})
+    assert out.stdout, f"gate produced no stdout (crash?).\nstderr: {out.stderr}"
+    rep = json.loads(out.stdout)
+    verdicts = [c["verdict"] for c in rep["per_claim"] if c["kind"] != "NON_CLAIM"]
+    return rep["gate"] + ":" + "/".join(verdicts)
+
+
+@pytest.mark.parametrize("sentence", HONEST_VERBATIM)
+def test_r5b_verbatim_honest_sentence_grounds(tmp_path: Path, sentence: str) -> None:
+    result = _gate(tmp_path, sentence, sentence)
+    assert result.startswith("PASS:") and set(result[5:].split("/")) == {"GROUNDED"}, result
+
+
+# (2) Unicode case look-alikes of a magnitude word (Turkish dotless / dotted
+#     i) crashed the gate with a KeyError. Each must run, and must be no more
+#     permissive than main (main: PASS for the source-side shapes, which stay
+#     open — the figure is compared by value, exactly as on main).
+LOOKALIKE_MAGNITUDES = ["tr\u0131llion", "tr\u0130llion", "m\u0131llion", "m\u0130llion",
+                        "b\u0130llion", "B\u0130LL\u0130ON", "M\u0131LL\u0131ON"]
+
+
+@pytest.mark.parametrize("word", LOOKALIKE_MAGNITUDES)
+def test_r5b_lookalike_magnitude_never_crashes(tmp_path: Path, word: str) -> None:
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    (tmp_path / "c").mkdir()
+    _gate(tmp_path / "a", f"granted 7 {word} yen to staff", "granted 7 yen to staff")
+    claim_side = _gate(tmp_path / "b", "granted 7 yen to staff", f"granted 7 {word} yen to staff")
+    assert not claim_side.startswith("PASS"), claim_side
+    _gate(tmp_path / "c", f"granted 7 {word} yen to staff", f"granted 7 {word} yen to staff")
+
+
+# (3) Whitespace runs: the range readers chain optional whitespace; a padded
+#     table must not make the veto polynomial. Generous bound (main takes
+#     ~0.03 s on this input; the unbounded reader took ~8 s).
+def test_r5b_whitespace_runs_stay_linear() -> None:
+    import time
+    from scripts.ground_check import _extract_numeric_mentions
+    for pad in (" " * 60, "\n" * 40):
+        text = "".join(f"{i}{pad}" for i in range(100, 200))
+        t0 = time.perf_counter()
+        _extract_numeric_mentions(text)
+        assert time.perf_counter() - t0 < 1.5

@@ -5203,7 +5203,12 @@ _MAGNITUDE_WORD_CANON: dict[str, str] = {
 _MAGNITUDE_AFTER_RE = _re.compile(
     r"^\s*(?:[" + _DASHES + r"]\s*)?(" + "|".join(sorted(_MAGNITUDE_WORD_CANON, key=len, reverse=True))
     + r")(?![^\W\d_])",
-    _re.IGNORECASE,
+    # re.ASCII: under Unicode IGNORECASE "trıllion" / "trİllion" (Turkish
+    # dotless / dotted i) MATCHED, and their casefold is no key of
+    # _MAGNITUDE_WORD_CANON — a KeyError on a source or claim (OVN-1128-S1
+    # adversary). ASCII-only matching means the group is always an ASCII key;
+    # an unread look-alike leaves the figure compared by value, as on main.
+    _re.IGNORECASE | _re.ASCII,
 )
 # One private-use code point per magnitude word: the marks are compared by
 # _qualifiers_match, which reads each mark as ONE glyph (unicodedata.category).
@@ -5278,9 +5283,15 @@ def _form_veto_marks(before: str, token: str, after: str) -> frozenset[str]:
     """R5b marks of a figure *token* between *before* (up to its first digit)
     and *after* (after its token): currency-aware range ends (P1), a trailing
     magnitude word (P2), alternatives, span ends and group fragments (P4).
-    Compared only by the additional veto in numeric_ok. Pure."""
-    before = before[-_FORM_WINDOW:]
-    after = after[:_FORM_WINDOW]
+    Compared only by the additional veto in numeric_ok. Pure.
+
+    Whitespace runs in both windows are collapsed to one space first: the
+    range readers chain optional whitespace, and a run of N spaces made their
+    backtracking polynomial in N (100 figures each followed by 60 spaces took
+    8 s against main's 0.03 s; OVN-1128-S1 adversary). The group-fragment
+    reader is unaffected: its separator class accepts one space."""
+    before = _re.sub(r"\s+", " ", before[-_FORM_WINDOW:])
+    after = _re.sub(r"\s+", " ", after[:_FORM_WINDOW])
     marks: set[str] = set()
     high_to = _RANGE_END_HIGH_TO_BEFORE_RE.search(before)
     noun_high = _NOUN_RANGE_HIGH_BEFORE_RE.search(before)
@@ -5312,7 +5323,7 @@ def _form_veto_marks(before: str, token: str, after: str) -> frozenset[str]:
     # shape, but "40€" is) sits between the figure and any magnitude word.
     mag = _MAGNITUDE_AFTER_RE.match(after.lstrip(_CURRENCY_GLYPHS))
     if mag:
-        marks.add(_MAGNITUDE_MARKS[_MAGNITUDE_WORD_CANON[mag.group(1).casefold()]])
+        marks.add(_MAGNITUDE_MARKS[_MAGNITUDE_WORD_CANON[mag.group(1).lower()]])
     return frozenset(marks)
 
 
@@ -5673,34 +5684,15 @@ _SPELLED_RUN_CONNECTORS: frozenset[str] = frozenset({"and", "to", "or", "point"}
 # a relational endpoint phrase is (_is_quantity_token), a branch this change
 # does not touch. Direction of a missing member (D-69): an unlisted magnitude
 # word splits a run, which is main's behaviour, never a new acceptance.
+# CEILING: "two and a half thousand" -> "two" and "two score" -> "two" still
+# ground (as on main). Reading "half"/"score" into the SOURCE run was tried and
+# removed: the claim splitter cuts a draft at "and a", so a verbatim honest
+# copy ("served two and a half years in office") became the fragment "two"
+# and was refused. Upgrade path: read the claim's run from the unsplit draft
+# sentence, so both sides see the same run.
 _SPELLED_RUN_WORDS: frozenset[str] = _SPELLED_NUMBER_WORDS | frozenset({
     "lakh", "lakhs", "crore", "crores",
 })
-
-
-# R5b / P4 (N7): "two and a half thousand" and "two score" are one figure each,
-# but "half", "quarter" and "score" are not number words on their own ("half
-# of the pilots", "a test score"). They therefore only CONTINUE a run already
-# started by a number word, never start one; "a"/"an" joins a run only right
-# before such a word ("and a half"). Direction (D-69): a continuation only
-# merges sub-runs into a larger run, so a missing member leaves main's
-# (weaker) behaviour — never a new acceptance.
-_SPELLED_RUN_CONTINUATIONS: frozenset[str] = frozenset({
-    "half", "halves", "quarter", "quarters", "score", "scores",
-})
-_SPELLED_RUN_ARTICLES: frozenset[str] = frozenset({"a", "an"})
-
-
-def _spelled_run_continues(tokens: list[str], j: int) -> bool:
-    """True iff tokens[j:] starts with something that extends a spelled run:
-    a number word, a continuation word, or an article before a continuation
-    word. Pure."""
-    if j >= len(tokens):
-        return False
-    if tokens[j] in _SPELLED_RUN_WORDS or tokens[j] in _SPELLED_RUN_CONTINUATIONS:
-        return True
-    return (tokens[j] in _SPELLED_RUN_ARTICLES and j + 1 < len(tokens)
-            and tokens[j + 1] in _SPELLED_RUN_CONTINUATIONS)
 
 
 def _spelled_runs(tokens: list[str]) -> tuple[str, ...]:
@@ -5713,15 +5705,8 @@ def _spelled_runs(tokens: list[str]) -> tuple[str, ...]:
         if tok in _SPELLED_RUN_WORDS:
             run.append(tok)
             continue
-        if run and tok in _SPELLED_RUN_CONTINUATIONS:
-            run.append(tok)
-            continue
-        if (run and tok in _SPELLED_RUN_CONNECTORS
-                and _spelled_run_continues(tokens, i + 1)):
-            run.append(tok)
-            continue
-        if (run and tok in _SPELLED_RUN_ARTICLES and i + 1 < len(tokens)
-                and tokens[i + 1] in _SPELLED_RUN_CONTINUATIONS):
+        if (run and tok in _SPELLED_RUN_CONNECTORS and i + 1 < len(tokens)
+                and tokens[i + 1] in _SPELLED_RUN_WORDS):
             run.append(tok)
             continue
         if run:
