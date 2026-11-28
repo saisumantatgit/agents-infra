@@ -5125,13 +5125,263 @@ def _figure_marks_agree(claim_quals: frozenset[str], bound: str | None,
     return _qualifiers_match(claim_quals, source_quals - {bound})
 
 
+# R5b / P1 (OVN-1128-S1; C2 adversary round 3): a range written with ANY
+# currency glyph is a range. The R5 range readers above allow only "$" next to
+# a range figure, so "£40-£50", "€40–€50", "40€-50€", "£40 to £50" and
+# "between £40 and £50" were read as two bare figures, and a claim of one
+# endpoint ("£50", or a bare "50") certified PASS:GROUNDED.
+#
+# The glyph class is the whole Unicode currency category (Sc), not a list of
+# symbols, so a missing member cannot exist. It is computed once from the
+# Unicode database; Sc has no code point at or above U+20000 (asserted below,
+# so a future Unicode version that adds one fails loud here instead of being
+# silently unread).
+#
+# WHY A SEPARATE VETO rather than widening the R5 regexes in place: the R5
+# marks feed a qualifier-set EQUALITY, and equality is not monotone — giving
+# the CLAIM a mark it lacked can make it equal to a source that had that mark
+# ("£40-£50" against a currency-less "40-50" would newly ground). These marks
+# are therefore compared in a second, additional check (numeric_ok) that can
+# only refuse a match the R5 checks already accepted. Fail-closed by
+# construction: it adds a `continue`, never removes one.
+_CURRENCY_SCAN_LIMIT = 0x20000
+_CURRENCY_GLYPHS = "".join(
+    chr(c) for c in range(_CURRENCY_SCAN_LIMIT) if unicodedata.category(chr(c)) == "Sc")
+if not _CURRENCY_GLYPHS or "$" not in _CURRENCY_GLYPHS or "£" not in _CURRENCY_GLYPHS:
+    raise RuntimeError("unicodedata yielded no usable currency (Sc) class")
+_CUR1 = "[" + _re.escape(_CURRENCY_GLYPHS) + "]"
+_CUR = _CUR1 + "?"
+_CUR_NUM = r"\d[\d,.]*(?: \d{3}(?!\d))*"
+_RANGE_END_HIGH_BEFORE_RE = _re.compile(
+    r"(?:" + _CUR_NUM + r"\s*" + _CUR + r"\s*" + _FIGURE_SUFFIX_WORDS + r"?\s*" + _CUR
+    + r"\s*[" + _DASHES + r"]\s*"
+    r"|\bbetween\s+" + _CUR + r"\s*" + _CUR_NUM + r"\s*" + _CUR + r"\s*"
+    + _FIGURE_SUFFIX_WORDS + r"?\s*" + _CUR + r"\s+and\s+)" + _CUR + r"\s*$",
+    _re.IGNORECASE,
+)
+_RANGE_END_HIGH_TO_BEFORE_RE = _re.compile(
+    r"(\b(?:from|by)\s+)?" + _CUR + r"\s*(?<![\d,.])" + _CUR_NUM + r"\s*" + _CUR + r"\s*"
+    + _FIGURE_SUFFIX_WORDS + r"?\s*" + _CUR + r"\s+(?:to|through)\s+" + _CUR + r"\s*$",
+    _re.IGNORECASE,
+)
+_RANGE_END_CHANGE_BEFORE_RE = _re.compile(
+    r"\b(?:from|by)\s+" + _CUR + r"\s*$", _re.IGNORECASE)
+_RANGE_END_LOW_AFTER_RE = _re.compile(
+    r"^\s*" + _CUR + r"\s*[" + _DASHES + r"]\s*" + _CUR + r"\s*\d", _re.IGNORECASE)
+_RANGE_END_LOW_TO_AFTER_RE = _re.compile(
+    r"^\s*(?:" + _CUR1 + r"\s+)?(?:to|through)\s+" + _CUR + r"\s*\d", _re.IGNORECASE)
+_RANGE_END_BETWEEN_BEFORE_RE = _re.compile(
+    r"\bbetween\s+" + _CUR + r"\s*$", _re.IGNORECASE)
+_RANGE_END_BETWEEN_AFTER_RE = _re.compile(
+    r"^\s*(?:" + _CUR1 + r"\s+)?and\s+" + _CUR + r"\s*\d", _re.IGNORECASE)
+
+# R5b / P2 (digit form): a MAGNITUDE WORD written after a figure is part of
+# it. "5 crore" is fifty million, "2 lakh" two hundred thousand, "2 thousand"
+# two thousand; the numeric regex consumes only "million"/"billion"/"k"/"m"
+# as suffixes, so "5 crore" was read as the figure 5 and a claim of "5"
+# certified PASS:GROUNDED. The word is a mark compared in the same additional
+# veto: both figures must carry the same magnitude word, or neither. No value
+# is computed from it, so "2 lakh" never grounds "200,000" (that would be a
+# PASS-enabling change, CLAUDE.md Escalation #1).
+# 1 lakh = 100,000 and 1 crore = 10,000,000 by definition; they are members of
+# the same closed lexicon as "thousand"/"million". Direction of a missing
+# member (D-69): an unlisted magnitude word leaves the figure compared by value
+# alone, i.e. main's behaviour — never a new acceptance.
+# CEILING: a magnitude word separated from the figure by anything but spaces
+# or one hyphen ("5 (five) crore") is not read; the figure is compared by
+# value as on main. Upgrade path: read the figure's whole noun phrase.
+_MAGNITUDE_WORD_CANON: dict[str, str] = {
+    "hundred": "hundred", "hundreds": "hundred",
+    "thousand": "thousand", "thousands": "thousand",
+    "lakh": "lakh", "lakhs": "lakh",
+    "crore": "crore", "crores": "crore",
+    "million": "million", "millions": "million",
+    "billion": "billion", "billions": "billion",
+    "trillion": "trillion", "trillions": "trillion",
+    "dozen": "dozen", "dozens": "dozen",
+}
+_MAGNITUDE_AFTER_RE = _re.compile(
+    r"^\s*(?:[" + _DASHES + r"]\s*)?(" + "|".join(sorted(_MAGNITUDE_WORD_CANON, key=len, reverse=True))
+    + r")(?![^\W\d_])",
+    # re.ASCII: under Unicode IGNORECASE "trıllion" / "trİllion" (Turkish
+    # dotless / dotted i) MATCHED, and their casefold is no key of
+    # _MAGNITUDE_WORD_CANON — a KeyError on a source or claim (OVN-1128-S1
+    # adversary). ASCII-only matching means the group is always an ASCII key;
+    # an unread look-alike leaves the figure compared by value, as on main.
+    _re.IGNORECASE | _re.ASCII,
+)
+# One private-use code point per magnitude word: the marks are compared by
+# _qualifiers_match, which reads each mark as ONE glyph (unicodedata.category).
+_MAGNITUDE_MARKS: dict[str, str] = {
+    "hundred": "\ue010", "thousand": "\ue011", "lakh": "\ue012", "crore": "\ue013",
+    "million": "\ue014", "billion": "\ue015", "trillion": "\ue016", "dozen": "\ue017",
+}
+
+
+# R5b / P4 (N9 alternatives): "40-to-50" and "40 or 50" state two figures
+# exactly as "40-50" does; one of them is not the source's figure. Read as the
+# same LOW / HIGH range ends (so "up to 50" keeps its bound licence).
+_ALT_JOIN = r"(?:\s*[" + _DASHES + r"]\s*(?:to|through)\s*[" + _DASHES + r"]\s*|\s*\bor\s+)"
+_ALT_HIGH_BEFORE_RE = _re.compile(
+    _CUR_NUM + r"\s*" + _CUR + r"\s*" + _FIGURE_SUFFIX_WORDS + r"?\s*" + _CUR + _ALT_JOIN + _CUR + r"\s*$",
+    _re.IGNORECASE)
+_ALT_LOW_AFTER_RE = _re.compile(r"^\s*" + _CUR + _ALT_JOIN + _CUR + r"\s*\d", _re.IGNORECASE)
+# R5b / P4 (N9, repeated noun): "40 pilots to 50 pilots" is the range "40-50
+# pilots" with its noun written twice. Keyed on the SAME word after both
+# figures, read from the source; a different noun ("gave 40 pilots to 50
+# instructors") is not read as a range.
+_NOUN_RANGE_HIGH_BEFORE_RE = _re.compile(
+    r"(\b(?:from|by)\s+)?" + _CUR + r"\s*(?<![\d,.])" + _CUR_NUM + r"\s*" + _CUR
+    + r"\s+([^\W\d_]+)\s+(?:to|through)\s+" + _CUR + r"\s*$", _re.IGNORECASE)
+_NOUN_RANGE_LOW_AFTER_RE = _re.compile(
+    r"^\s*" + _CUR + r"\s*([^\W\d_]+)\s+(?:to|through)\s+" + _CUR + r"\s*" + _CUR_NUM
+    + r"\s*" + _CUR + r"\s+\1(?![^\W\d_])", _re.IGNORECASE)
+_RANGE_END_FROM_BEFORE_RE = _re.compile(r"\bfrom\s+" + _CUR + r"\s*$", _re.IGNORECASE)
+
+# R5b / P4 (N9, span): "from 40 to 50" was read as a CHANGE of value (R5's
+# ceiling), so "enrolled 50 pilots" grounded against "enrolled from 40 to 50
+# pilots". Its end figure now carries _CHANGE_TO_MARK and its start
+# _CHANGE_FROM_MARK. These are not compared by equality: a source figure
+# carrying one matches only a claim figure written right after the same word
+# ("rose to 50", "from 40"), so hc_from_to's honest "rose to 50" keeps
+# grounding while a bare "50" is refused. "by" ("rose by 300 to 1,000") is
+# NOT marked: its figures are a delta and a value, each a real figure.
+# CEILING: the licence is the word "to" / "from" before the claim figure,
+# which the claim's author writes; "enrolled to 50 pilots" (ungrammatical)
+# passes this check. Upgrade path: require the claim's verb phrase to match
+# the source's around the figure.
+_CHANGE_TO_MARK = "\ue020"
+_CHANGE_FROM_MARK = "\ue021"
+_CHANGE_MARKS: frozenset[str] = frozenset({_CHANGE_TO_MARK, _CHANGE_FROM_MARK})
+_CHANGE_TO_BEFORE_RE = _re.compile(
+    r"\bfrom\s+" + _CUR + r"\s*(?<![\d,.])" + _CUR_NUM + r"\s*" + _CUR + r"\s*"
+    + _FIGURE_SUFFIX_WORDS + r"?\s*" + _CUR + r"\s+(?:to|through)\s+" + _CUR + r"\s*$",
+    _re.IGNORECASE)
+_CLAIM_TO_BEFORE_RE = _re.compile(r"\b(?:to|through)\s+" + _CUR + r"\s*$", _re.IGNORECASE)
+
+# R5b / P4 (N8 fragments): the R5 grouped reader joins "1 200" only after a
+# word boundary it accepts, so "total:1 200", "pilots-1 200", "and/1 200",
+# "1'200", "1  200", "1\u200b200" and "1 200,5" read as the figures 1 and 200
+# and a claim of "200" matched the fragment. A 3-digit group glued to a
+# preceding 1-3 digit group by a grouping-like separator carries
+# _GROUP_TAIL_MARK; that preceding group carries _GROUP_HEAD_MARK. Compared by
+# equality, so an honest claim written the same way carries the same marks.
+# A 4-digit group ("in 2019 200 pilots") is a year, not a group head, and is
+# not marked.
+# CEILING: two separate counts written side by side in a 1-3 / 3 digit shape
+# ("12 100-page manuals") are read as one grouped figure and a claim of either
+# is refused (Error-A, recoverable). Upgrade path: read grouping only where
+# the source writes it consistently.
+_GROUP_TAIL_MARK = "\ue022"
+_GROUP_HEAD_MARK = "\ue023"
+_GROUP_SEP = "[\\s'\u2019\u02bc\u2032\u200b\u200c\u200d\u2060\ufeff]+"
+_GROUP_TAIL_BEFORE_RE = _re.compile(r"(?<![\d,.])\d{1,3}" + _GROUP_SEP + r"$")
+_GROUP_HEAD_AFTER_RE = _re.compile(r"^" + _GROUP_SEP + r"\d{3}(?!\d)")
+
+
+def _form_veto_marks(before: str, token: str, after: str) -> frozenset[str]:
+    """R5b marks of a figure *token* between *before* (up to its first digit)
+    and *after* (after its token): currency-aware range ends (P1), a trailing
+    magnitude word (P2), alternatives, span ends and group fragments (P4).
+    Compared only by the additional veto in numeric_ok. Pure.
+
+    Whitespace runs in both windows are collapsed to one space first: the
+    range readers chain optional whitespace, and a run of N spaces made their
+    backtracking polynomial in N (100 figures each followed by 60 spaces took
+    8 s against main's 0.03 s; OVN-1128-S1 adversary). The group-fragment
+    reader is unaffected: its separator class accepts one space."""
+    before = _re.sub(r"\s+", " ", before[-_FORM_WINDOW:])
+    after = _re.sub(r"\s+", " ", after[:_FORM_WINDOW])
+    marks: set[str] = set()
+    high_to = _RANGE_END_HIGH_TO_BEFORE_RE.search(before)
+    noun_high = _NOUN_RANGE_HIGH_BEFORE_RE.search(before)
+    if (_RANGE_END_HIGH_BEFORE_RE.search(before) or (high_to and not high_to.group(1))
+            or _ALT_HIGH_BEFORE_RE.search(before)
+            or (noun_high and not noun_high.group(1)
+                and _re.match(r"\s*" + _re.escape(noun_high.group(2)) + r"(?![^\W\d_])",
+                              after, _re.IGNORECASE))):
+        marks.add(_RANGE_HIGH_MARK)
+    if _RANGE_END_LOW_AFTER_RE.match(after) or (
+            _RANGE_END_LOW_TO_AFTER_RE.match(after)
+            and not _RANGE_END_CHANGE_BEFORE_RE.search(before)) or (
+            _RANGE_END_BETWEEN_BEFORE_RE.search(before)
+            and _RANGE_END_BETWEEN_AFTER_RE.match(after)) or (
+            _ALT_LOW_AFTER_RE.match(after)) or (
+            _NOUN_RANGE_LOW_AFTER_RE.match(after)
+            and not _RANGE_END_CHANGE_BEFORE_RE.search(before)):
+        marks.add(_RANGE_LOW_MARK)
+    if _CHANGE_TO_BEFORE_RE.search(before):
+        marks.add(_CHANGE_TO_MARK)
+    if _RANGE_END_FROM_BEFORE_RE.search(before) and _RANGE_END_LOW_TO_AFTER_RE.match(after):
+        marks.add(_CHANGE_FROM_MARK)
+    digits = token.lstrip("$")
+    if _re.match(r"\d{3}(?!\d)", digits) and _GROUP_TAIL_BEFORE_RE.search(before):
+        marks.add(_GROUP_TAIL_MARK)
+    if _re.fullmatch(r"\d{1,3}", digits.strip()) and _GROUP_HEAD_AFTER_RE.match(after):
+        marks.add(_GROUP_HEAD_MARK)
+    # A currency glyph written right after the figure ("40€ lakh" is not a
+    # shape, but "40€" is) sits between the figure and any magnitude word.
+    mag = _MAGNITUDE_AFTER_RE.match(after.lstrip(_CURRENCY_GLYPHS))
+    if mag:
+        marks.add(_MAGNITUDE_MARKS[_MAGNITUDE_WORD_CANON[mag.group(1).lower()]])
+    return frozenset(marks)
+
+
+def _claim_change_licence(before: str) -> frozenset[str]:
+    """The span-end marks a claim figure's own wording licenses: "to 50" ->
+    _CHANGE_TO_MARK, "from 40" -> _CHANGE_FROM_MARK. Pure."""
+    before = before[-_FORM_WINDOW:]
+    out: set[str] = set()
+    if _CLAIM_TO_BEFORE_RE.search(before):
+        out.add(_CHANGE_TO_MARK)
+    if _RANGE_END_FROM_BEFORE_RE.search(before):
+        out.add(_CHANGE_FROM_MARK)
+    return frozenset(out)
+
+
+def _claim_bound_veto_mark(before: str) -> str | None:
+    """As _claim_bound_mark, but reading a bound before ANY currency glyph
+    ("up to £50"). Pure."""
+    before = before[-_FORM_WINDOW:]
+    if _re.search(r"\b(?:up\s+to|at\s+most|no\s+more\s+than)\s+" + _CUR + r"\s*$",
+                  before, _re.IGNORECASE):
+        return _RANGE_HIGH_MARK
+    if _re.search(r"\b(?:at\s+least|no\s+fewer\s+than|no\s+less\s+than)\s+" + _CUR + r"\s*$",
+                  before, _re.IGNORECASE):
+        return _RANGE_LOW_MARK
+    return None
+
+
+# R5b / P3: a slash/dash date followed by a hyphen-WORD ("03/04/2023-dated
+# memo", "2023-03-04-based", "03/04/2023-the") is still a date. _DATE_RE
+# refuses a date followed by "-" unless another date follows (so a date range
+# reads as two dates), which made "03/04/2023-dated" no date at all: its
+# components were compared as loose figures, in any order, and the swapped
+# "04/03/2023-dated" certified PASS:GROUNDED. This reader also accepts "-"
+# followed by a letter. It drives ONE additional check in numeric_ok (each
+# such claim date must be written identically, as such a date, in a source);
+# _DATE_RE and every check that consults it are unchanged, so this can only
+# add a refusal.
+# P4 extends the same reader to a date followed by "-<digits>"
+# ("03/04/2023-2024", d_dash_year): ANY "-" suffix leaves the date a date.
+_DATE_ANY_SUFFIX_RE = _re.compile(
+    r"(?<![\w/.])(?<![^\d]-)\d{1,4}([/\-])\d{1,2}\1\d{1,4}"
+    r"(?!\w|/\w|\.\d)")
+
+
+def _suffixed_dates(text: str) -> tuple[str, ...]:
+    """Every date in *text* as _DATE_ANY_SUFFIX_RE reads it, in order. Pure."""
+    return tuple(m.group(0) for m in _DATE_ANY_SUFFIX_RE.finditer(text))
+
+
 def _extract_numeric_mentions(
     text: str,
-) -> list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool]]:
+) -> list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool, frozenset[str]]]:
     """Return all parseable (value, unit, rate, quantity, qualifiers,
-    fraction_digits, in_date) tuples in *text*. `in_date` is True for a digit
-    group inside a slash/dash date (R5 / N10): numeric_ok lets it match only a
-    claim figure that is itself inside a date.
+    fraction_digits, in_date, veto_marks) tuples in *text*. `in_date` is True
+    for a digit group inside a slash/dash date (R5 / N10): numeric_ok lets it
+    match only a claim figure that is itself inside a date. `veto_marks` are
+    the R5b marks (_form_veto_marks) compared by numeric_ok's additional veto.
 
     NFKC-normalizes before scanning; the dimensional context (measured quantity
     + rate denominator) is read from the windows around each numeric mention:
@@ -5140,7 +5390,8 @@ def _extract_numeric_mentions(
     May contain duplicates. Pure function.
     """
     normalized = _nfkc(text)
-    out: list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool]] = []
+    out: list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool,
+                    frozenset[str]]] = []
     dates = _date_spans(normalized)
     for m in _SOURCE_NUMERIC_RE.finditer(normalized):
         _tok = m.group(0)
@@ -5161,7 +5412,9 @@ def _extract_numeric_mentions(
                 normalized[:digit_start], m.group(0), normalized[m.end():]
             )
             in_date = any(lo <= m.start() < hi for lo, hi in dates)
-            out.append((value, unit, rate, quantity, quals, _fraction_digits(m.group(0)), in_date))
+            veto = _form_veto_marks(normalized[:digit_start], m.group(0), normalized[m.end():])
+            out.append((value, unit, rate, quantity, quals, _fraction_digits(m.group(0)), in_date,
+                        veto))
     return out
 
 
@@ -5203,7 +5456,8 @@ def numeric_ok(claim: Claim, sources: list[RetrievedSource]) -> bool:
         return False
 
     # Pre-compute all source (value, unit, rate, quantity) mentions once.
-    source_mentions: list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool]] = []
+    source_mentions: list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool,
+                                frozenset[str]]] = []
     for source in sources:
         source_mentions.extend(_extract_numeric_mentions(source.text))
 
@@ -5241,6 +5495,11 @@ def numeric_ok(claim: Claim, sources: list[RetrievedSource]) -> bool:
         # R5 / N10: an unlocatable token is treated as NOT in a date, so it can
         # never borrow a source date's digits (fail-closed).
         claim_in_date = False
+        # R5b: an unlocatable token states no range end and no magnitude word,
+        # so it can match only a source figure that states none either.
+        claim_veto: frozenset[str] = frozenset()
+        claim_veto_bound: str | None = None
+        claim_licence: frozenset[str] = frozenset()
         pos = claim_text_normalized.find(token, search_from)
         if pos == -1:
             pos = claim_text_normalized.find(token)
@@ -5259,10 +5518,14 @@ def numeric_ok(claim: Claim, sources: list[RetrievedSource]) -> bool:
             )
             claim_bound = _claim_bound_mark(claim_text_normalized[:digit_start])
             claim_in_date = any(lo <= pos < hi for lo, hi in claim_dates)
+            claim_veto = _form_veto_marks(
+                claim_text_normalized[:digit_start], token, claim_text_normalized[token_end:])
+            claim_veto_bound = _claim_bound_veto_mark(claim_text_normalized[:digit_start])
+            claim_licence = _claim_change_licence(claim_text_normalized[:digit_start])
             search_from = token_end
 
         matched = False
-        for s_val, s_unit, s_rate, s_quantity, s_quals, s_frac, s_in_date in source_mentions:
+        for s_val, s_unit, s_rate, s_quantity, s_quals, s_frac, s_in_date, s_veto in source_mentions:
             if claim_val != s_val or claim_unit != s_unit:
                 continue
             # R5 / N10: a digit group of a source DATE is not a standalone
@@ -5277,6 +5540,16 @@ def numeric_ok(claim: Claim, sources: list[RetrievedSource]) -> bool:
             # must be stated identically on both sides; R5 adds grouping and
             # range ends, with a stated bound admitting its own range end.
             if not _figure_marks_agree(claim_quals, claim_bound, s_quals):
+                continue
+            # R5b, ADDITIONAL (can only refuse): currency-aware range ends and
+            # a trailing magnitude word must agree too, a stated bound again
+            # admitting its own range end.
+            if not _figure_marks_agree(claim_veto - _CHANGE_MARKS, claim_veto_bound,
+                                       s_veto - _CHANGE_MARKS):
+                continue
+            # R5b / P4: a span end ("from 40 to 50") matches only a claim
+            # figure whose own wording states that end ("to 50", "from 40").
+            if not (s_veto & _CHANGE_MARKS) <= claim_licence:
                 continue
             # An asserted rate/quantity must be matched by the source mention;
             # an unasserted one imposes no constraint.
@@ -5296,6 +5569,13 @@ def numeric_ok(claim: Claim, sources: list[RetrievedSource]) -> bool:
     # cannot be reordered ("04/03/2023" against "03/04/2023").
     for lo, hi in claim_dates:
         if not _date_in_sources(claim_text_normalized[lo:hi], sources):
+            return False
+
+    # R5b / P3, ADDITIONAL: a date followed by a hyphen-word ("03/04/2023-dated")
+    # must also be written identically, as such a date, in a source.
+    source_word_dates = {d for src in sources for d in _suffixed_dates(_nfkc(src.text))}
+    for date in _suffixed_dates(claim_text_normalized):
+        if date not in source_word_dates:
             return False
 
     return True
@@ -5396,6 +5676,24 @@ _SPELLED_NUMBER_WORDS: frozenset[str] = frozenset({
 # in the raw text before tokenising.
 _SPELLED_RUN_CONNECTORS: frozenset[str] = frozenset({"and", "to", "or", "point"})
 
+# R5b / P2 (OVN-1128-S1): "lakh" (100,000) and "crore" (10,000,000) are
+# magnitude words of the same closed lexicon as "thousand" / "million". They
+# were missing, so "two lakh pilots" split into the runs "two" and (nothing),
+# and a claim of "two pilots" equalled a whole run: PASS:GROUNDED. They join
+# RUNS only — deliberately NOT `_SPELLED_NUMBER_WORDS`, which also decides what
+# a relational endpoint phrase is (_is_quantity_token), a branch this change
+# does not touch. Direction of a missing member (D-69): an unlisted magnitude
+# word splits a run, which is main's behaviour, never a new acceptance.
+# CEILING: "two and a half thousand" -> "two" and "two score" -> "two" still
+# ground (as on main). Reading "half"/"score" into the SOURCE run was tried and
+# removed: the claim splitter cuts a draft at "and a", so a verbatim honest
+# copy ("served two and a half years in office") became the fragment "two"
+# and was refused. Upgrade path: read the claim's run from the unsplit draft
+# sentence, so both sides see the same run.
+_SPELLED_RUN_WORDS: frozenset[str] = _SPELLED_NUMBER_WORDS | frozenset({
+    "lakh", "lakhs", "crore", "crores",
+})
+
 
 def _spelled_runs(tokens: list[str]) -> tuple[str, ...]:
     """Maximal runs of spelled number words in a token stream (connector rule
@@ -5404,11 +5702,11 @@ def _spelled_runs(tokens: list[str]) -> tuple[str, ...]:
     phrases: list[str] = []
     run: list[str] = []
     for i, tok in enumerate(tokens):
-        if tok in _SPELLED_NUMBER_WORDS:
+        if tok in _SPELLED_RUN_WORDS:
             run.append(tok)
             continue
         if (run and tok in _SPELLED_RUN_CONNECTORS and i + 1 < len(tokens)
-                and tokens[i + 1] in _SPELLED_NUMBER_WORDS):
+                and tokens[i + 1] in _SPELLED_RUN_WORDS):
             run.append(tok)
             continue
         if run:
