@@ -52,15 +52,15 @@ def _gate_verdict(tmp_path, source: str, claim: str) -> str:
     return _verdict(tmp_path, *_pair(source, claim))[1]
 
 
-@pytest.mark.xfail(strict=True, reason="m_grp_bound ('1 000-1 200' -> 'up to 1 200') open on main "
-                   "4f34009 (OVN-1128). This is PR #54's deliberate 'up to N' bound licence "
-                   "(pinned honest twin 'up to 50' vs '40-50'): a design RULING FOR SAI, not a "
-                   "hole closed by a refusal. CEILING: a bound phrase may state a range's high "
-                   "end. Upgrade: decide whether a bound may restate the range's own end.")
-def test_grouped_range_high_end_as_up_to_bound_is_refused(tmp_path):
+def test_grouped_range_high_end_as_up_to_bound_grounds(tmp_path):
+    """m_grp_bound, RULED HONEST by Sai 2026-12-12 (D-159): a source range
+    '1 000-1 200' does entail 'up to 1 200' (the claim states the range's own
+    upper bound and nothing the range denies). PR #54's 'up to N' licence stands.
+    Pinned so a later session does not 'fix' it into a refusal. What would flip
+    the ruling: a reading where 'up to N' asserts more than the range states."""
     verdict = _gate_verdict(tmp_path, "enrolled 1 000-1 200 pilots in the spring session",
                             "enrolled up to 1 200 pilots in the spring session")
-    assert verdict != "GROUNDED"
+    assert verdict == "GROUNDED"
 
 
 @pytest.mark.xfail(strict=True, reason="n7_a_half_thousand ('two and a half thousand' -> 'two') "
