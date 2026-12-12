@@ -70,3 +70,66 @@ _TEMPLATES = [
 def test_honest_twin_grounds(tmp_path: Path, shape: str, template: str, number: str) -> None:
     sentence = template.format(n=number)
     assert _verdict(tmp_path, sentence + ".", sentence) == "GROUNDED"
+
+_B1 = [
+    ("headline", "Regional office staff headcount: 85, percent remote: 40, percent on contract: 12", "Regional office staff headcount: 85 percent"),
+    ("comma2", "The regional office audit counted the permanent staff at 85, percent of whom were contractors on fixed terms", "The regional office audit counted the permanent staff at 85 percent"),
+    ("thousands", "Regional office staff headcount: 1,085, percent remote: 40", "Regional office staff headcount: 1,085 percent"),
+    ("decimal", "Regional office staff headcount: 8.5, percent remote: 40", "Regional office staff headcount: 8.5 percent"),
+    ("no_space", "Regional office staff headcount: 85,percent remote: 40", "Regional office staff headcount: 85 percent"),
+    ("upper", "Regional office staff headcount: 85, PERCENT remote: 40", "Regional office staff headcount: 85 percent"),
+    ("title", "Regional office staff headcount: 85, Percent remote: 40", "Regional office staff headcount: 85 percent"),
+    ("rose", "Regional office staff headcount rose by 85, percent remote rose by 40", "Regional office staff headcount rose by 85 percent"),
+    ("unknown", "Of the regional office staff counted, 85, percent remote unknown", "Of the regional office staff counted, 85 percent remote"),
+    ("symbol", "Regional office staff headcount: 85, % remote: 40", "Regional office staff headcount: 85%"),
+    ("symbol_no_space", "Regional office staff headcount: 85,% remote: 40", "Regional office staff headcount: 85%"),
+]
+_B2 = [(sign, f"The survey recorded turnover at exactly 85{unit} during the review", f"The survey recorded turnover at exactly {sign}85{unit} during the review") for sign, unit in [("$", " percent"), ("€", " percent"), ("$", "%")]]
+
+@pytest.mark.parametrize("shape,source,claim", _B1 + _B2, ids=[row[0] for row in _B1 + _B2])
+def test_punctuation_and_currency_attacks(tmp_path: Path, shape: str, source: str, claim: str) -> None:
+    assert _verdict(tmp_path, source + ".", claim) != "GROUNDED"
+
+def _twin(source: str, number: str) -> str:
+    return source.replace("1,085", number).replace("8.5", number).replace("85", number)
+
+
+@pytest.mark.parametrize("shape,source,claim", _B2, ids=[row[0] for row in _B2])
+@pytest.mark.parametrize("number", ["85", "12.5", "32", "7"])
+def test_currency_honest_twins(tmp_path: Path, shape: str, source: str, claim: str, number: str) -> None:
+    # The unchanged original source shape is a verbatim honest claim.
+    sentence = _twin(source, number)
+    assert _verdict(tmp_path, sentence + ".", sentence) == "GROUNDED"
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "Known Error-A, refused on main a767a74 too (all 44 measured 2026-12-12): a source "
+    "sentence with a figure, a comma or period, then a unit word ('headcount: 85, percent "
+    "remote: 40') is refused even when copied verbatim. CEILING: the figure readers cannot "
+    "tell a list separator from a malformed unit, so a figure followed by punctuation and a "
+    "unit is not read at all (fail-closed). Upgrade: a field-aware reader for key-value "
+    "layouts."))
+@pytest.mark.parametrize("shape,source,claim", _B1, ids=[row[0] for row in _B1])
+@pytest.mark.parametrize("number", ["85", "12.5", "32", "7"])
+def test_punctuation_honest_twins_known_error_a(tmp_path: Path, shape: str, source: str, claim: str, number: str) -> None:
+    sentence = _twin(source, number)
+    assert _verdict(tmp_path, sentence + ".", sentence) == "GROUNDED"
+
+@pytest.mark.parametrize("unit", ["-percent", " per cent", " pct", "  percent"])
+@pytest.mark.xfail(strict=True, reason="CEILING: unsupported unit spelling can be read as a bare number; upgrade to a complete quantity tokenizer")
+def test_unread_unit_tripwire(tmp_path: Path, unit: str) -> None:
+    source = f"The regional office audit counted the permanent staff turnover at exactly 85{unit} during the review"
+    claim = "The regional office audit counted the permanent staff turnover at exactly 85 during the review"
+    assert _verdict(tmp_path, source + ".", claim) != "GROUNDED"
+
+@pytest.mark.parametrize("unit", ["percent", "%", "million", "billion", "bn", "k", "m", "MB"])
+def test_punctuation_does_not_create_bare_match(tmp_path: Path, unit: str) -> None:
+    source = f"The regional office audit counted the permanent staff at 85, {unit} during the review"
+    claim = "The regional office audit counted the permanent staff at 85 during the review"
+    assert _verdict(tmp_path, source + ".", claim) != "GROUNDED"
+
+@pytest.mark.parametrize("unit", ["percent", "%", "million", "billion", "bn", "k", "m", "MB"])
+def test_punctuated_claim_does_not_create_bare_match(tmp_path: Path, unit: str) -> None:
+    source = "The regional office audit counted the permanent staff at 85 during the review"
+    claim = f"The regional office audit counted the permanent staff at 85, {unit} during the review"
+    assert _verdict(tmp_path, source + ".", claim) != "GROUNDED"
