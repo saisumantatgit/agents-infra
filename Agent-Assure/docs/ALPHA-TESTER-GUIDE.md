@@ -282,7 +282,8 @@ These are defects, not intended behaviour. Do not build a workflow on them.
   - Open: markup that hides or strikes words: `[](not)`, `<not>`, `~~not~~`, a ❌ or 🚫 before a claim, `<!--` inside a link. The gate reads the hidden word; you do not.
   - Open: a heading that turns cited sentences into their opposite (`## Myths` over full sentences).
   - Open: superscripts read as digits: `10⁵` is checked as 105.
-  - Open: a qualifier, unit or rate that differs from the source more than about eight words into the sentence: "at least 12" read as "12", "fell by" vs "fell to", "40 thousand" vs "40", "fiscal 2022" vs "2022"; "up to 1 200" claimed for a source range "1 000-1 200"; "a half thousand" and "four score" read as their first number.
+  - Open: a qualifier, unit or rate that differs from the source more than about eight words into the sentence: "at least 12" read as "12", "fell by" vs "fell to", "40 thousand" vs "40", "fiscal 2022" vs "2022"; "a half thousand" and "four score" read as their first number.
+  - Not a fault, by ruling (2026-12-12): "up to 1 200" for a source range "1 000-1 200" passes. The range does say "up to 1 200".
   - Open: a condition dropped from the middle of a quoted sentence.
 - A side effect of the heading fix, by design: a bullet that holds only a name or only a figure under a heading now reads NEEDS_WORK or FAIL unless the source contains the heading and the bullet together. Example: `## Carriers` over `- Alder Haulage [S1]`, or `## Alder Haulage revenue` over `- twelve million dollars [S1]`. Workaround: write the whole claim in the bullet, in the words the source uses for it, so the bullet is a sentence the source contains. If this costs you real work, report it with the five items in section 6; how often it happens in real drafts is exactly what we do not yet know.
 

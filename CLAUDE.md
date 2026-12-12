@@ -238,12 +238,14 @@ uv run python -m calibration.run_calibration   # sweep + LOO + emit CR (module f
 
 Otherwise: proceed, log the decision, mark Case vs Systemic per the global rules.
 
-**Reading of #1 used on 2026-08-30 — UNRATIFIED, Sai to confirm or reject.** The
-2026-08-30 autonomous session interpreted #1 as protecting *reversibility*, not
-*importance*: a **fail-closed** change (one that can only move claims AWAY from
-PASS) cannot manufacture the unrecoverable error, so it was treated as inside
-the agent's authority; a **PASS-enabling** change was treated as squarely #1's
-and escalated. On that reading OI-MOAT-03/-05/-07 were fixed and OI-DEC-01 was
-not (see `docs/decisions/RATIFICATION-REGISTER-2026-08-30.md`). The reading is
-recorded here because it was ACTED ON, not because it is settled — until Sai
-rules, treat #1 by its literal text and escalate either direction.
+**Reading of #1 — RATIFIED by Sai 2026-12-12 (D-159), with a proof condition.**
+#1 protects *reversibility*, not *importance*: a **fail-closed** change (one that
+can only move claims AWAY from PASS) cannot manufacture the unrecoverable error,
+so it is inside the agent's authority; a **PASS-enabling** change is squarely
+#1's and goes to Sai. **The condition:** "fail-closed" is a claim to prove, not
+to assert. D-24 was called fail-closed and was not, on a mixed-delimiter shape
+its enumeration never held. So a change enters on this reading only after the
+corpora show no new PASS anywhere and an adversary who is not the builder finds
+none. Until both hold, treat it as PASS-enabling and escalate. (First acted on
+2026-08-30: OI-MOAT-03/-05/-07 fixed, OI-DEC-01 escalated; see
+`docs/decisions/RATIFICATION-REGISTER-2026-08-30.md`.)
