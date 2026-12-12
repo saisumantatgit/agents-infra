@@ -5408,6 +5408,31 @@ def _punctuated_unit(token: str, after: str) -> bool:
     return bool(token.rstrip().endswith((",", ".")) and _PUNCTUATED_UNIT_RE.match(after))
 
 
+def _after_short_head_comma(text: str, start: int) -> bool:
+    """True when *text* before *start* is, ignoring whitespace, a comma-like mark
+    preceded by a standalone group of 1-3 digits ("85, " / "85 ,   "). Pure.
+
+    U2 (OVN-1212). Reading "N percent" in claims gave main's old "%" hole a
+    second spelling: a source "85, 100 percent" (a thousands figure typed with a
+    space) read its tail as "100 percent". A source PERCENT figure in that
+    position is not read. It walks back over whitespace, so no padding gets past
+    it; a 4-digit head is a year ("In 2019, 12%"), so it is left readable.
+    CEILING: "Group 1, 45%" loses its percentage (refused, recoverable)."""
+    i = start - 1
+    while i >= 0 and text[i].isspace():
+        i -= 1
+    if i < 0 or text[i] not in ",،、":
+        return False
+    i -= 1
+    while i >= 0 and text[i].isspace():
+        i -= 1
+    j = i
+    while j >= 0 and text[j].isdigit():
+        j -= 1
+    digits = i - j
+    return 1 <= digits <= 3 and not (j >= 0 and text[j].isdigit())
+
+
 def _extract_numeric_mentions(
     text: str,
 ) -> list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool, frozenset[str]]]:
@@ -5445,6 +5470,8 @@ def _extract_numeric_mentions(
         result = _parse_numeric_token(m.group(0))
         if result is not None:
             value, unit = result
+            if unit == "percent" and _after_short_head_comma(group_text, m.start()):
+                continue
             quantity, rate = _numeric_context(
                 normalized[: m.start()], normalized[m.end():]
             )
