@@ -8,6 +8,20 @@ This file is at `Agent-Assure/docs/ALPHA-TESTER-GUIDE.md` in the `agents-infra` 
 
 **Command style.** Examples below use `.venv/bin/python`. That path exists after either `uv sync` or `bash install.sh`. `uv run python ...` (run from `Agent-Assure`) does the same thing; use whichever you prefer.
 
+**Words this guide uses.**
+
+| Word | What it means here |
+|---|---|
+| hook | A small script Claude Code runs after each fetch or file read. Ours saves what was fetched. |
+| evidence store | The file the hook writes to, `.assure/evidence-store.jsonl`. The checker grounds claims only against what is in it. |
+| `[S1]`, `[S2]` | Source labels. A claim cites a source by putting its label inside the sentence. |
+| verbatim / haiku_summary | How a source was captured. `verbatim` is the page's own text. `haiku_summary` is a model's summary (Claude Code's built-in WebFetch returns one), and it can never ground a claim. |
+| NFKC | A standard Unicode clean-up applied before matching, so look-alike forms (full-width letters, ligatures) compare as plain text. |
+| ADR | A decision record. ADRs live at the repository root in `docs/decisions/`, outside `Agent-Assure`. |
+| J-38, R45, A-5-01, D-159 | IDs from our own registers. You can ignore them; they tell us which known issue a passage means. |
+
+**The test suite (optional).** You do not need it to try the checker. If you run `uv run pytest`, expect about 2 minutes on an idle Mac with no progress output, and longer on a busy machine (we measured 2 min 13 s idle and 5 min 43 s under load on 2026-12-12).
+
 Every statement here comes from the repo (README, install.sh, the skill, the command, the failure-types reference, the register, and the ALPHA-5 report). Where we could not confirm something, the guide says "not verified".
 
 ---
@@ -211,7 +225,7 @@ Failing (each one stops the gate from reaching PASS):
 - UNCITED: a factual claim with no citation marker. It is also what you see when the marker was placed after the period, or when the store is empty.
 - UNVERIFIED_NUMBER: a number in the claim matches no source. Value, unit and, if the claim states one, the rate must all match. "25%" is not "25". "per minute" is not "per second".
 - UNVERIFIED_ABSENCE: a "no X exists" claim with fewer than 2 recorded searches that name the full subject.
-- UNVERIFIED_RELATION: a "A causes B" style claim without two separate sources, one per side. See ADR-007 in section 5.
+- UNVERIFIED_RELATION: a "A causes B" style claim without two separate sources, one per side. See ADR-007 in section 5 (the record itself is `docs/decisions/` at the repository root).
 - UNGROUNDABLE: every cited source is non-verbatim (for example a `haiku_summary` from native `WebFetch`), or empty. The engine refuses to check against a summary. Re-fetch with Exa or a raw `Read`. It is also the verdict when the only cited source looks like a copy of your own draft (`support_diagnostic` `cited_source_is_the_draft`): the source is excluded and `evidence_basis` names it. See "Known issues".
 
 Other per-claim fields you will see in the JSON: `evidence_basis`, `support_diagnostic`, and, for causal claims, `relation_diagnostic`.
@@ -282,7 +296,8 @@ These are defects, not intended behaviour. Do not build a workflow on them.
   - Open: markup that hides or strikes words: `[](not)`, `<not>`, `~~not~~`, a ❌ or 🚫 before a claim, `<!--` inside a link. The gate reads the hidden word; you do not.
   - Open: a heading that turns cited sentences into their opposite (`## Myths` over full sentences).
   - Open: superscripts read as digits: `10⁵` is checked as 105.
-  - Open: a qualifier, unit or rate that differs from the source more than about eight words into the sentence: "at least 12" read as "12", "fell by" vs "fell to", "40 thousand" vs "40", "fiscal 2022" vs "2022"; "up to 1 200" claimed for a source range "1 000-1 200"; "a half thousand" and "four score" read as their first number.
+  - Open: a qualifier, unit or rate that differs from the source more than about eight words into the sentence: "at least 12" read as "12", "fell by" vs "fell to", "40 thousand" vs "40", "fiscal 2022" vs "2022"; "a half thousand" and "four score" read as their first number.
+  - Not a fault, by ruling (2026-12-12): "up to 1 200" for a source range "1 000-1 200" passes. The range does say "up to 1 200".
   - Open: a condition dropped from the middle of a quoted sentence.
 - A side effect of the heading fix, by design: a bullet that holds only a name or only a figure under a heading now reads NEEDS_WORK or FAIL unless the source contains the heading and the bullet together. Example: `## Carriers` over `- Alder Haulage [S1]`, or `## Alder Haulage revenue` over `- twelve million dollars [S1]`. Workaround: write the whole claim in the bullet, in the words the source uses for it, so the bullet is a sentence the source contains. If this costs you real work, report it with the five items in section 6; how often it happens in real drafts is exactly what we do not yet know.
 

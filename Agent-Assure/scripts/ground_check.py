@@ -4547,6 +4547,28 @@ _SOURCE_NUMERIC_RE = _re.compile(
     _re.IGNORECASE,
 )
 
+# OVN-1212 SR. A thousands figure typed with a space after the comma ("85, 000",
+# "1, 085, 000", "85 , 000") used to be read as separate figures, so a claim of
+# any part ("000%", "85", "100") grounded. Such a run is ambiguous, so NONE of
+# its parts is read as a source figure (refusal only: source figures are read
+# only to accept a claim figure). The head is 1-3 digits, as in any thousands
+# figure, so "In 2023, 450 employees" keeps both figures. The run must END in a
+# zero-led three-digit group ("000", "085"): no standalone number is written with
+# a leading zero, so that group can only be a thousands tail, while honest lists
+# ("status codes 200, 404 and 500", "rooms 101, 102") stay readable (an adversary
+# measured 18/26 such honest sentences lost when any 3-digit tail counted). NFKC
+# folds compatibility commas; Arabic and ideographic commas are listed.
+# CEILING: a space-typed thousands figure with a non-zero tail ("85, 100") is
+# still split (pre-existing; strict-xfail tripwire). Upgrade: a reader that
+# rejoins a run when the claim states the joined value.
+_SOURCE_GROUP_SPACE = r"\s"
+_MALFORMED_SOURCE_GROUP_RE = _re.compile(
+    r"(?<!\d)\d{1,3}(?:" + _SOURCE_GROUP_SPACE + r"*[,،、]" + _SOURCE_GROUP_SPACE
+    + r"*\d{3}(?!\d))*" + _SOURCE_GROUP_SPACE + r"*[,،、]" + _SOURCE_GROUP_SPACE
+    + r"*0\d{2}(?!\d)"
+)
+_SOURCE_GROUP_SPACE_RE = _re.compile(_SOURCE_GROUP_SPACE)
+
 # Multiplier table for absolute-unit suffixes (case-insensitive).
 # Percent/percent are intentionally ABSENT here — they form the "percent" unit type.
 _ABSOLUTE_MULTIPLIERS: dict[str, int] = {
@@ -5393,7 +5415,14 @@ def _extract_numeric_mentions(
     out: list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool,
                     frozenset[str]]] = []
     dates = _date_spans(normalized)
+    # Preserve offsets while treating invisible format and combining marks as gaps.
+    group_text = "".join(" " if unicodedata.category(ch) in {"Cf", "Mn", "Me"}
+                         else ch for ch in normalized)
+    malformed = [m.span() for m in _MALFORMED_SOURCE_GROUP_RE.finditer(group_text)
+                 if _SOURCE_GROUP_SPACE_RE.search(m.group())]
     for m in _SOURCE_NUMERIC_RE.finditer(normalized):
+        if any(m.start() < hi and lo < m.end() for lo, hi in malformed):
+            continue
         _tok = m.group(0)
         _ds = m.start() + (len(_tok) - len(_tok.lstrip("$")))
         if not _tok.startswith("$") and _identifier_span(normalized, _ds, m.end()) is not None:
@@ -8678,17 +8707,28 @@ def r3_uncomposed(
     """
     refused: dict[int, str] = {}
     for position, claim in enumerate(claims):
-        if not _r3_in_scope(claims, position, table_cells):
-            continue
+        working_claims = claims
+        if not _r3_in_scope(working_claims, position, table_cells):
+            # Only add refusals for quoted lists: never change the supplier or
+            # scope calculation for claims already handled by R3.
+            # CEILING: lazy quote continuations lack this prefix; upgrade to
+            # composing along a parsed Markdown tree.
+            unquoted = _re.sub(r"^\s*(?:>\s*)+", "", claim.text)
+            if unquoted == claim.text or not _is_list_item_text(unquoted):
+                continue
+            working_claims = list(claims)
+            working_claims[position] = replace(claim, text=unquoted)
+            if not _r3_in_scope(working_claims, position, table_cells):
+                continue
         cited = [src for src in (resolve(c, store) for c in claim.citations)
                  if src is not None]
         if _is_whole_source_sentence(
                 claim.text, _certifying_verbatim(cited, self_source_ids)):
             continue
-        if _predicate_supplier(claims, position) is None:
+        if _predicate_supplier(working_claims, position) is None:
             refused[claim.index] = R3_NO_SUPPLIER
             continue
-        reading = _reader_text(claims, position, table_cells)
+        reading = _reader_text(working_claims, position, table_cells)
         composed = classify(Claim(
             index=claim.index,
             text=f"{reading} {' '.join(claim.citations)}",
