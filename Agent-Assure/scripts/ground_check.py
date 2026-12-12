@@ -8418,12 +8418,9 @@ def _is_whole_source_sentence(text: str, sources: Iterable[RetrievedSource]) -> 
     off the source, not the draft, so the draft's author cannot set it; a bare
     name or figure lifted out of a longer source sentence never satisfies it.
 
-    CEILING: a source that itself carries a predicate-free line (its own
-    heading, list item or caption, e.g. a line reading "Alder Haulage") makes a
-    bare mention of that line exempt, and it then grounds by mention under any
-    draft heading. Upgrade path: the R1 render step, which knows a source
-    heading or list item from a source sentence and can refuse the exemption
-    for non-sentence source blocks.
+    CEILING: the verb vocabulary also contains words that can be names
+    ("Rose"), and cannot detect every verb. Upgrade: an offline,
+    deterministic dependency parser that distinguishes predicates from names.
 
     Pure function.
     """
@@ -8435,7 +8432,14 @@ def _is_whole_source_sentence(text: str, sources: Iterable[RetrievedSource]) -> 
             # A source heading can be welded to the next sentence by the
             # splitter (same handling as `_e2_heading_asserts`).
             for line in sentence.split("\n"):
-                if _tokenize(line) == words:
+                line_words = _re.findall(r"\w+", _structural_body(line).casefold())
+                verbs = {"held", "rose", "fell", "grew", "ran", "won",
+                         "met", "left", "went", "made", "took", "split",
+                         "kept", "download", "follow", "live", "go", "use"}
+                has_predicate = (not _lacks_predicate(line) or
+                                 any(w in verbs for w in line_words[1:]) or
+                                 line_words[:2] == ["use", "the"])
+                if _tokenize(line) == words and has_predicate:
                     return True
     return False
 
