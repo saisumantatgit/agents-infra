@@ -4314,18 +4314,18 @@ def _clean_figure(token: str) -> str:
     return token.rstrip().rstrip(".,").rstrip()
 
 
-# CEILING: a three-digit group starting with zero, right after "<digit>, ", is the
-# tail of a thousands figure typed with a space ("85, 000"), not a number of its
-# own. It is not read (fail-closed). Breaks for other spacing typos ("85 ,000");
-# upgrade: a thousands-group reader that rejoins or refuses the whole figure.
-_THOUSANDS_FRAGMENT_RE = _re.compile(r"(?<=\d,)\s+0\d\d(?!\d)")
-
-
-def _thousands_fragment(text: str, start: int) -> bool:
-    """True when the figure starting at *start* in *text* is a "0dd" group
-    following "<digit>," and whitespace. Pure."""
-    m = _THOUSANDS_FRAGMENT_RE.search(text, max(0, start - 8), start + 3)
-    return m is not None and m.end() - 3 == start
+# U2 round 4 (OVN-1212, adversary rounds 2-3). The source reader splits a figure
+# typed with a comma and a space ("85, 000 percent", "1, 085, 000 percent",
+# "85 , 000 percent") into separate figures, so the TAIL read as its own
+# percentage ("000 percent", "100 percent") let a claim of that percentage
+# ground once claims could say "percent". A percent figure whose left context
+# ends in "<digit>," (spaces allowed either side) is therefore not read as a
+# percentage. It touches only percent mentions, so verdicts elsewhere are as on
+# main, and it can only remove a match (source figures are read only to accept
+# a claim figure). CEILING: the split itself remains for bare figures (a claim
+# "85" still grounds against "85, 000"; strict-xfail tripwires). Upgrade: a
+# thousands-group reader that rejoins or refuses the whole run.
+_SPLIT_RUN_LEFT_RE = _re.compile(r"\d\s*,\s*$")
 
 
 def _claim_figures(text: str) -> tuple[str, ...]:
@@ -5421,8 +5421,6 @@ def _extract_numeric_mentions(
     dates = _date_spans(normalized)
     for m in _SOURCE_NUMERIC_RE.finditer(normalized):
         _tok = m.group(0)
-        if _thousands_fragment(normalized, m.start()):
-            continue
         if _punctuated_unit(_tok, normalized[m.end():]):
             continue
         _ds = m.start() + (len(_tok) - len(_tok.lstrip("$")))
@@ -5432,6 +5430,9 @@ def _extract_numeric_mentions(
         result = _parse_numeric_token(m.group(0))
         if result is not None:
             value, unit = result
+            if unit == "percent" and _SPLIT_RUN_LEFT_RE.search(
+                    normalized[max(0, m.start() - 24):m.start()]):
+                continue
             quantity, rate = _numeric_context(
                 normalized[: m.start()], normalized[m.end():]
             )

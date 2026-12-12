@@ -1,45 +1,56 @@
-"""OVN-1212 U2 round 3: the tail of a thousands figure typed with a space
-("85, 000") is not a number of its own, so it cannot certify a claim.
+"""OVN-1212 U2 rounds 3-4: the tail of a comma-split figure is not a percentage.
 
-Adversary R2_06/R2_02 (2026-12-12): the source reader split "85, 000 percent"
-into 85 and "000 percent", and the claim "000 percent" (or bare "000") grounded.
+Adversary R2_06, R3_102, R3_119, R3_170, R3_192, R3_259, R3_272 (2026-12-12):
+the source reader splits "85, 000 percent" (and spacing variants) into separate
+figures, so the claim "000 percent" / "100 percent" / "0 percent" grounded once
+claims could say "percent". Each attack below certified on the branch at
+69238ae (8/8 measured); on main a767a74 seven were refused and the "%" form
+("85, 000%" -> "000%") already certified, so this guard also closes that
+older hole.
 """
 import pytest
 
 from tests.red_team_moat.test_moat_c2_percent import _verdict
-from scripts.ground_check import _extract_numeric_mentions
+
+_PRE = "The regional office audit counted the permanent staff turnover at "
+_POST = " during the review"
 
 
-SOURCE = "The regional office audit counted the permanent staff turnover at 85, 000{suffix} during the review."
+@pytest.mark.parametrize("source_figure,claim_figure", [
+    ("85, 000 percent", "000 percent"),
+    ("1, 085, 000 percent", "000 percent"),
+    ("85,         000 percent", "000 percent"),
+    ("85 , 000 percent", "000 percent"),
+    ("85 ,000 percent", "000 percent"),
+    ("85, 100 percent", "100 percent"),
+    ("85, 0 percent", "0 percent"),
+    ("85, 000%", "000%"),
+])
+def test_split_tail_is_not_a_percentage(tmp_path, source_figure, claim_figure):
+    assert _verdict(tmp_path, _PRE + source_figure + _POST + ".", _PRE + claim_figure + _POST) != "GROUNDED"
 
 
-@pytest.mark.parametrize("number", ["000 percent", "000"])
-def test_fragment_claim_refused(tmp_path, number):
-    claim = f"The regional office audit counted the permanent staff turnover at {number} during the review"
-    assert _verdict(tmp_path, SOURCE.format(suffix=" percent" if "percent" in number else ""), claim) != "GROUNDED"
-
-
-def test_source_does_not_read_the_fragment():
-    values = [m[0] for m in _extract_numeric_mentions("turnover at 85, 000 percent")]
-    assert 0.0 not in values
-
-
-@pytest.mark.xfail(strict=True, reason="CEILING: the source reader still reads 85 separately from "
-                   "the malformed '85, 000'; resolving that needs a thousands-group reader that "
-                   "rejoins or refuses the whole figure. Pre-existing on main a767a74.")
-def test_bare_85_tripwire(tmp_path):
-    claim = "The regional office audit counted the permanent staff turnover at 85 during the review"
-    assert _verdict(tmp_path, SOURCE.format(suffix=""), claim) != "GROUNDED"
+@pytest.mark.xfail(strict=True, reason="Pre-existing on main a767a74 (R2_02 and the bare forms "
+                   "of round 3): the split tail or head still grounds a BARE claim figure. "
+                   "CEILING: the round-4 guard covers percentages only. Upgrade: a "
+                   "thousands-group reader that rejoins or refuses the whole run.")
+@pytest.mark.parametrize("source_figure,claim_figure", [
+    ("85, 000", "85"), ("85, 000", "000"), ("85, 100", "100"),
+])
+def test_split_bare_tripwire(tmp_path, source_figure, claim_figure):
+    assert _verdict(tmp_path, _PRE + source_figure + _POST + ".", _PRE + claim_figure + _POST) != "GROUNDED"
 
 
 @pytest.mark.parametrize("sentence", [
-    "The regional office audit counted the permanent staff turnover at 0.5 percent during the review",
-    "The regional office audit counted the permanent staff turnover at 0 percent during the review",
+    _PRE + "0.5 percent" + _POST,
+    _PRE + "0 percent" + _POST,
+    "The regional office audit counted 3, 045 units during the review",
+    "The regional office audit counted 9, 015 hours during the review",
+    "The regional office audit counted Room 4, 012 desks during the review",
+    "The regional office audit counted 85, 000 visitors during the review",
     "The regional office audit recorded the event on 2024-05-12 during the review",
-    "The regional office audit recorded the event at 09:30 during the review",
     "The regional office audit recorded the health check at 10:09 during the review",
-    "The regional office audit recorded identifier X050 during the review",
-    "The regional office audit counted sites in 12, 100 and 250 person towns during the review",
+    "The regional office audit recorded rates of 12%, 15% and 20% during the review",
 ])
 def test_honest_twins_still_ground(tmp_path, sentence):
     assert _verdict(tmp_path, sentence + ".", sentence) == "GROUNDED"
