@@ -264,9 +264,10 @@ def assert_single_session(
             "--session-id was given but is empty or whitespace. An empty "
             "session id is UNATTRIBUTABLE: it matches records that carry no "
             "session id at all, so enforcing it would assert session scope "
-            "over evidence that has none. Pass a real session id, or omit "
-            "--session-id to score without session enforcement (the report "
-            "then says so explicitly)."
+            "over evidence that has none. Pass the real id of the session you "
+            "are in (inside Claude Code: \"${CLAUDE_CODE_SESSION_ID}\"). If that "
+            "variable is empty, stop: dropping --session-id removes the session "
+            "check, and a draft could then pass on another session's sources."
         )
 
 

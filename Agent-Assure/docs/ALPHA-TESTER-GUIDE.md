@@ -356,7 +356,13 @@ Workaround:
 2. Then run the snippet.
 3. If `SID` comes back empty, stop. Do not pass `--session-id ""`. The engine refuses an empty value on purpose. An empty id means the records have no session id, so the store cannot be scoped.
 
-Run the snippet from the folder that contains `.assure/` and use the plugin's own `.venv/bin/python` (adjust the path if you are in your project folder, not in `Agent-Assure`). Note also that the snippet reads the FIRST line of the store. In a store that has run for several sessions, the first line may belong to an old session. We have not tested what happens then, so: not verified. Prefer the last line of the file for your current session.
+**Do not use this snippet's id with this version.** It reads the FIRST line of the store, which in a store used over several sessions belongs to the OLDEST session. With scoped grounding (2026-12-12), passing that id makes the gate accept that old session's sources as "this session": a draft citing them can PASS with the "retrieved this session" scope line. Inside Claude Code, use the id of the session you are in instead:
+
+```
+--session-id "${CLAUDE_CODE_SESSION_ID}"
+```
+
+The `/assure-verify` command and the skill already pass it. If the variable is empty, stop: do not drop the flag to get a result.
 
 ### Other limits worth knowing
 
