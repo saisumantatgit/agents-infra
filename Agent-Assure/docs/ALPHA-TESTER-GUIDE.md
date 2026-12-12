@@ -176,10 +176,10 @@ Fields, one line each (the full table is in `README.md`, "EvidenceStore JSONL Fo
 - `source_id`: the key your draft cites, `S1` for `[S1]` (the `--id` you gave). It must be unique in the file.
 - `tool`: `add_source.py` writes `Read`, which is treated as verbatim. The loader accepts only the tool names the capture hook writes: `Read`, `mcp__exa__web_fetch_exa`, `web_fetch_exa`, `mcp__ddg-search__fetch_content` (verbatim) and `WebFetch` (always `haiku_summary`). Any other name, or a `tool` that disagrees with `full_text_source`, makes it refuse the file.
 - `text`: the source body, word for word. Only this is matched.
-- `session_id`: the capture hook writes one on every live record. It matters only if you pass `--session-id`: the engine then refuses a store that contains any record with a different or blank `session_id`. Pass the same string you wrote, or leave `--session-id` out (the scope line then says session scope is not asserted).
+- `session_id`: the capture hook writes one on every live record. It matters only if you pass `--session-id`: the engine refuses citations to records with a different or blank `session_id`, and refuses absence claims if any store record has a different or blank id. Pass the same string you wrote, or leave `--session-id` out (the scope line then says session scope is not asserted).
 - `retrieval_status` and `read_extent` are optional fields the hook writes; leave them out.
 
-Mistakes are refused with a message, never scored, and exit 1. We ran each of these: a missing file prints `REFUSED: no evidence store at ...`; a duplicate `source_id` and an unknown `tool` name the offending line; a `--session-id` that does not match prints `REFUSED: evidence store holds records from outside this session ...`.
+Mistakes are refused with a message, never scored, and exit 1. We ran each of these: a missing file prints `REFUSED: no evidence store at ...`; a duplicate `source_id` and an unknown `tool` name the offending line; a blank `--session-id` is refused before scoring.
 
 Two things to expect, because the checker is built to refuse rather than guess:
 - A paraphrase of your source comes back UNGROUNDED. Copy the source sentence instead (see "Before you start").
@@ -307,13 +307,11 @@ What to do: do not trust a PASS on an absence claim. Look at `evidence_basis` an
 
 ### Store never rotated, and the 1970 timestamp (J-38)
 
-The store is opened in append mode and never cleared. A later session that cites an earlier session's `[S2]` can PASS at 100.0. Every record's `fetched_at` is the fixed placeholder `1970-01-01T00:00:00Z`, so do not read it as a date. `session_id` IS written on records in a live interactive session (checked 2026-10-10), but older records carry a blank one.
+The store is append-only and shared across sessions. `fetched_at` is the fixed placeholder `1970-01-01T00:00:00Z`; it is not a date. Live records carry `session_id`; older records may be blank.
 
-The repo calls "the store is per-session" an aspiration, not a guarantee, and the largest open gap in the product.
+The skill and `/assure-verify` command pass the current session id to the gate. A citation from a different or unknown session is refused: re-fetch the source or resume its original session. Absence claims are refused whenever the store contains a record from another session; use a fresh store for those claims. An empty session id is refused.
 
-Workaround: pass `--session-id <id>`. The gate then REFUSES a store that holds any other session's evidence. Your session id is on each record in the store. Without the flag, no session enforcement exists and the scope line says so. Wiring this in as the default (J-49) is not built.
-
-Tip: to clear old evidence yourself, you could start from a fresh project folder. We have not tested that as a supported workflow, so: not verified. Never edit the store to make a draft pass; that defeats the tool.
+The standalone CLI remains unscoped unless `--session-id` is supplied and can certify citations from earlier sessions. Its scope statement discloses this limitation. The plugin-registered hook's interactive session identity has not yet been independently verified against the environment variable.
 
 ### CI and `claude -p` are unsupported (J-55)
 

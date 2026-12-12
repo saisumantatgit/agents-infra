@@ -15,7 +15,7 @@ arguments:
 
 Invoke the `verify-grounding` skill with the provided arguments.
 
-If no draft argument was given, ask the user: "Which draft should I verify? Provide a file path — the evidence store captured by the hook during this session is used automatically."
+If no draft argument was given, ask the user: "Which draft should I verify? Provide a file path — the evidence store captured by the hook is used automatically."
 
 Pass all arguments through to the skill:
 - The draft file path as DRAFT
