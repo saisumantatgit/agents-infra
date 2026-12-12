@@ -8389,12 +8389,9 @@ def _is_whole_source_sentence(text: str, sources: Iterable[RetrievedSource]) -> 
     off the source, not the draft, so the draft's author cannot set it; a bare
     name or figure lifted out of a longer source sentence never satisfies it.
 
-    CEILING: a source that itself carries a predicate-free line (its own
-    heading, list item or caption, e.g. a line reading "Alder Haulage") makes a
-    bare mention of that line exempt, and it then grounds by mention under any
-    draft heading. Upgrade path: the R1 render step, which knows a source
-    heading or list item from a source sentence and can refuse the exemption
-    for non-sentence source blocks.
+    CEILING: the verb vocabulary also contains words that can be names
+    ("Rose"), and cannot detect every verb. Upgrade: an offline,
+    deterministic dependency parser that distinguishes predicates from names.
 
     Pure function.
     """
@@ -8406,7 +8403,14 @@ def _is_whole_source_sentence(text: str, sources: Iterable[RetrievedSource]) -> 
             # A source heading can be welded to the next sentence by the
             # splitter (same handling as `_e2_heading_asserts`).
             for line in sentence.split("\n"):
-                if _tokenize(line) == words:
+                line_words = _re.findall(r"\w+", _structural_body(line).casefold())
+                verbs = {"held", "rose", "fell", "grew", "ran", "won",
+                         "met", "left", "went", "made", "took", "split",
+                         "kept", "download", "follow", "live", "go", "use"}
+                has_predicate = (not _lacks_predicate(line) or
+                                 any(w in verbs for w in line_words[1:]) or
+                                 line_words[:2] == ["use", "the"])
+                if _tokenize(line) == words and has_predicate:
                     return True
     return False
 
@@ -8678,17 +8682,28 @@ def r3_uncomposed(
     """
     refused: dict[int, str] = {}
     for position, claim in enumerate(claims):
-        if not _r3_in_scope(claims, position, table_cells):
-            continue
+        working_claims = claims
+        if not _r3_in_scope(working_claims, position, table_cells):
+            # Only add refusals for quoted lists: never change the supplier or
+            # scope calculation for claims already handled by R3.
+            # CEILING: lazy quote continuations lack this prefix; upgrade to
+            # composing along a parsed Markdown tree.
+            unquoted = _re.sub(r"^\s*(?:>\s*)+", "", claim.text)
+            if unquoted == claim.text or not _is_list_item_text(unquoted):
+                continue
+            working_claims = list(claims)
+            working_claims[position] = replace(claim, text=unquoted)
+            if not _r3_in_scope(working_claims, position, table_cells):
+                continue
         cited = [src for src in (resolve(c, store) for c in claim.citations)
                  if src is not None]
         if _is_whole_source_sentence(
                 claim.text, _certifying_verbatim(cited, self_source_ids)):
             continue
-        if _predicate_supplier(claims, position) is None:
+        if _predicate_supplier(working_claims, position) is None:
             refused[claim.index] = R3_NO_SUPPLIER
             continue
-        reading = _reader_text(claims, position, table_cells)
+        reading = _reader_text(working_claims, position, table_cells)
         composed = classify(Claim(
             index=claim.index,
             text=f"{reading} {' '.join(claim.citations)}",
