@@ -25,3 +25,60 @@
 | 00:16 | SR adversary r1: 0 blockers (caller analysis: source figures only ever accept a claim figure), closes 35 main holes, BUT honest lists of 3-digit numbers lose every figure (18/26: status codes, ports, rooms). Main loop narrowed the run to end in a zero-led group (bfca54a; 5 honest twins red on 371944b, green now; 19/20 attacks red on main; '85, 100' back to tripwire). Gate on combined tree + adversary r2 running. | SR | next tick | SR adversary r2 | JTBD (technical writers' lists), Pareto |
 | 00:17 | Tick. main 952efbf (#66 merged); open PRs #63 #64 #65 (drafts for Sai). SR round 2 gate running (19 attacks red on main), adversary r2 running. Queued for the close: one guide PR covering #66 (+SR if merged), usage_genres re-run before merge. | SR | 2.14M new (output 0.303M + cache creation 1.834M; 436 messages; from 21:05) of 10M | SR adv r2 | - |
 | 00:24 | SR MERGED #67 (D-168). U2b built on SR (D-169): gate + adversary r5 running. | U2b | next tick | U2 adversary r5 | Breaker reset only on a changed environment; Systemic over case |
+
+## MORNING REPORT (OVN-1212, written 2026-12-13 ~01:40 IST; closed early, before the 03:00 stop)
+
+**Verdict:** six PRs merged, all fail-closed or prose, every merge tree-matched; the two biggest wins wait on you (#63 "retrieved this session", #68 "N percent"), each ready with a recommendation.
+
+### 1. DONE (each with its proof)
+| Item | Result | Proof |
+|---|---|---|
+| C2 your rulings (D-159) | #61 merged dee5695 | tree be9aa6b = gated tree; suite 1851/2/96 (D-161) |
+| U3 first-run smoke test + guide terms | #62 merged a767a74 | fresh GitHub clone: 12 OK / 0 broken / 2 skipped; tree 8b538ea = gated (D-162) |
+| ST1 blockquoted list items refused | #66 merged 952efbf | tree 3ffaff6 = gated; 2 red on main; adversary 0 blockers (D-167) |
+| SR comma-spaced thousands run ("85, 000") | #67 merged 1e02f20 | tree 7430361 = gated; 19 red on main; adversary 2 rounds, 890 pairs, 0 blockers, closes 35 holes open on main (D-168) |
+| U1 why honest claims fail | ranked | reports/ovn-1212-evidence/u1-*.md; reconciled 2044/3990 exact |
+| Tester guide updated for #66/#67 | in this record PR | usage_genres re-run on the tree: 51/171, 4 PASS, unchanged |
+
+Main 1e02f20, measured: suite 1918/2/95; gold md5 6215b526 unchanged; v1 0/280; v2 0/269; v3 395/510; error_a 2044/3990, PASS 5; usage 51/171, PASS 4.
+
+### 2. NOT DONE / WAITING ON YOU (each with my recommendation and why)
+- **#68 U2b "N percent" (ready): MERGE.** +69 honest claims (2044->2113), honest drafts PASS 5->8, v3 certified 395->380. One open item: a source "85, 100 percent" (a thousands figure typed with a space) lets the claim "100 percent" ground; main already lets "100%" ground there. Five adversary rounds showed separator patches do not converge. My bar tonight (no new certifying pair in ANY spelling) blocked it; "no worse than main for the % spelling" admits it. That bar is your call.
+- **#63 C1 "retrieved this session" (J-38): MERGE after a one-line install.sh fix.** No engine blocker (adversary ~45 cases x4). install.sh prints a snippet reading the session id from the store's FIRST line (the oldest session); with #63 that certifies old evidence as "this session". Replace it with `--session-id "${CLAUDE_CODE_SESSION_ID}"`. install.sh is parked, so it is yours.
+- **#69 ST1c bare-name exemption: DO NOT MERGE YET.** It closes a fabrication shape but refuses honest bullets copied verbatim from a source list (24/24 in 14 honest drafts). Measure list-copying in the 5-user test first.
+- **Not built:** the four biggest honest-refusal reasons (hedge word 650, list ordinals 390, next-sentence denial 172, absence 120) are all PASS-widening and already ruled NO or not-ship; nothing fail-closed was available there.
+
+### 3. DENIED
+- None. No tool call was refused by the harness or a hook.
+
+### 4. ONE-WAY DOORS QUEUED
+- None. Every merge has `git revert -m 1 <sha>`; #64 closed (reopenable); branches of open PRs kept.
+
+### 5. UNKNOWNS
+- Whether a plugin-registered hook in an interactive session stamps the same session id the skill's Bash sees (#63 depends on it; if not, every citation is refused: safe, but unusable). One `--plugin-dir` session settles it.
+- How common the "copied source list" shape is in real drafts (#69's price) and "N, 100 percent" source layouts (#68's residual). The corpora contain neither, so their zero deltas are non-measurements.
+- Why Codex runs launched detached died together at 21:45-21:46 (environment-terminated; tracked background tasks never died afterwards).
+
+### 6. BUDGET
+2.25M new tokens (output 0.336M + cache creation 1.911M; 497 messages, each counted once by message id; main loop + all subagents, from 21:05 IST) of 10M = 22%. Codex measured separately: 7.2 MB of session logs tonight (not deleted; parked).
+
+### 7. WITHDRAWALS
+- v1 plan put M1 (five attacker-built shapes) first; you reordered by customer and end-user need, and that was right: two of the five were rare, and the realistic two carried a hidden honest cost.
+- I first called U2 merge-ready on my own green gate; the adversary refuted it four times. A green gate on corpora that lack the shape is a non-measurement.
+- U2 round 4 was mine (after Codex's second refutation) and itself refuted, with an honest loss ("In 2019, 12%"). Its 24-character window was a surface rule an author can pad past.
+- #65 shows "merged" because I built the ST1 split on top of the combined commit; main never held that code. Recreated as #69.
+- A proof run used `$ref:...` in zsh, which zsh read as a path modifier; the 8 "failures" meant nothing and were re-run correctly.
+
+### 8. FRAMEWORKS
+- JTBD (writer vs buyer) reordered the night (v2) and decided both splits: copied lists and number lists are what writers actually produce.
+- Swiss cheese: my gate passed U2 and ST1; the adversary caught what the corpora cannot see.
+- Circuit breaker and Case vs Systemic: U2 stopped after repeated refutation; the systemic fix (SR, in the reader) shipped as its own lane, and U2 was retried only because the environment changed.
+- Lexicon direction test (CLAUDE.md D-69): kept ST1's verb list because a missing member refuses.
+- Cost of delay vs error inverts at night: every Error-A/B trade-off went to you, not into main.
+
+### 9. TEARDOWN
+- Worktrees: all ai-ovn1212-* removed; ai-overnight-1212 goes after this PR merges. Branches deleted local+remote after merge: ovn-1212-c2, -u3, -st1, -sr; local: -st1b, -u2. Kept for open PRs: ovn-1212-c1 (#63), -u2b (#68), -st1c (#69); ovn-1212-u2 (closed #64) kept on the remote for the record.
+- Scratch 873 MB deleted after 324 KB of evidence copied to Agent-Assure/reports/ovn-1212-evidence/; /tmp/ovn-c1-proof and /private/tmp/usage_genres_work (Codex temp) deleted. Nothing needed Drive.
+- Disk: ~/vibe-coding/Agents 3.6G at start and close; free space 573Gi -> 569Gi (activity outside this run not attributed).
+- For you (parked, not deleted): ~/.codex/sessions holds 19G (16G from December, mostly other repos; tonight 7.2 MB). One probe transcript folder from tonight under ~/.claude/projects/ (...scratchpad-ovn1212-c1-probe); two older assure-probe folders (1.2 MB) predate tonight.
+- Crons d833457c and c8b06292 deleted at close.
