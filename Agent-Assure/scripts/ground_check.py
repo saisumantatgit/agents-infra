@@ -1010,7 +1010,7 @@ _DIGIT_BODY = (r"(?:(?<![\w.:])(?<![^\d]-)(?<![^\d]/)\d{1,3}(?: \d{3})+(?:\.\d+)
                r"(?!\w|,\d|\.\d)"
                r"|\d[\d,.]*)")
 _NUMERIC_RE = _re.compile(
-    r"\$?" + _DIGIT_BODY + r"\s?(?:(?:%|" + _BYTE_SUFFIX + r"|million|billion|bn|k|m)(?![A-Za-z]))?",
+    r"\$?" + _DIGIT_BODY + r"\s?(?:(?:%|percent|" + _BYTE_SUFFIX + r"|million|billion|bn|k|m)(?![A-Za-z]))?",
     _re.IGNORECASE,
 )
 
