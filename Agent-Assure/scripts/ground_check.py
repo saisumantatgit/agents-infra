@@ -4547,6 +4547,23 @@ _SOURCE_NUMERIC_RE = _re.compile(
     _re.IGNORECASE,
 )
 
+# OVN-1212 SR. A thousands figure typed with a space after the comma ("85, 000",
+# "1, 085, 000", "85 , 000") used to be read as separate figures, so a claim of
+# any part ("000%", "85", "100") grounded. Such a run is ambiguous, so NONE of
+# its parts is read as a source figure (refusal only: source figures are read
+# only to accept a claim figure). The head is 1-3 digits, as in any thousands
+# figure, so "In 2023, 450 employees" keeps both figures. NFKC folds
+# compatibility commas; Arabic and ideographic commas are listed explicitly.
+# CEILING: an honest list typed "12, 100 and 250" loses its parts (refused,
+# recoverable). Upgrade: a reader that rejoins a run when the claim states the
+# joined value.
+_SOURCE_GROUP_SPACE = r"\s"
+_MALFORMED_SOURCE_GROUP_RE = _re.compile(
+    r"(?<!\d)\d{1,3}(?:" + _SOURCE_GROUP_SPACE + r"*[,،、]" + _SOURCE_GROUP_SPACE
+    + r"*\d{3}(?!\d))+"
+)
+_SOURCE_GROUP_SPACE_RE = _re.compile(_SOURCE_GROUP_SPACE)
+
 # Multiplier table for absolute-unit suffixes (case-insensitive).
 # Percent/percent are intentionally ABSENT here — they form the "percent" unit type.
 _ABSOLUTE_MULTIPLIERS: dict[str, int] = {
@@ -5393,7 +5410,14 @@ def _extract_numeric_mentions(
     out: list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool,
                     frozenset[str]]] = []
     dates = _date_spans(normalized)
+    # Preserve offsets while treating invisible format and combining marks as gaps.
+    group_text = "".join(" " if unicodedata.category(ch) in {"Cf", "Mn", "Me"}
+                         else ch for ch in normalized)
+    malformed = [m.span() for m in _MALFORMED_SOURCE_GROUP_RE.finditer(group_text)
+                 if _SOURCE_GROUP_SPACE_RE.search(m.group())]
     for m in _SOURCE_NUMERIC_RE.finditer(normalized):
+        if any(m.start() < hi and lo < m.end() for lo, hi in malformed):
+            continue
         _tok = m.group(0)
         _ds = m.start() + (len(_tok) - len(_tok.lstrip("$")))
         if not _tok.startswith("$") and _identifier_span(normalized, _ds, m.end()) is not None:
