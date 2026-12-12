@@ -68,7 +68,8 @@ Agent and Codex output is testimony; the diff + a fresh first-hand test run are 
 every commit; never push to main; merge with `gh pr merge --merge`; after merge
 `git rev-parse origin/main^{tree}` == the tested tree. Bar: suite green on the merged tree; gold md5 unchanged;
 Error-B not higher in any class of any corpus; Error-A movement stated; every fix proven red; adversary 0
-blockers. "CI green" here = this suite run first-hand (the repo has no CI: no .github/workflows, verified at §0;
+blockers. A change to docs/ALPHA-TESTER-GUIDE.md re-runs usage_genres before merge (it is a source for 3 drafts).
+"CI green" here = this suite run first-hand (the repo has no CI: no .github/workflows, verified at §0;
 `gh pr list` empty, no workflow gating Agent-Assure). Prose-only PRs merge on their own green commit.
 Anything that lets more claims pass than main is NOT merged unless Sai AGREED that row (U2 "N percent"; R1 render-first if U1 ranks it).
 
