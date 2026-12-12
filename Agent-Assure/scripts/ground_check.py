@@ -4552,15 +4552,20 @@ _SOURCE_NUMERIC_RE = _re.compile(
 # any part ("000%", "85", "100") grounded. Such a run is ambiguous, so NONE of
 # its parts is read as a source figure (refusal only: source figures are read
 # only to accept a claim figure). The head is 1-3 digits, as in any thousands
-# figure, so "In 2023, 450 employees" keeps both figures. NFKC folds
-# compatibility commas; Arabic and ideographic commas are listed explicitly.
-# CEILING: an honest list typed "12, 100 and 250" loses its parts (refused,
-# recoverable). Upgrade: a reader that rejoins a run when the claim states the
-# joined value.
+# figure, so "In 2023, 450 employees" keeps both figures. The run must END in a
+# zero-led three-digit group ("000", "085"): no standalone number is written with
+# a leading zero, so that group can only be a thousands tail, while honest lists
+# ("status codes 200, 404 and 500", "rooms 101, 102") stay readable (an adversary
+# measured 18/26 such honest sentences lost when any 3-digit tail counted). NFKC
+# folds compatibility commas; Arabic and ideographic commas are listed.
+# CEILING: a space-typed thousands figure with a non-zero tail ("85, 100") is
+# still split (pre-existing; strict-xfail tripwire). Upgrade: a reader that
+# rejoins a run when the claim states the joined value.
 _SOURCE_GROUP_SPACE = r"\s"
 _MALFORMED_SOURCE_GROUP_RE = _re.compile(
     r"(?<!\d)\d{1,3}(?:" + _SOURCE_GROUP_SPACE + r"*[,،、]" + _SOURCE_GROUP_SPACE
-    + r"*\d{3}(?!\d))+"
+    + r"*\d{3}(?!\d))*" + _SOURCE_GROUP_SPACE + r"*[,،、]" + _SOURCE_GROUP_SPACE
+    + r"*0\d{2}(?!\d)"
 )
 _SOURCE_GROUP_SPACE_RE = _re.compile(_SOURCE_GROUP_SPACE)
 

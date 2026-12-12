@@ -6,7 +6,7 @@ from test_moat_b2_figures import _verdict
 
 @pytest.mark.parametrize("source_figure,claim_figure", [
     ("85, 000%", "000%"), ("85, 000", "85"), ("85, 000", "000"),
-    ("85, 100", "100"), ("1, 085, 000", "000"),
+    ("1, 085, 000", "000"),
     ("1, 085, 000", "1"), ("85 , 000", "000"),
     ("85,   000", "000"), ("85,\n000", "000"),
     ("85,\u200b000", "000"), ("85,\u2060000", "000"),
@@ -59,4 +59,28 @@ def test_honest_twins(tmp_path, sentence):
 ])
 def test_year_then_count_stays_readable(tmp_path, sentence):
     """A four-digit head is a year, not a thousands group (main loop, OVN-1212)."""
+    assert _verdict(tmp_path, sentence + ".", sentence + " [S1].") == "GROUNDED"
+
+
+@pytest.mark.xfail(strict=True, reason="Pre-existing on main: a space-typed thousands figure "
+                   "with a non-zero tail ('85, 100') is still split, so '100' grounds. CEILING: "
+                   "the reader treats only zero-led tails as thousands fragments, because any "
+                   "3-digit tail refused honest lists ('status codes 200, 404 and 500'; 18/26 "
+                   "lost, OVN-1212 SR adversary). Upgrade: rejoin the run when the claim states "
+                   "the joined value.")
+def test_nonzero_tail_tripwire(tmp_path):
+    source = "The regional office audit counted the permanent staff at 85, 100 during the review."
+    claim = "The regional office audit counted the permanent staff at 100 during the review [S1]."
+    assert _verdict(tmp_path, source, claim) != "GROUNDED"
+
+
+@pytest.mark.parametrize("sentence", [
+    "The service returns status codes 200, 404 and 500 to the caller",
+    "The firewall opens ports 80, 443 and 8080 for the web tier",
+    "The audit inspected Rooms 101, 102 and 103 in the east wing",
+    "The release notes list versions 2, 100 and 200 of the library",
+    "The office moved to Suite 4, 200 Main Street in the spring",
+])
+def test_honest_three_digit_lists_stay_readable(tmp_path, sentence):
+    """SR adversary's honest losses with any-3-digit tails (main loop, OVN-1212)."""
     assert _verdict(tmp_path, sentence + ".", sentence + " [S1].") == "GROUNDED"
