@@ -4314,6 +4314,20 @@ def _clean_figure(token: str) -> str:
     return token.rstrip().rstrip(".,").rstrip()
 
 
+# CEILING: a three-digit group starting with zero, right after "<digit>, ", is the
+# tail of a thousands figure typed with a space ("85, 000"), not a number of its
+# own. It is not read (fail-closed). Breaks for other spacing typos ("85 ,000");
+# upgrade: a thousands-group reader that rejoins or refuses the whole figure.
+_THOUSANDS_FRAGMENT_RE = _re.compile(r"(?<=\d,)\s+0\d\d(?!\d)")
+
+
+def _thousands_fragment(text: str, start: int) -> bool:
+    """True when the figure starting at *start* in *text* is a "0dd" group
+    following "<digit>," and whitespace. Pure."""
+    m = _THOUSANDS_FRAGMENT_RE.search(text, max(0, start - 8), start + 3)
+    return m is not None and m.end() - 3 == start
+
+
 def _claim_figures(text: str) -> tuple[str, ...]:
     """Return the figure and identifier tokens asserted by *text* (already
     NFKC-normalised and citation-stripped), in order. Pure."""
@@ -5407,6 +5421,8 @@ def _extract_numeric_mentions(
     dates = _date_spans(normalized)
     for m in _SOURCE_NUMERIC_RE.finditer(normalized):
         _tok = m.group(0)
+        if _thousands_fragment(normalized, m.start()):
+            continue
         if _punctuated_unit(_tok, normalized[m.end():]):
             continue
         _ds = m.start() + (len(_tok) - len(_tok.lstrip("$")))
