@@ -8678,17 +8678,28 @@ def r3_uncomposed(
     """
     refused: dict[int, str] = {}
     for position, claim in enumerate(claims):
-        if not _r3_in_scope(claims, position, table_cells):
-            continue
+        working_claims = claims
+        if not _r3_in_scope(working_claims, position, table_cells):
+            # Only add refusals for quoted lists: never change the supplier or
+            # scope calculation for claims already handled by R3.
+            # CEILING: lazy quote continuations lack this prefix; upgrade to
+            # composing along a parsed Markdown tree.
+            unquoted = _re.sub(r"^\s*(?:>\s*)+", "", claim.text)
+            if unquoted == claim.text or not _is_list_item_text(unquoted):
+                continue
+            working_claims = list(claims)
+            working_claims[position] = replace(claim, text=unquoted)
+            if not _r3_in_scope(working_claims, position, table_cells):
+                continue
         cited = [src for src in (resolve(c, store) for c in claim.citations)
                  if src is not None]
         if _is_whole_source_sentence(
                 claim.text, _certifying_verbatim(cited, self_source_ids)):
             continue
-        if _predicate_supplier(claims, position) is None:
+        if _predicate_supplier(working_claims, position) is None:
             refused[claim.index] = R3_NO_SUPPLIER
             continue
-        reading = _reader_text(claims, position, table_cells)
+        reading = _reader_text(working_claims, position, table_cells)
         composed = classify(Claim(
             index=claim.index,
             text=f"{reading} {' '.join(claim.citations)}",
