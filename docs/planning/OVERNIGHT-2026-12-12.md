@@ -70,7 +70,7 @@ every commit; never push to main; merge with `gh pr merge --merge`; after merge
 Error-B not higher in any class of any corpus; Error-A movement stated; every fix proven red; adversary 0
 blockers. A change to docs/ALPHA-TESTER-GUIDE.md re-runs usage_genres before merge (it is a source for 3 drafts).
 "CI green" here = this suite run first-hand (the repo has no CI: no .github/workflows, verified at §0;
-`gh pr list` empty, no workflow gating Agent-Assure). Prose-only PRs merge on their own green commit.
+`gh pr list` was empty). Prose-only PRs merge on their own green commit, except the guide (above).
 Anything that lets more claims pass than main is NOT merged unless Sai AGREED that row (U2 "N percent"; R1 render-first if U1 ranks it).
 
 ## §5 Breaker
