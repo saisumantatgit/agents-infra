@@ -1010,7 +1010,7 @@ _DIGIT_BODY = (r"(?:(?<![\w.:])(?<![^\d]-)(?<![^\d]/)\d{1,3}(?: \d{3})+(?:\.\d+)
                r"(?!\w|,\d|\.\d)"
                r"|\d[\d,.]*)")
 _NUMERIC_RE = _re.compile(
-    r"\$?" + _DIGIT_BODY + r"\s?(?:(?:%|" + _BYTE_SUFFIX + r"|million|billion|bn|k|m)(?![A-Za-z]))?",
+    r"\$?" + _DIGIT_BODY + r"(?:(?<=\d)\s?(?:%|percent|" + _BYTE_SUFFIX + r"|million|billion|bn|k|m)(?![A-Za-z]))?",
     _re.IGNORECASE,
 )
 
@@ -4542,7 +4542,7 @@ def t2_lexical(
 # Word-boundary anchored on suffix to avoid substring matches (e.g. "25%" in
 # source must not also yield a stray "5" or "2" match from inside the token).
 _SOURCE_NUMERIC_RE = _re.compile(
-    r"\$?" + _DIGIT_BODY + r"\s?(?:(?:million|billion|percent|" + _BYTE_SUFFIX
+    r"\$?" + _DIGIT_BODY + r"(?:(?<=\d)\s?(?:million|billion|percent|" + _BYTE_SUFFIX
     + r"|bn|k|m|%)(?![A-Za-z]))?(?!\d)",
     _re.IGNORECASE,
 )
@@ -5396,6 +5396,18 @@ def _suffixed_dates(text: str) -> tuple[str, ...]:
     return tuple(m.group(0) for m in _DATE_ANY_SUFFIX_RE.finditer(text))
 
 
+# CEILING: punctuation before a recognized unit is ambiguous; upgrade to a
+# phrase parser to distinguish punctuation from a malformed unit attachment.
+_PUNCTUATED_UNIT_RE = _re.compile(
+    r"\s?(?:%|percent|" + _BYTE_SUFFIX + r"|million|billion|bn|k|m)(?![A-Za-z])",
+    _re.IGNORECASE,
+)
+
+
+def _punctuated_unit(token: str, after: str) -> bool:
+    return bool(token.rstrip().endswith((",", ".")) and _PUNCTUATED_UNIT_RE.match(after))
+
+
 def _extract_numeric_mentions(
     text: str,
 ) -> list[tuple[float, str, str | None, str | None, frozenset[str], str | None, bool, frozenset[str]]]:
@@ -5424,6 +5436,8 @@ def _extract_numeric_mentions(
         if any(m.start() < hi and lo < m.end() for lo, hi in malformed):
             continue
         _tok = m.group(0)
+        if _punctuated_unit(_tok, normalized[m.end():]):
+            continue
         _ds = m.start() + (len(_tok) - len(_tok.lstrip("$")))
         if not _tok.startswith("$") and _identifier_span(normalized, _ds, m.end()) is not None:
             # B2: digits inside an identifier ("X200") are not a source figure.
@@ -5534,6 +5548,11 @@ def numeric_ok(claim: Claim, sources: list[RetrievedSource]) -> bool:
             pos = claim_text_normalized.find(token)
         if pos != -1:
             token_end = pos + len(token)
+            punctuation = _re.match(r"[,.]+", claim_text_normalized[token_end:])
+            if punctuation and _punctuated_unit(
+                punctuation.group(0), claim_text_normalized[token_end + punctuation.end():]
+            ):
+                return False
             claim_quantity, claim_rate = _numeric_context(
                 claim_text_normalized[:pos], claim_text_normalized[token_end:]
             )
@@ -5552,6 +5571,9 @@ def numeric_ok(claim: Claim, sources: list[RetrievedSource]) -> bool:
             claim_veto_bound = _claim_bound_veto_mark(claim_text_normalized[:digit_start])
             claim_licence = _claim_change_licence(claim_text_normalized[:digit_start])
             search_from = token_end
+
+        if claim_unit == "percent" and any(unicodedata.category(c) == "Sc" for c in claim_quals):
+            return False
 
         matched = False
         for s_val, s_unit, s_rate, s_quantity, s_quals, s_frac, s_in_date, s_veto in source_mentions:
@@ -8236,16 +8258,12 @@ def verbatim_refusal(claim: Claim, sources: list[RetrievedSource]) -> VerbatimRe
               f"change this: the refusal comes from the source's own wording."))
 
 
-# REASONS-FOR-REFUSAL: the claim-side figure reader (`_NUMERIC_RE`) has no
-# "percent" alternative while the source-side reader (`_SOURCE_NUMERIC_RE`)
-# does, so "3.1 percent" copied exactly reads (3.1, absolute) in the claim and
-# (3.1, percent) in the source and never matches. The CAUSE is a ruling (it is
-# PASS-enabling; see the R38 ruling pack, candidate C2); this only SAYS it.
-_UNREAD_PERCENT_RE = _re.compile(r"\s*(?:percent|per\s+cent)\b", _re.IGNORECASE)
+# Display only: neither figure reader recognizes the spelling "per cent".
+_UNREAD_PERCENT_RE = _re.compile(r"\s*per\s+cent\b", _re.IGNORECASE)
 
 
 def unread_unit_note(claim: Claim) -> str:
-    """A sentence naming every claim figure followed by the word "percent"
+    """A sentence naming every claim figure followed by "per cent"
     that the claim-side reader takes as a plain number, or "". Display only;
     call it for a claim already refused UNVERIFIED_NUMBER. Pure."""
     text = _CITATION_RE.sub("", _nfkc(claim.text))
@@ -8264,11 +8282,7 @@ def unread_unit_note(claim: Claim) -> str:
         return ""
     figs = _quoted_words(hits)
     return (f" In this claim {figs} {_plural(len(hits), 'is', 'are')} followed by "
-            f"the word \"percent\", which the claim's figure reader does not take as "
-            f"a unit (it reads only \"%\"), while the source's reader does; so the "
-            f"claim's figure is compared as a plain number and cannot match the "
-            f"source's percentage, even when copied exactly. This is a known "
-            f"defect awaiting a ruling (reports/REASONS-FOR-REFUSAL.md).")
+            f"\"per cent\", which the figure readers do not recognize as a percentage unit.")
 
 
 # ======================================================================
