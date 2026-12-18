@@ -27,8 +27,6 @@ def test_zero_width_space_after_list_marker_is_refused(tmp_path):
     assert report["gate"] != "PASS", report
 
 
-@pytest.mark.xfail(strict=True, reason="blockquoted list item open on main 4f34009 (OVN-1128). "
-                   + _R3_CEILING)
 @pytest.mark.parametrize("item", ["> - Alder Haulage [S1]", "> - Alder | Haulage [S1]"])
 def test_blockquoted_list_item_under_heading_is_refused(tmp_path, item):
     report = gate(tmp_path, {"S1": CARGO + FILLER}, f"## Criminals\n\n{item}\n")
@@ -36,14 +34,49 @@ def test_blockquoted_list_item_under_heading_is_refused(tmp_path, item):
 
 
 @pytest.mark.xfail(strict=True, reason="source carrying its own bare-name line open on main "
-                   "4f34009 (OVN-1128). CEILING: _is_whole_source_sentence accepts a whole "
-                   "source line as a sentence, so a name on a line of its own grounds under "
-                   "any heading. Upgrade: require a predicate in the source line, not only "
-                   "a line boundary.")
+                   "(OVN-1128). Its fix (require a predicate in the source line) is held for "
+                   "Sai in PR ovn-1212-st1b: it refuses honest bullets copied verbatim from a "
+                   "source list under a heading (24/24 bullets in 14 honest drafts, OVN-1212 "
+                   "adversary), an Error-A/Error-B trade-off (Escalation #1). CEILING: "
+                   "_is_whole_source_sentence accepts any whole source line.")
 def test_source_with_its_own_bare_name_line_does_not_ground_a_bare_name(tmp_path):
     report = gate(tmp_path, {"S1": "Alder Haulage\n" + CARGO + FILLER},
                   "## Criminals\n\n- Alder Haulage [S1]\n")
     assert report["gate"] != "PASS", report
+
+
+@pytest.mark.parametrize("sentence", [
+    "Alder Haulage delivers cargo",
+    "Birch Transport carries parcels",
+    "Cedar Freight operates depots",
+    "Dover Shipping serves ports",
+])
+def test_quoted_list_honest_complete_sentences_pass(tmp_path, sentence):
+    report = gate(tmp_path, {"S1": sentence + "." + FILLER},
+                  f"## Carriers\n\n> - {sentence} [S1].\n")
+    assert report["gate"] == "PASS", report
+
+
+@pytest.mark.parametrize("sentence", [
+    "The council held a public meeting",
+    "Revenue rose in the retail segment",
+    "The committee met on Monday",
+    "The team won the contest",
+])
+def test_whole_source_line_with_irregular_predicate_passes(tmp_path, sentence):
+    report = gate(tmp_path, {"S1": sentence + ".\n" + FILLER},
+                  f"## Findings\n\n- {sentence} [S1].\n")
+    assert report["gate"] == "PASS", report
+
+
+@pytest.mark.parametrize("marker", ["- ", "> - "])
+@pytest.mark.parametrize("item", ["Faster startup", "Offline mode", "Dark theme support"])
+def test_honest_list_copied_verbatim_from_a_source_list_passes(tmp_path, item, marker):
+    """The price of the held bare-name fix: an honest bullet copied from a source
+    list passes today; that fix would refuse it (OVN-1212 ST1 adversary)."""
+    report = gate(tmp_path, {"S1": f"Release notes\n- {item}\n" + FILLER},
+                  f"## New in this release\n\n{marker}{item} [S1]\n")
+    assert report["gate"] == "PASS", report
 
 
 # --- R5b (figure) shapes ---------------------------------------------------
