@@ -57,9 +57,12 @@ def test_the_J50_shape_an_empty_session_id_reads_as_a_refusal():
     stderr = _assert_legible(_run(
         "--draft", str(DEMO_DRAFT), "--store", str(DEMO_STORE),
         "--session-id", ""))
-    # The ORIGINAL wording survives — this is a packaging change, not a rewrite.
+    # J-50's packaging keeps the core word; the advice changed on 2026-12-12
+    # (OVN-1212 C1 adversary): "omit --session-id" told a user to drop the
+    # session check, which then lets another session's sources pass.
     assert "UNATTRIBUTABLE" in stderr
-    assert "omit --session-id" in stderr
+    assert "CLAUDE_CODE_SESSION_ID" in stderr
+    assert "omit --session-id" not in stderr
 
 
 def test_SIBLING_an_unreadable_draft_reads_as_a_refusal():

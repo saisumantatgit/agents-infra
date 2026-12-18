@@ -71,9 +71,8 @@ class RetrievedSource:
     query_provenance: str
     # J-38. DEFAULTS TO "" so every store written before 2026-10-01 keeps
     # loading (close-after-open: the demo and 47 corpus fixtures predate this).
-    # The default is safe because an EMPTY session_id is treated as
-    # UNATTRIBUTABLE by assert_single_session and therefore refuses under
-    # enforcement — "I don't know" points away from PASS.
+    # A blank id is unattributable: scoped scoring refuses citations to it and
+    # absence claims whenever it is present in the store.
     session_id: str = ""
     # R20-04 + R20-06 (2026-10-10). Whether the fetch RETURNED CONTENT:
     # "ok" or "failed", set by the capture hook. DEFAULTS TO "" for every
@@ -231,68 +230,46 @@ def _validate_record(obj: dict[str, object], lineno: int) -> None:
 def assert_single_session(
     store: dict[str, RetrievedSource], session_id: str
 ) -> None:
-    """Raise unless every record in *store* belongs to *session_id*. Pure.
+    """Raise if the requested session id is blank. Pure.
 
     J-38. The founding spec promises a claim traces to a source "actually
-    retrieved THIS SESSION". Before this, nothing in the code expressed a
-    session at all: no record carried an id and the store was appended to
-    forever, so a prior session's [S2] certified at PASS 100.0.
+    retrieved THIS SESSION". Every record carries session_id, but the store is
+    append-only and never rotated, so before scoped scoring a prior session's
+    [S2] certified at PASS 100.0.
 
-    IT RAISES; IT DOES NOT FILTER, and that is the whole design decision.
+    THE STORE IS NEVER FILTERED, and that is the whole design decision (D-54,
+    proven 2026-10-01). The store reaches check_absence through two arguments at
+    once and shrinking it moves them in OPPOSITE directions: fewer cited sources
+    refuse, but fewer source_texts find fewer refutations (CERTIFY) and fewer
+    distinct queries can disable the blanket-corpus-word refusal (CERTIFY). A
+    filtered store is not a weaker store, it is a differently weak one.
 
-    Dropping foreign records looks safer and is not. The store reaches
-    check_absence through two arguments at once and shrinking it moves them in
-    OPPOSITE directions (proven 2026-10-01, D-54):
+    So scoped mode (score_report with session_id) scores the WHOLE store and adds
+    two conjunctions on a verdict that is already a YES: a claim citing a record
+    from another session (blank included) -> UNVERIFIED_CITATION; an absence
+    claim while the store holds any other session's record -> UNVERIFIED_ABSENCE.
+    Refutation (contradiction texts, self-source identity, E2, R3) still reads
+    the whole store. Before 2026-12-12 this function raised on any foreign
+    record, which refused every run of a reused store; the conjunctions keep the
+    fail-closed direction without making the gate unusable from the second
+    session on.
 
-      - fewer cited sources    -> citations do not resolve   -> refuse  (closed)
-      - fewer source_texts     -> fewer refutations found    -> CERTIFY (OPEN)
-      - fewer distinct queries -> may drop below the 2-query bar -> refuse,
-        but ALSO disables the blanket-corpus-word refusal -> CERTIFY   (OPEN)
-
-    So a filtered store is not a weaker store, it is a DIFFERENTLY weak one.
-    Refusing to produce a verdict is the only unambiguously fail-closed answer:
-    a store holding another session's evidence is not this session's audit
-    record, and the gate should say so rather than quietly score a subset.
-
-    An EMPTY session_id is UNATTRIBUTABLE and also raises. A record that cannot
-    be placed in this session cannot be certified against in it.
-
-    R15-01 (2026-10-03), found by round 15 on the surface built to CLOSE this
-    class. The paragraph above was TRUE AS A STATEMENT OF INTENT and FALSE AS A
-    DESCRIPTION OF THE CODE: the comparison below is `source.session_id !=
-    session_id`, so with a blank expected id and records that also carry a blank
-    id it evaluates `"" != ""`, finds nothing foreign, and does not raise.
-    `--session-id ""` therefore scored the shipped demo store at PASS 100.0
-    **and printed the "retrieved this session" scope statement over records that
-    carry no session information at all** — J-56's overclaim, reproduced by the
-    J-73 disclosure meant to prevent it.
-
-    The guard is now explicit and FIRST, because the emptiness of the expected
-    id is a fact about the REQUEST, not about the store, and no amount of
-    comparing it against records can establish it. Fail-closed: a run that
-    previously produced a verdict now refuses.
+    R15-01 (2026-10-03): an EMPTY expected id is a fact about the REQUEST, not
+    about the store, so it is checked first and raises. Without it, `"" != ""`
+    found nothing foreign and `--session-id ""` scored the demo at PASS 100.0
+    under a "retrieved this session" scope statement.
     """
     if not session_id.strip():
         raise ValueError(
             "--session-id was given but is empty or whitespace. An empty "
             "session id is UNATTRIBUTABLE: it matches records that carry no "
             "session id at all, so enforcing it would assert session scope "
-            "over evidence that has none. Pass a real session id, or omit "
-            "--session-id to score without session enforcement (the report "
-            "then says so explicitly)."
+            "over evidence that has none. Pass the real id of the session you "
+            "are in (inside Claude Code: \"${CLAUDE_CODE_SESSION_ID}\"). If that "
+            "variable is empty, stop: dropping --session-id removes the session "
+            "check, and a draft could then pass on another session's sources."
         )
-    foreign = sorted(
-        {source.session_id or "<no session_id>" for source in store.values()
-         if source.session_id != session_id}
-    )
-    if foreign:
-        raise ValueError(
-            f"evidence store holds records from outside this session "
-            f"{session_id!r}: {', '.join(foreign)}. The store is append-only and "
-            f"is never rotated, so this is the expected state of a reused store. "
-            f"Point --store at a fresh file for this session, or omit "
-            f"--session-id to score without session enforcement."
-        )
+
 
 
 def load_store(path: str) -> dict[str, RetrievedSource]:
@@ -8772,7 +8749,7 @@ def score_report(
     store: dict[str, RetrievedSource],
     threshold: float = 90.0,
     lex_tau: float = _LEX_TAU_DEFAULT,
-    session_scoped: bool = False,
+    session_id: str | None = None,
     self_source_ids: frozenset[str] = frozenset(),
     inferred_self_ids: frozenset[str] = frozenset(),
     uncomposed: Mapping[int, str] | None = None,
@@ -8834,6 +8811,10 @@ def score_report(
     Pure function — no LLM, no network, no random, no wall-clock; does not mutate
     *claims* or *store*.
     """
+    if session_id is not None:
+        assert_single_session(store, session_id)
+    mixed_session = (session_id is not None and
+                     any(source.session_id != session_id for source in store.values()))
     per_claim: list[dict] = []
     retained_appendix: list[dict] = []
     scored_count = 0
@@ -8843,6 +8824,21 @@ def score_report(
     for claim in claims:
         verdict = ground(claim, store, lex_tau, self_source_ids,
                          inferred_self_ids)
+        foreign_citation = (session_id is not None and any(
+            (source := resolve(citation, store)) is not None
+            and source.session_id != session_id for citation in claim.citations))
+        # J-38 scoped mode: two conjunctions on an existing YES. Only a verdict
+        # already in the numerator is downgraded, so (a) nothing can move toward
+        # PASS and (b) a claim refused for its own reason keeps that reason
+        # instead of being relabelled "re-fetch it".
+        session_refusal = (verdict in _NUMERATOR_VERDICTS
+                           and claim.kind != ClaimKind.NON_CLAIM
+                           and (foreign_citation
+                                or (claim.kind == ClaimKind.ABSENCE and mixed_session)))
+        if session_refusal and foreign_citation:
+            verdict = Verdict.UNVERIFIED_CITATION
+        elif session_refusal:
+            verdict = Verdict.UNVERIFIED_ABSENCE
         # R3 (compose before grounding): refusal only — applied solely to a
         # verdict already in the numerator, so it can never lift a claim.
         r3_reading = (uncomposed or {}).get(claim.index)
@@ -8854,6 +8850,12 @@ def score_report(
         # REASONS-FOR-REFUSAL: the reason is computed only AFTER the verdict,
         # from the verdict, and is never fed back (display only).
         basis = evidence_basis(claim, store, self_source_ids)
+        if session_refusal and foreign_citation:
+            basis += (" A cited source was captured in a different session; "
+                      "re-fetch it in this session or use --resume to resume its session.")
+        elif session_refusal:
+            basis += (" The store contains evidence captured in a different session, "
+                      "so the absence basis cannot be scoped; use a fresh store for this session.")
         if r3_reading is not None:
             basis = basis + r3_refusal_note(r3_reading)
         refusal: VerbatimRefusal | None = None
@@ -8959,7 +8961,7 @@ def score_report(
         "retained_appendix": retained_appendix,
         # J-73: the report states its own scope. Additive and display-only —
         # nothing reads it back, and no verdict consults it.
-        "scope": scope_statement(session_scoped),
+        "scope": scope_statement(session_id is not None),
     }
 
 
@@ -9007,9 +9009,9 @@ def main() -> None:
       --store PATH      Path to the evidence JSONL store (required).
       --threshold FLOAT Grounding score threshold (default 90.0).
       --json            Print JSON report to stdout; skip writing YAML file.
-      --session-id STR  Assert every record was captured in this session; the
-                        gate REFUSES a store containing any other session's
-                        evidence (J-38). Omitted => no session enforcement.
+      --session-id STR  Require cited evidence from this session; refuse
+                        absence claims on mixed-session stores (J-38).
+                        Omitted => no session enforcement.
 
     Exit codes:
       0  gate == "PASS"
@@ -9039,9 +9041,9 @@ def main() -> None:
                              "failure this codebase forbids.")
     parser.add_argument("--session-id", dest="session_id", default=None,
                         metavar="STR",
-                        help="Assert every record was captured in this session; "
-                             "REFUSE a store containing another session's "
-                             "evidence (J-38). Omit for no enforcement.")
+                        help="Require cited sources from this session; refuse absence "
+                             "claims in mixed-session stores (J-38). "
+                             "Omit for no enforcement.")
     parser.add_argument("--debug", action="store_true",
                         help="Re-raise input errors with their traceback "
                              "instead of printing a one-line refusal. The "
@@ -9097,9 +9099,8 @@ def main() -> None:
             f"evidence: {exc}",
             exc, debug=args.debug)
 
-    # J-38: enforce BEFORE any scoring, so a foreign-session store never
-    # produces a verdict at all. Raising here rather than filtering is
-    # deliberate — see assert_single_session.
+    # CEILING: the unscoped CLI still certifies cross-session citations.
+    # Upgrade: require --session-id once every caller passes it.
     if args.session_id is not None:
         try:
             assert_single_session(store, args.session_id)
@@ -9123,7 +9124,7 @@ def main() -> None:
                     - _self_source_ids_by_identity(args.draft, draft_text, store))
     report = score_report(
         claims, store, threshold=args.threshold,
-        session_scoped=args.session_id is not None,
+        session_id=args.session_id,
         self_source_ids=self_ids,
         inferred_self_ids=inferred_ids,
         uncomposed=r3_uncomposed(claims, store, gfm_table_cells(draft_text, claims),
