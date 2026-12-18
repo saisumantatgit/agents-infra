@@ -172,15 +172,17 @@ uv run python -m calibration.run_calibration   # sweep + LOO + emit CR (module f
 ## Gotchas
 
 - **No build step** — prompt/skill/hook based; `uv` manages the env, no compile.
-- **"Store is per-session" is ASPIRATIONAL, not enforced (J-38, round 10).** The
-  intent is that grounding runs only against sources captured THIS session. The
-  implementation does not do it: **`session_id` IS written** on every record in a live interactive session — verified 2026-10-10 against a real store from session `8c17b88b` (four records, all carrying it). This Gotcha previously said it never was; the register row was narrowed on 2026-10-03 and this surface was not, which is the J-37 stale-row class repeating on a claim surface. What REMAINS true is the rest:
-  `fetched_at` is the constant sentinel `1970-01-01T00:00:00Z`, and the store is
-  opened `mode="a"` forever and never rotated. **A later session's draft citing a
-  prior session's `[S2]` certifies PASS 100.0.** This contradicts the founding
-  spec's one-sentence promise ("actually retrieved THIS session"), so treat it as
-  the product's largest open gap, not as a working guarantee. Owner: Sai
-  (Escalation #4 — the remedy is in the capture hook).
+- **Session scope (J-38) is enforced through the skill, not the bare CLI (2026-12-18, PR #63).**
+  The store is still append-only and never rotated, and `fetched_at` is still the
+  sentinel `1970-01-01T00:00:00Z`; every live record carries `session_id`. With
+  `--session-id`, a citation to another (or blank) session's record reads
+  `UNVERIFIED_CITATION` and absence claims are refused on a mixed store; the store
+  itself is never filtered (D-54). The skill and `/assure-verify` pass
+  `"${CLAUDE_CODE_SESSION_ID}"`, and `install.sh` prints that form. **The bare CLI
+  without `--session-id` still certifies a prior session's `[S2]` at PASS** (its
+  scope line says so). Open: that a plugin-registered hook in an interactive
+  session stamps the same id the skill's Bash sees (one `--plugin-dir` session
+  settles it; if not, every citation is refused, which is safe but unusable).
 - **A word list that drives a REFUSAL and one that licenses an ACCEPTANCE are
   not the same object (D-69, 2026-10-02).** `_SPELLED_NUMBER_WORDS` is legitimate
   because a missing member means a figure goes unchecked — an ordinary bug you
