@@ -8,3 +8,4 @@
 | 23:11 | M1 DONE: #68 merged, tree match (D-174). M4 DONE: TDR-002 on the record branch. M2: install.sh line + guide A-5-01 committed 8f9708a; gate + Sonnet review running. M3: R1 Codex running. | M2, M3 | next tick | Codex M3; Sonnet M2 review | Reversibility, Calibration (TDR marks every unverified fact) |
 | 23:16 | M2 gate: suite 2040/2/151 green, red 11 on main, gold unchanged, corpora running. M3: dependency committed 717518b; design simplified (D-175), Codex round running. | M2, M3 | next tick | Codex M3 | Via negativa (drop the block-to-claim mapping), Occam |
 | 23:17 | M2 DONE: #63 merged, tree match (D-176). M1+M2 worktrees removed. M3 Codex round running. | M3 | next tick | Codex M3 | Reversibility |
+| 23:18 | M3 Codex round with D-177; S2 dispatched (Codex). | M3, S2 | next tick | 2 Codex | Goodhart, opportunity cost |
