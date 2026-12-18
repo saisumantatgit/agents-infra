@@ -5766,7 +5766,8 @@ def _spelled_quantity_phrases(text: str) -> tuple[str, ...]:
 # punctuation, which can cause a refusal across punctuation. Upgrade: parse
 # source number expressions with offsets and carry them into matching.
 _MULTIPLIER_CONTINUATION_RE = _re.compile(
-    r"^([a-z]+) (?:and a half (?:thousand|hundred|million|billion|lakh|crore)|score)(?: |$)",
+    r"^([a-z]+) (?:and (?:a|an|one) (?:half|quarter) (?:thousands?|hundreds?|millions?|billions?"
+    r"|trillions?|lakhs?|crores?)|score)(?: |$)",
     _re.ASCII,
 )
 
@@ -5829,6 +5830,11 @@ def spelled_quantity_ok(
     for source, stream in zip(sources, streams):
         filtered = _source_spelled_runs(stream)
         original = frozenset(_spelled_runs(stream))
+        # CEILING: a near-copy that states the whole figure ("two and a half
+        # thousand new pilots across its depots") is cut by the claim splitter at
+        # "and a", so its first piece asserts only "two" and is refused here
+        # (honest loss, OVN-1218 adversary hc_half_para1). Upgrade: read the
+        # claim's run from the unsplit draft sentence.
         if filtered != original and _claim_contained_verbatim(
                 _tokenize(_strip_citations(claim.text)), [source]):
             filtered = original
@@ -8699,6 +8705,12 @@ def _reader_text(claims: list[Claim], position: int,
 R3_NO_SUPPLIER = "no_structure_supplies_a_predicate"
 
 
+# Invisible or blank characters an author can put beside a list marker: format
+# (Cf), combining marks (Mn, e.g. U+034F, U+FE0F) and spaces (Zs); U+2800 (braille
+# blank, a symbol) is added explicitly. Structural view only; refusal only.
+_MARKER_GAP_CATEGORIES: frozenset[str] = frozenset({"Cf", "Mn", "Zs"})
+
+
 def r3_uncomposed(
     claims: list[Claim],
     store: dict[str, RetrievedSource],
@@ -8731,15 +8743,17 @@ def r3_uncomposed(
             # structural view. The authored claim is still the grounded text.
             start = len(unquoted) - len(unquoted.lstrip())
             marker_start = start
-            while marker_start < len(unquoted) and unicodedata.category(unquoted[marker_start]) == "Cf":
+            while marker_start < len(unquoted) and unicodedata.category(unquoted[marker_start]) in _MARKER_GAP_CATEGORIES:
                 marker_start += 1
             marker = _re.match(r"(?:[-*+\u2022]|\d+[.)])", unquoted[marker_start:])
             if marker:
                 marker_end = marker_start + marker.end()
                 end = marker_end
-                while end < len(unquoted) and unicodedata.category(unquoted[end]) == "Cf":
+                while end < len(unquoted) and (unicodedata.category(unquoted[end]) in _MARKER_GAP_CATEGORIES
+                                               or unquoted[end] == "\u2800"):
                     end += 1
-                unquoted = unquoted[:start] + unquoted[marker_start:marker_end] + unquoted[end:]
+                gap = " " if end > marker_end and not unquoted[end:end + 1].isspace() else ""
+                unquoted = unquoted[:start] + unquoted[marker_start:marker_end] + gap + unquoted[end:]
             if unquoted == claim.text or not _is_list_item_text(unquoted):
                 continue
             working_claims = list(claims)

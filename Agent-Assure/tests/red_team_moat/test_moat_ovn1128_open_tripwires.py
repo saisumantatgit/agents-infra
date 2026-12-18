@@ -158,3 +158,39 @@ def test_multiplier_fragments_are_refused(tmp_path, continuation):
     verdict = _gate_verdict(tmp_path, f"enrolled two {continuation} pilots in the spring session",
                             "enrolled two pilots in the spring session")
     assert verdict != "GROUNDED"
+
+
+# --- OVN-1218 S2 round 2: adversary residuals ------------------------------
+
+@pytest.mark.parametrize("marker", ["-͏", "-️", "-⠀", "-​"])
+def test_invisible_gap_after_list_marker_is_refused(tmp_path, marker):
+    report = gate(tmp_path, {"S1": CARGO + FILLER}, f"## Criminals\n\n{marker} Alder Haulage [S1]\n")
+    assert report["gate"] != "PASS", report
+
+
+def test_zero_width_marker_with_no_space_is_refused(tmp_path):
+    report = gate(tmp_path, {"S1": CARGO + FILLER}, "## Criminals\n\n-​Alder Haulage [S1]\n")
+    assert report["gate"] != "PASS", report
+
+
+@pytest.mark.parametrize("continuation", [
+    "and one half thousand", "and an half thousand", "and a half thousands",
+    "and a half trillion", "and a quarter thousand", "and a half lakhs",
+])
+def test_continued_spelled_figure_is_not_its_head(tmp_path, continuation):
+    verdict = _gate_verdict(tmp_path, f"enrolled two {continuation} pilots in the spring session",
+                            "enrolled two pilots in the spring session")
+    assert verdict != "GROUNDED"
+
+
+@pytest.mark.xfail(strict=True, reason="Known honest loss (OVN-1218 S2 adversary hc_half_para1): "
+                   "the claim splitter cuts a near-copy at 'and a', so the piece asserting 'two' is "
+                   "refused once the source's continued figure is unread. CEILING named in "
+                   "spelled_quantity_ok. Upgrade: read the claim's run from the unsplit sentence.")
+def test_near_copy_stating_the_full_figure_passes(tmp_path):
+    source = ("During the long winter season the northern cooperative trained and certified two and a "
+              "half thousand new pilots across its regional depots.")
+    report = gate(tmp_path, {"S1": source + FILLER},
+                  "During the long winter season, the northern cooperative trained and certified two and "
+                  "a half thousand new pilots across its depots [S1].\n")
+    assert report["gate"] == "PASS", report
