@@ -6,3 +6,4 @@
 | 23:03 | ARMED (D-172). M1 starts now. | M1-M4 | not yet measured | 0 | Reversibility |
 | 23:07 | M3 Codex stop at install.sh (correct); decided D-173 and re-dispatched. M1 gate running. M4 draft running. Own slip: a stray 'cat >>' with no input hung a command for 2 min (stopped; empty file removed). | M1-M4 | next tick | Codex M3, Sonnet M4 | Fail loud, reversibility |
 | 23:11 | M1 DONE: #68 merged, tree match (D-174). M4 DONE: TDR-002 on the record branch. M2: install.sh line + guide A-5-01 committed 8f9708a; gate + Sonnet review running. M3: R1 Codex running. | M2, M3 | next tick | Codex M3; Sonnet M2 review | Reversibility, Calibration (TDR marks every unverified fact) |
+| 23:16 | M2 gate: suite 2040/2/151 green, red 11 on main, gold unchanged, corpora running. M3: dependency committed 717518b; design simplified (D-175), Codex round running. | M2, M3 | next tick | Codex M3 | Via negativa (drop the block-to-claim mapping), Occam |
