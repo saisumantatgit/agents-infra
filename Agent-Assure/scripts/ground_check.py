@@ -27,6 +27,8 @@ from dataclasses import dataclass, field, replace
 from enum import Enum
 from typing import Iterator
 
+from markdown_it import MarkdownIt
+
 
 # ---------------------------------------------------------------------------
 # Enums
@@ -112,6 +114,52 @@ class Claim:
 def _nfkc(s: str) -> str:
     """Return NFKC-normalized form of s."""
     return unicodedata.normalize("NFKC", s)
+
+
+_WORD_RE = _re.compile(r"[^\W_]+", _re.UNICODE)
+
+
+def _words(text: str) -> set[str]:
+    return set(_WORD_RE.findall(_nfkc(text).casefold()))
+
+
+def hidden_words(line: str) -> set[str]:
+    """Words in a raw line which do not appear in its rendered inline text."""
+    line = _nfkc(line)
+    if not any(char in line for char in "<[`~\\!*_&"):
+        return set()
+    tokens = MarkdownIt("commonmark", {"html": True}).enable("strikethrough").parseInline(line)
+    visible: set[str] = set()
+    struck = 0
+    for block in tokens:
+        for token in block.children or []:
+            if token.type == "s_open":
+                struck += 1
+            elif token.type == "s_close":
+                struck -= 1
+            elif not struck and token.type in {"text", "code_inline"}:
+                visible.update(_words(token.content))
+    return _words(line) - visible
+
+
+def hidden_claim_words(draft: str, claims: list[Claim]) -> dict[int, set[str]]:
+    """Locate exact claim text in normalized lines; never infer a source line."""
+    lines = _nfkc(draft).splitlines()
+    cache: dict[str, set[str]] = {}
+    result: dict[int, set[str]] = {}
+    for claim in claims:
+        matches = [line for line in lines if _nfkc(claim.text) in line]
+        # CEILING: synthesized or multiline claims and ambiguous repeated claims
+        # cannot be mapped reliably; upgrade to exact source spans in decompose.
+        if not matches:
+            continue
+        for line in matches:
+            if line not in cache:
+                cache[line] = hidden_words(line)
+        candidates = [_words(claim.text) & cache[line] for line in matches]
+        if all(words == candidates[0] for words in candidates):
+            result[claim.index] = candidates[0]
+    return result
 
 
 # Tool -> source-type contract. The gate keeps its OWN copy rather than
@@ -8762,6 +8810,7 @@ def score_report(
     self_source_ids: frozenset[str] = frozenset(),
     inferred_self_ids: frozenset[str] = frozenset(),
     uncomposed: Mapping[int, str] | None = None,
+    hidden: Mapping[int, set[str]] | None = None,
 ) -> dict:
     """Compute the grounding SCORE, gate, and retained-violation appendix (spec §4.5).
 
@@ -8837,11 +8886,18 @@ def score_report(
             verdict = Verdict.UNGROUNDED
         else:
             r3_reading = None
+        hidden_refusal = (hidden or {}).get(claim.index, set())
+        if hidden_refusal and verdict in _NUMERATOR_VERDICTS:
+            verdict = Verdict.UNGROUNDED
+        else:
+            hidden_refusal = set()
         # REASONS-FOR-REFUSAL: the reason is computed only AFTER the verdict,
         # from the verdict, and is never fed back (display only).
         basis = evidence_basis(claim, store, self_source_ids)
         if r3_reading is not None:
             basis = basis + r3_refusal_note(r3_reading)
+        if hidden_refusal:
+            basis += " The reader cannot see: " + ", ".join(sorted(hidden_refusal)) + "."
         refusal: VerbatimRefusal | None = None
         if verdict == Verdict.UNGROUNDED and r3_reading is None:
             refusal = verbatim_refusal(claim, _certifying_verbatim(
@@ -9112,6 +9168,7 @@ def main() -> None:
         session_scoped=args.session_id is not None,
         self_source_ids=self_ids,
         inferred_self_ids=inferred_ids,
+        hidden=hidden_claim_words(draft_text, claims),
         uncomposed=r3_uncomposed(claims, store, gfm_table_cells(draft_text, claims),
                                  self_ids, inferred_ids),
     )

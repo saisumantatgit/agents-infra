@@ -44,13 +44,13 @@ import ground_check as g  # noqa: E402
 # 1. WHAT WE PROMISE
 # ===========================================================================
 
-# Every module the verdict path is allowed to import. stdlib + syntok only.
-# syntok is a deterministic sentence segmenter, not a model.
+# Every module the verdict path is allowed to import.
+# syntok segments sentences; markdown_it parses local markup deterministically.
 _ALLOWED_IMPORTS = frozenset({
     "__future__", "collections", "collections.abc", "dataclasses", "enum",
     "json", "re", "typing", "unicodedata", "argparse", "sys", "yaml",
     "syntok", "syntok.segmenter", "hashlib", "pathlib", "os", "itertools",
-    "functools", "math", "string", "textwrap",
+    "functools", "math", "string", "textwrap", "markdown_it",
 })
 
 # Anything here in the verdict path would make the central claim false.
