@@ -4,7 +4,7 @@ GOAL: by morning a writer gets "N percent" claims through and a buyer's PASS tru
 session" (both live on main), and the gate reads Markdown the way the reader sees it (R1 render-first) as a
 reviewed PR, with the paraphrase tier (Phase 2b) designed to the point of a go/no-go.
 
-Status: DRAFT, awaiting Sai's AGREED. Hard stop 03:00 IST 2026-12-19. Budget 10M Claude new tokens (output +
+Status: AGREED by Sai 2026-12-18 (D-172). Hard stop 03:00 IST 2026-12-19. Budget 10M Claude new tokens (output +
 cache creation, each message counted once by message id), ceiling 12M; Codex measured separately. Tick 20 min.
 MERGE RULE (template 2026-12-18): never merge; PRs only; Sai's explicit GO per PR. GO given 2026-12-18 ("all
 approved as recommended") for: #68 (merge) and #63 (merge after the one-line install.sh session-id fix). #69 held.
