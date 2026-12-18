@@ -65,7 +65,7 @@ Without `--json`: writes `grounding-report.yaml` to CWD and prints a one-line su
 
 With `--json`: prints the full report as JSON to stdout (no file written). Each entry in `per_claim` has `verdict`, `kind`, `text`, and `evidence_basis` (the reason, in words). See the guide, section 4, for how to read them and a one-line command that prints them.
 
-`--session-id ID` refuses a store that holds any record from another session; omit it to score without session enforcement.
+`--session-id ID` grounds only against sources captured in session `ID`: a claim citing another session's (or a blank-session) source reads `UNVERIFIED_CITATION`, and absence claims are refused while the store holds another session's records. The store itself is never filtered. Inside Claude Code pass `"${CLAUDE_CODE_SESSION_ID}"` (the skill does). Without the flag there is no session enforcement, and the report says so.
 
 ---
 
@@ -204,7 +204,7 @@ a certificate of truth, and the boundary is deliberate:
 | That the source is right | The gate certifies source-support, not truth. |
 | That an absence was really searched for | The searches behind "no evidence of X" are supplied by the agent, not observed. |
 | **Anything at all in `claude -p` / CI mode** | **The capture hook does NOT run in print mode** (verified 2026-10-02 against a plugin hook, a project `.claude/settings.json` hook and an explicit `--settings` hook — none fired while the tool itself ran). The store stays EMPTY, so every claim reads `UNCITED` and the gate fails everything. Agent-Assure needs an interactive session to capture. |
-| That the source was retrieved *this* session — **unless you ask** | `--session-id <id>` makes the gate REFUSE a store containing any other session's evidence. Without that flag there is **no session enforcement**, because the store is appended to and never rotated (J-38), and the report says so in its own scope line. **Correction (R15-04, round 15): this row used to say "every captured record now carries a `session_id`". Records written before that field existed carry a BLANK one, and `--session-id ""` exploited exactly that — it matched the blanks, raised nothing, and printed the SESSION-SCOPED wording over evidence carrying no session data at all. A blank `--session-id` now REFUSES (R15-01).** |
+| That the source was retrieved *this* session — **unless you ask** | `--session-id <id>` makes the gate refuse any citation to another session's evidence (`UNVERIFIED_CITATION`). Without that flag there is **no session enforcement**, because the store is appended to and never rotated (J-38), and the report says so in its own scope line. **Correction (R15-04, round 15): this row used to say "every captured record now carries a `session_id`". Records written before that field existed carry a BLANK one, and `--session-id ""` exploited exactly that — it matched the blanks, raised nothing, and printed the SESSION-SCOPED wording over evidence carrying no session data at all. A blank `--session-id` now REFUSES (R15-01).** |
 
 **What PASS means, and what it does not (ADR-008).** PASS means every claim is
 **traceable** to text in a source the run was given — it does **not** mean the
