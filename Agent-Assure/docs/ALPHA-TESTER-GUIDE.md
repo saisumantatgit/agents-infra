@@ -100,7 +100,7 @@ Once active, the plugin gives you:
 
 The store is written to `.assure/evidence-store.jsonl` in the project you work in.
 
-Do not paste the "session id" snippet that `install.sh` prints at the end until you have read section 5 (item A-5-01).
+For the session id that `install.sh` mentions at the end, see section 5 (item A-5-01): use `"${CLAUDE_CODE_SESSION_ID}"`, never the store's first line.
 
 ---
 
@@ -335,34 +335,15 @@ The capture hook does not run in print mode. The store stays empty and every cla
 
 ADR-007 is our decision record of 2026-10-02. "X causes Y" passes only if a cited source contains that claim word for word. Two sources each mentioning one end of it no longer counts, because a red-team round found seven ways to fake that. A draft full of causal prose will come back mostly UNGROUNDED. That is the gate working. Quote a source or soften the claim. The relational branch also has seven known bypass shapes, registered and not fixed (J-57 to J-62, J-64).
 
-### The install.sh session-id snippet crashes on a fresh install (A-5-01)
+### Session scoping: which session id to use (A-5-01, fixed 2026-12-18)
 
-At the end, `install.sh` prints a command to read your session id from the store:
-
-```
-SID=$(.venv/bin/python -c "import json;print(json.loads(open('.assure/evidence-store.jsonl').readline()).get('session_id',''))")
-```
-
-On a fresh install the store file does not exist yet. The hook creates it only after it has fired at least once. So pasting this right away gives:
-
-```
-FileNotFoundError: [Errno 2] No such file or directory: '.assure/evidence-store.jsonl'
-```
-
-Severity is low. It costs confidence, not correctness. It is not fixed (`install.sh` is on our park list for the owner).
-
-Workaround:
-1. Run some research in an interactive session first, so the hook fires and `.assure/evidence-store.jsonl` exists. Check with `ls .assure/`.
-2. Then run the snippet.
-3. If `SID` comes back empty, stop. Do not pass `--session-id ""`. The engine refuses an empty value on purpose. An empty id means the records have no session id, so the store cannot be scoped.
-
-**Do not use this snippet's id with this version.** It reads the FIRST line of the store, which in a store used over several sessions belongs to the OLDEST session. With scoped grounding (2026-12-12), passing that id makes the gate accept that old session's sources as "this session": a draft citing them can PASS with the "retrieved this session" scope line. Inside Claude Code, use the id of the session you are in instead:
+Earlier versions of `install.sh` printed a snippet that read the session id from the FIRST line of the store. It crashed on a fresh install (no store yet) and, worse, on a store used over several sessions it returned the OLDEST session's id. `install.sh` now prints the right form. Inside Claude Code, use the id of the session you are in:
 
 ```
 --session-id "${CLAUDE_CODE_SESSION_ID}"
 ```
 
-The `/assure-verify` command and the skill already pass it. If the variable is empty, stop: do not drop the flag to get a result.
+The `/assure-verify` command and the skill already pass it. If the variable is empty, stop: do not drop the flag to get a result. Do not pass `--session-id ""`; the engine refuses an empty value on purpose.
 
 ### Other limits worth knowing
 
