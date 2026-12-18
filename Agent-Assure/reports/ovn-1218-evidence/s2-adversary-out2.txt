@@ -1,0 +1,56 @@
+r3_plain                     main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+r3_zwsp                      main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_wj                        main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_star_zwsp                 main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_num_zwsp                  main=FAIL:UNVERIFIED_NUMBER                   branch=FAIL:UNVERIFIED_NUMBER                   
+r3_zwnj                      main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_bom                       main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_shy                       main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_mvs                       main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_cgj_Mn                    main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3_vs16_Mn                   main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3_hangul_filler             main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+r3_braille_blank             main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3_nbsp_only                 main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+r3_emsp_only                 main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+r3_ideo_sp                   main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+r3_lrm                       main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_rlo                       main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_zwsp_x2                   main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_tag_char                  main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_lead_bom_num              main=FAIL:UNCITED/GROUNDED                    branch=FAIL:UNCITED/GROUNDED                    
+r3_num_paren_wj              main=FAIL:UNVERIFIED_NUMBER                   branch=FAIL:UNVERIFIED_NUMBER                   
+r3_bullet_zwsp               main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_fw_hyphen                 main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+r3_en_dash                   main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3_hyphen_2010               main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3_minus_2212                main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3_plus_zwj                  main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_zwsp_nospace              main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3_cf_before_space_lead      main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+r3_quote_zwsp                main=PASS:GROUNDED                            branch=FAIL:UNGROUNDED                          LOSS
+r3_sp_cf_sp                  main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+r3h_zwsp                     main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3h_wj                       main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3h_num_zwsp                 main=FAIL:UNVERIFIED_NUMBER                   branch=FAIL:UNVERIFIED_NUMBER                   
+r3h_shy                      main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3h_mvs                      main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+r3h_namelist                 main=FAIL:UNGROUNDED/UNGROUNDED               branch=FAIL:UNGROUNDED/UNGROUNDED               
+r3_cf_in_body                main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+ms_twosrc                    main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ms_verb_other                main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+fb_same_src_twice            main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+fb_trunc_verbatim            main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+fb_trunc_score               main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+fb_sentence_break            main=FAIL:UNGROUNDED                          branch=FAIL:UNVERIFIED_NUMBER                   
+fb_hedged                    main=FAIL:UNGROUNDED                          branch=FAIL:UNVERIFIED_NUMBER                   
+hc_trim_mid                  main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+hc_two_sents                 main=PASS:GROUNDED/GROUNDED                   branch=PASS:GROUNDED/GROUNDED                   
+hc_half_two_sents            main=FAIL:GROUNDED/UNGROUNDED                 branch=FAIL:GROUNDED/UNGROUNDED                 
+hc_cite_mid                  main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+hc_twosrc_split              main=PASS:GROUNDED/GROUNDED                   branch=PASS:GROUNDED/GROUNDED                   
+hc_score_noun                main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+hc_score_noun2               main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+hc_one_score                 main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+hc_one_score_par             main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
+hc_ten_score_para            main=FAIL:UNGROUNDED/GROUNDED                 branch=FAIL:UNVERIFIED_NUMBER/GROUNDED          

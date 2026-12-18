@@ -19,3 +19,59 @@
 | 00:36 | Tick. S1 Codex alive (events growing, 112). No other diff rows open; nothing else to start that finishes before the 02:00 build cutoff besides S1's gate and adversary. | S1 | ~1.3M new (last measured 1.25M) of 10M | Codex S1 | Option value of waiting (named event: S1 completion notice) |
 | 00:56 | Tick. S1 Codex alive (149 events, still reading code). Plan: if S1 lands by ~01:20, gate + adversary fit before the 02:41 close; otherwise S1 goes to the morning list as an unfinished branch with its findings. | S1 | 1.26M new (output 0.162M + cache creation 1.101M; 224 messages; from 23:00) of 10M | Codex S1 | Critical path, degradation (stop starting at 02:00) |
 | 01:16 | S1 stopped (D-180); morning list. No other open rows. Close begins: teardown, morning report, record PR. | 0 | next | - | Degradation, sunk cost |
+
+## MORNING REPORT (OVN-1218, written 2026-12-19 ~01:25 IST; closed early, before the 03:00 stop)
+
+**Verdict:** both approved merges are live on main (73b53c9): "N percent" and "retrieved this session". R1 and S2 wait as reviewed PRs, the paraphrase tier has a staged-GO design, and S1 did not finish.
+
+### 1. DONE (each with its proof)
+| Item | Result | Proof (first-hand) |
+|---|---|---|
+| M1 #68 "N percent" | merged 722fb4d (your GO) | tree 6574bc5 = gated tree; 43 red on main; suite 2029/2/151; error_a grounded 2044→2113, honest PASS 5→8; v3 certified 395→380 (D-174) |
+| M2 #63 "retrieved this session" + install.sh line | merged 73b53c9 (your GO) | tree 1245778 = gated tree; 11 red on main; suite 2040/2/151; corpora identical to main; Sonnet review of install.sh: 0 blockers (D-176) |
+| M3 R1 render-first | PR #71 for you | 6 red on main; suite 2078/2/154; v3 certified 380→360; honest corpora unchanged; Opus adversary 2 rounds, 0 blockers |
+| M4 paraphrase tier design | TDR-002 in the record PR | conditional GO, staged; every unverified fact marked |
+| S2 three false-PASS shapes | PR #72 for you | 25 red on main; suite 2080/2/149; corpora identical to main; Opus adversary 2 rounds, 0 blockers |
+| Guide and CLAUDE.md | in the record PR | guide notes #68; CLAUDE.md J-38 states the enforced scope; usage re-run unchanged |
+
+Main 73b53c9, measured: suite 2040/2/151; gold md5 6215b526 unchanged; v1 0/280; v2 0/269; v3 380/510; error_a 2113/3990, PASS 8; usage 51/171, PASS 4.
+
+### 2. NOT DONE, and waiting on you (each with my recommendation)
+- **#71 R1: MERGE after a one-line install.sh fix.** install.sh:36's fallback installs only syntok and pyyaml; add `markdown-it-py==4.3.0 mdurl==0.1.2`. Without it, the gate fails loudly at import on that path; it never silently skips. Costs: about +24% CPU, and honest `<br>` or generic types (`List<String>`) are refused (none in the corpora).
+- **#72 S2: MERGE.** It refuses three fabrication shapes. One known honest loss: a near-copy of "two and a half thousand" that is cut by the claim splitter (strict xfail).
+- **TDR-002 paraphrase tier: rule on Q1.** May the tier lift a refused claim to grounded (which can create a PASS), or only add a diagnostic? My recommendation is lift, default off, behind about 150 pairs you label. CLAUDE.md's "never creates a PASS" sentence is stale either way.
+- **S1 list markers (stopped, D-180):** not built. Next step: recover C1's 12 attacks from reports/ERROR-A-RULING-PACK-2026-11-15.md into tests first, then strip the marker in BOTH the figure path and the lexical path. Removing it from figures alone frees nothing.
+- **#69 bare-name check:** still held for the 5-user test.
+
+### 3. DENIED
+- None. No tool call was refused by the harness or a hook.
+
+### 4. ONE-WAY DOORS QUEUED (exact commands, for you)
+- Merge #71 after the install.sh line: `gh pr merge 71 --merge`
+- Merge #72: `gh pr merge 72 --merge`
+- Merge the record PR: `gh pr merge <record PR> --merge`
+
+### 5. UNKNOWNS
+- Whether the plugin-registered hook stamps the same session id that the skill's Bash sees (#63 depends on it; if not, every citation is refused, which is safe). One `--plugin-dir` session settles it.
+- R1's real-prose cost: the corpora contain almost no inline HTML or strikethrough, so its zero honest delta is a non-measurement.
+- What share of real refusals the paraphrase tier could reach (TDR-002 marks this UNVERIFIED). It is at most 56 of 120 usage refusals, not 67.
+
+### 6. BUDGET
+1.27M new tokens (output 0.166M + cache creation 1.106M; 229 messages, each counted once; main loop + subagents, from 23:00 IST) of 10M = 13%. Codex measured separately: about 22 MB of session logs tonight (not deleted; parked).
+
+### 7. WITHDRAWALS
+- **S1 was in the plan as stretch, and I let it run 75 minutes before checking whether it could finish.** It could not. A check at 00:30 would have freed that slot sooner.
+- **My R1 continuation brief re-appended the stale STOP sentence, so Codex stopped twice at install.sh.** One round was lost to my brief, not to the problem.
+- **A stray `cat >>` with no input hung a command for 2 minutes.** No harm; the empty file was removed.
+- **S2's first near-copy test passed before the fix, so it proved nothing.** I replaced it with the adversary's exact case, which is now a strict xfail.
+
+### 8. FRAMEWORKS
+- Reversibility: merged only the two PRs you GO'd; everything else is a PR.
+- Swiss cheese: every checker change went through my gate and then a separate Opus adversary; the adversaries found the residuals my gates could not see.
+- Goodhart: refused to replace R1's three unfixable fixtures to turn tests green.
+- Via negativa: removed S2's dead claim-side rescue; dropped R1's block-to-claim mapping for a line-level rule.
+- Degradation under constraint: stopped S1 rather than leave an unreviewed change that lets more claims pass.
+- Calibration: TDR-002 marks every fact it could not verify as UNVERIFIED.
+
+### TEARDOWN
+All ai-ovn1218-* worktrees removed. Branches deleted after merge: ovn-1212-u2b, ovn-1212-c1, plus local ovn-1218-m3, -s1 and -s2. Kept on the remote for open PRs: ovn-1218-m3 (#71), ovn-1218-s2 (#72). Scratch 495 MB deleted after 188 KB of evidence was copied to Agent-Assure/reports/ovn-1218-evidence/. Nothing needed Drive. Disk: ~/vibe-coding/Agents 3.6G at start and at close; 576Gi free at start, 590Gi at close. Crons ec4bdb7e and 2c5175e3 deleted.

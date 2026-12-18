@@ -1,0 +1,9 @@
+hc_punct_ten_score_v         main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+hc_punct_ten_score_p         main=FAIL:UNGROUNDED                          branch=FAIL:UNVERIFIED_NUMBER                   
+hc_punct_ten_score_p2        main=FAIL:UNGROUNDED                          branch=FAIL:UNVERIFIED_NUMBER                   
+hc_half_para1                main=PASS:GROUNDED/GROUNDED                   branch=FAIL:GROUNDED/UNVERIFIED_NUMBER          LOSS
+hc_half_para2                main=FAIL:UNGROUNDED/GROUNDED                 branch=FAIL:UNGROUNDED/GROUNDED                 
+hc_score_para1               main=FAIL:UNGROUNDED/GROUNDED                 branch=FAIL:UNGROUNDED/GROUNDED                 
+hc_score_para2               main=FAIL:GROUNDED/UNGROUNDED                 branch=FAIL:GROUNDED/UNVERIFIED_NUMBER          
+hc_million_para              main=FAIL:UNGROUNDED/GROUNDED                 branch=FAIL:UNVERIFIED_NUMBER/GROUNDED          
+hc_two_twice                 main=FAIL:UNGROUNDED                          branch=FAIL:UNGROUNDED                          
