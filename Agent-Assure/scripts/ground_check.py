@@ -150,17 +150,25 @@ def hidden_claim_words(draft: str, claims: list[Claim]) -> dict[int, set[str]]:
     cache: dict[str, set[str]] = {}
     result: dict[int, set[str]] = {}
     for claim in claims:
+        # The claim's OWN text, rendered on its own: catches a word hidden inside
+        # the claim even when the same word is visible elsewhere on its line, and
+        # a claim that spans lines (adversary residuals, OVN-1218). Unioned with
+        # the line view below, so it can only add refusals.
+        own = hidden_words(claim.text.replace("\n", " ")) & _words(claim.text)
         matches = [line for line in lines if _nfkc(claim.text) in line]
         # CEILING: synthesized or multiline claims and ambiguous repeated claims
-        # cannot be mapped reliably; upgrade to exact source spans in decompose.
-        if not matches:
-            continue
-        for line in matches:
-            if line not in cache:
-                cache[line] = hidden_words(line)
-        candidates = [_words(claim.text) & cache[line] for line in matches]
-        if all(words == candidates[0] for words in candidates):
-            result[claim.index] = candidates[0]
+        # cannot be mapped to a line; they keep only the claim-level view.
+        # Upgrade: exact source spans in decompose.
+        line_view: set[str] = set()
+        if matches:
+            for line in matches:
+                if line not in cache:
+                    cache[line] = hidden_words(line)
+            candidates = [_words(claim.text) & cache[line] for line in matches]
+            if all(words == candidates[0] for words in candidates):
+                line_view = candidates[0]
+        if own | line_view:
+            result[claim.index] = own | line_view
     return result
 
 

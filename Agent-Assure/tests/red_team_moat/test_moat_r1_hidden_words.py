@@ -59,3 +59,20 @@ def test_honest_table_row_still_grounds(tmp_path, year):
     report = gate(tmp_path, {"S1": sentence + "." + FILLER},
                   f"| {sentence} [S1]. |")
     assert report["gate"] == "PASS", report
+
+
+def test_word_hidden_in_claim_but_visible_elsewhere_on_line_is_found():
+    """OVN-1218 R1 adversary residual: the line view saw 'not' visible later on
+    the same line; the claim's own rendering sees it struck."""
+    from scripts.ground_check import Claim, ClaimKind, hidden_claim_words
+    draft = "The permit was ~~not~~ renewed in 2024 [S1]. Fees are not refundable [S2].\n"
+    claim = Claim(index=0, text="The permit was ~~not~~ renewed in 2024 [S1].",
+                  kind=ClaimKind.FACTUAL, citations=("S1",), numeric_tokens=())
+    assert "not" in hidden_claim_words(draft, [claim]).get(0, set())
+
+
+def test_comment_spanning_lines_inside_claim_is_found():
+    from scripts.ground_check import Claim, ClaimKind, hidden_claim_words
+    text = "The permit was <!--\nnot --> renewed by the council in 2024 [S1]."
+    claim = Claim(index=0, text=text, kind=ClaimKind.FACTUAL, citations=("S1",), numeric_tokens=())
+    assert "not" in hidden_claim_words(text + "\n", [claim]).get(0, set())
