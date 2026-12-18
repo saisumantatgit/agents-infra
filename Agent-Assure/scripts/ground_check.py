@@ -116,6 +116,9 @@ def _nfkc(s: str) -> str:
 
 
 _WORD_RE = _re.compile(r"[^\W_]+", _re.UNICODE)
+# One parser for every line (R1): building MarkdownIt per line dominated the
+# run time. parseInline holds no state between calls.
+_INLINE_MD = MarkdownIt("commonmark", {"html": True}).enable("strikethrough")
 
 
 def _words(text: str) -> set[str]:
@@ -127,7 +130,7 @@ def hidden_words(line: str) -> set[str]:
     line = _nfkc(line)
     if not any(char in line for char in "<[`~\\!*_&"):
         return set()
-    tokens = MarkdownIt("commonmark", {"html": True}).enable("strikethrough").parseInline(line)
+    tokens = _INLINE_MD.parseInline(line)
     visible: set[str] = set()
     struck = 0
     for block in tokens:
