@@ -46,13 +46,10 @@ Say this plainly when you report a PASS. A PASS is not a certificate of truth.
   draft. Agent-Assure needs an interactive session to capture evidence. Verified
   2026-10-02 across three hook registrations (plugin, project settings, explicit
   `--settings`) — none fired, while the tool call itself ran.
-- **The store is not session-bounded unless you ask it to be.** Every captured
-  record carries a `session_id`, and passing `--session-id <id>` makes the gate
-  REFUSE a store holding any other session's evidence. Without that flag the
-  store is appended to and never rotated, so a claim can trace to a source
-  captured in an EARLIER session. So: describe evidence as "captured in the
-  evidence store" by default, and describe a run as session-scoped ONLY when it
-  actually passed `--session-id` (J-38).
+- **The store is shared across sessions.** This skill passes `--session-id`:
+  cited sources from another or an unknown session are refused, and absence
+  claims are refused when the store contains any other session's record.
+  The unscoped CLI does not enforce this boundary (J-38).
 
 These are scope, not bugs — each is pinned by a test in
 `tests/test_product_claim.py`, so if one ever stops being true this list is
@@ -117,8 +114,6 @@ Activate this skill when:
 Do NOT activate when:
 
 - the output is pure code, formatting, or scaffolding (no factual claims)
-- the draft cites sources from PRIOR sessions not in the current evidence store
-  (the store is per-session; grounding is against THIS session's retrievals)
 
 ## Arguments
 
@@ -131,7 +126,7 @@ Do NOT activate when:
 ### 1. Locate the evidence store
 
 Default is `.assure/evidence-store.jsonl` in the project root (populated by the
-capture hook during this session's research). If it is missing or empty, STOP
+capture hook across research sessions). If it is missing or empty, STOP
 and tell the user: the gate has nothing to ground against — either no research
 was captured, or the hook is not installed/firing. Do not present a
 verdict against an empty store as meaningful (the engine correctly reports
@@ -144,6 +139,7 @@ NEEDS_WORK + `vacuous: true` there — surface that, do not spin it as a pass).
     --draft "<DRAFT>" \
     --store "<STORE>" \
     --threshold <THRESHOLD> \
+    --session-id "${CLAUDE_CODE_SESSION_ID}" \
     --json
 ```
 

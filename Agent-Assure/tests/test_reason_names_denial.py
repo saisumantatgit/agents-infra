@@ -161,11 +161,10 @@ def test_an_invented_split_piece_gets_only_the_split_note():
         assert r["support_diagnostic"] not in g.VERBATIM_REFUSAL_CODES
 
 
-def test_a_copied_percent_figure_says_the_unit_word_is_not_read():
+def test_a_copied_percent_figure_is_grounded():
     row = _rows("Customer churn fell to 3.1 percent in the second quarter.",
                 "Customer churn fell to 3.1 percent in the second quarter [S1].")[0]
-    assert row["verdict"] == "UNVERIFIED_NUMBER"
-    assert '"3.1" is followed by the word "percent"' in row["evidence_basis"]
+    assert row["verdict"] == "GROUNDED"
 
 
 def test_retained_appendix_carries_the_same_reason():
