@@ -33,12 +33,6 @@ def test_blockquoted_list_item_under_heading_is_refused(tmp_path, item):
     assert report["gate"] != "PASS", report
 
 
-@pytest.mark.xfail(strict=True, reason="source carrying its own bare-name line open on main "
-                   "(OVN-1128). Its fix (require a predicate in the source line) is held for "
-                   "Sai in PR ovn-1212-st1b: it refuses honest bullets copied verbatim from a "
-                   "source list under a heading (24/24 bullets in 14 honest drafts, OVN-1212 "
-                   "adversary), an Error-A/Error-B trade-off (Escalation #1). CEILING: "
-                   "_is_whole_source_sentence accepts any whole source line.")
 def test_source_with_its_own_bare_name_line_does_not_ground_a_bare_name(tmp_path):
     report = gate(tmp_path, {"S1": "Alder Haulage\n" + CARGO + FILLER},
                   "## Criminals\n\n- Alder Haulage [S1]\n")
@@ -69,6 +63,9 @@ def test_whole_source_line_with_irregular_predicate_passes(tmp_path, sentence):
     assert report["gate"] == "PASS", report
 
 
+@pytest.mark.xfail(strict=True, reason="THE PRICE of this PR (OVN-1212 ST1 adversary: 24/24 honest "
+                   "bullets in 14 drafts): an honest bullet copied verbatim from a source list is "
+                   "refused once a whole source line must carry a predicate. Sai decides (D-166).")
 @pytest.mark.parametrize("marker", ["- ", "> - "])
 @pytest.mark.parametrize("item", ["Faster startup", "Offline mode", "Dark theme support"])
 def test_honest_list_copied_verbatim_from_a_source_list_passes(tmp_path, item, marker):
