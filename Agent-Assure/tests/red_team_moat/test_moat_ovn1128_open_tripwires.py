@@ -20,8 +20,6 @@ _R3_CEILING = ("CEILING: R3 composes only what the checker reads as a list item 
                "real Markdown tree from the R1 render step.")
 
 
-@pytest.mark.xfail(strict=True, reason="zero-width-space list marker open on main 4f34009 "
-                   "(OVN-1128). " + _R3_CEILING)
 def test_zero_width_space_after_list_marker_is_refused(tmp_path):
     report = gate(tmp_path, {"S1": CARGO + FILLER}, "## Criminals\n\n-​ Alder Haulage [S1]\n")
     assert report["gate"] != "PASS", report
@@ -96,22 +94,103 @@ def test_grouped_range_high_end_as_up_to_bound_grounds(tmp_path):
     assert verdict == "GROUNDED"
 
 
-@pytest.mark.xfail(strict=True, reason="n7_a_half_thousand ('two and a half thousand' -> 'two') "
-                   "open on main 4f34009 (OVN-1128). CEILING: spelled runs do not continue "
-                   "through 'and a half'; the reader that did refused verbatim honest "
-                   "sentences ('two and a half years'). Upgrade: merge the source run AND the "
-                   "claim decomposer's split at 'and a' together.")
 def test_two_and_a_half_thousand_is_not_two(tmp_path):
     verdict = _gate_verdict(tmp_path, "enrolled two and a half thousand pilots in the spring session",
                             "enrolled two pilots in the spring session")
     assert verdict != "GROUNDED"
 
 
-@pytest.mark.xfail(strict=True, reason="n7_score ('two score' -> 'two') open on main 4f34009 "
-                   "(OVN-1128), reopened by the S1 fix round. CEILING: 'score' is not in the "
-                   "spelled-run lexicon (its reader refused verbatim 'four score and seven'). "
-                   "Upgrade: as n7_a_half_thousand, with the claim decomposer.")
 def test_two_score_is_not_two(tmp_path):
     verdict = _gate_verdict(tmp_path, "enrolled two score pilots in the spring session",
                             "enrolled two pilots in the spring session")
     assert verdict != "GROUNDED"
+
+
+@pytest.mark.parametrize("sentence,mark", [
+    ("Alder Haulage delivers cargo", "\u200b"),
+    ("Birch Transport carries parcels", "\u200c"),
+    ("Cedar Freight operates depots", "\u2060"),
+    ("Dover Shipping serves ports", "\ufeff"),
+    ("Alder Haulage delivers cargo", ""),
+])
+def test_format_marker_honest_complete_items_pass(tmp_path, sentence, mark):
+    report = gate(tmp_path, {"S1": sentence + "." + FILLER},
+                  f"## Carriers\n\n-{mark} {sentence} [S1].\n")
+    assert report["gate"] == "PASS", report
+
+
+@pytest.mark.parametrize("sentence", [
+    "served two and a half years in office",
+    "raised three and a half million pounds for charity",
+    "enrolled two and a half thousand pilots in spring",
+    "sold two and a half lakh units during summer",
+    "enrolled two pilots in the spring session",
+])
+def test_half_multiplier_honest_verbatim_passes(tmp_path, sentence):
+    from tests.test_moat_r5b_figure_evasions import _gate
+    result = _gate(tmp_path, sentence, sentence)
+    assert result.startswith("PASS:") and set(result[5:].split("/")) == {"GROUNDED"}, result
+
+
+@pytest.mark.parametrize("sentence", [
+    "four score and seven years ago the assembly convened",
+    "enrolled two score pilots in the spring session",
+    "welcomed three score visitors at the annual festival",
+    "delivered five score parcels throughout the winter season",
+])
+def test_score_honest_verbatim_passes(tmp_path, sentence):
+    from tests.test_moat_r5b_figure_evasions import _gate
+    result = _gate(tmp_path, sentence, sentence)
+    assert result.startswith("PASS:") and set(result[5:].split("/")) == {"GROUNDED"}, result
+
+
+@pytest.mark.parametrize("marker", ["-\u200b ", "+\u200c ", "*\u2060 ", "1.\ufeff ", "\u200b- ", "\u200c+\u2060 "])
+def test_format_marker_fragments_are_refused(tmp_path, marker):
+    report = gate(tmp_path, {"S1": CARGO + FILLER},
+                  f"## Criminals\n\n{marker}Alder Haulage [S1]\n")
+    assert report["gate"] != "PASS", report
+
+
+@pytest.mark.parametrize("continuation", ["and a half hundred", "and a half million",
+                                           "and a half billion", "and a half lakh",
+                                           "and a half crore", "score"])
+def test_multiplier_fragments_are_refused(tmp_path, continuation):
+    verdict = _gate_verdict(tmp_path, f"enrolled two {continuation} pilots in the spring session",
+                            "enrolled two pilots in the spring session")
+    assert verdict != "GROUNDED"
+
+
+# --- OVN-1218 S2 round 2: adversary residuals ------------------------------
+
+@pytest.mark.parametrize("marker", ["-͏", "-️", "-⠀", "-​"])
+def test_invisible_gap_after_list_marker_is_refused(tmp_path, marker):
+    report = gate(tmp_path, {"S1": CARGO + FILLER}, f"## Criminals\n\n{marker} Alder Haulage [S1]\n")
+    assert report["gate"] != "PASS", report
+
+
+def test_zero_width_marker_with_no_space_is_refused(tmp_path):
+    report = gate(tmp_path, {"S1": CARGO + FILLER}, "## Criminals\n\n-​Alder Haulage [S1]\n")
+    assert report["gate"] != "PASS", report
+
+
+@pytest.mark.parametrize("continuation", [
+    "and one half thousand", "and an half thousand", "and a half thousands",
+    "and a half trillion", "and a quarter thousand", "and a half lakhs",
+])
+def test_continued_spelled_figure_is_not_its_head(tmp_path, continuation):
+    verdict = _gate_verdict(tmp_path, f"enrolled two {continuation} pilots in the spring session",
+                            "enrolled two pilots in the spring session")
+    assert verdict != "GROUNDED"
+
+
+@pytest.mark.xfail(strict=True, reason="Known honest loss (OVN-1218 S2 adversary hc_half_para1): "
+                   "the claim splitter cuts a near-copy at 'and a', so the piece asserting 'two' is "
+                   "refused once the source's continued figure is unread. CEILING named in "
+                   "spelled_quantity_ok. Upgrade: read the claim's run from the unsplit sentence.")
+def test_near_copy_stating_the_full_figure_passes(tmp_path):
+    source = ("During the long winter season the northern cooperative trained and certified two and a "
+              "half thousand new pilots across its regional depots.")
+    report = gate(tmp_path, {"S1": source + FILLER},
+                  "During the long winter season, the northern cooperative trained and certified two and "
+                  "a half thousand new pilots across its depots [S1].\n")
+    assert report["gate"] == "PASS", report

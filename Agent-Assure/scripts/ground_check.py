@@ -5771,12 +5771,6 @@ _SPELLED_RUN_CONNECTORS: frozenset[str] = frozenset({"and", "to", "or", "point"}
 # a relational endpoint phrase is (_is_quantity_token), a branch this change
 # does not touch. Direction of a missing member (D-69): an unlisted magnitude
 # word splits a run, which is main's behaviour, never a new acceptance.
-# CEILING: "two and a half thousand" -> "two" and "two score" -> "two" still
-# ground (as on main). Reading "half"/"score" into the SOURCE run was tried and
-# removed: the claim splitter cuts a draft at "and a", so a verbatim honest
-# copy ("served two and a half years in office") became the fragment "two"
-# and was refused. Upgrade path: read the claim's run from the unsplit draft
-# sentence, so both sides see the same run.
 _SPELLED_RUN_WORDS: frozenset[str] = _SPELLED_NUMBER_WORDS | frozenset({
     "lakh", "lakhs", "crore", "crores",
 })
@@ -5826,6 +5820,28 @@ def _spelled_quantity_phrases(text: str) -> tuple[str, ...]:
     return _spelled_runs(_tokenize(_strip_citations(text)))
 
 
+# CEILING: only these explicit multiplier continuations are recognized; other
+# constructions can still split a source number. Tokenization also discards
+# punctuation, which can cause a refusal across punctuation. Upgrade: parse
+# source number expressions with offsets and carry them into matching.
+_MULTIPLIER_CONTINUATION_RE = _re.compile(
+    r"^([a-z]+) (?:and (?:a|an|one) (?:half|quarter) (?:thousands?|hundreds?|millions?|billions?"
+    r"|trillions?|lakhs?|crores?)|score)(?: |$)",
+    _re.ASCII,
+)
+
+
+def _source_spelled_runs(stream: list[str]) -> frozenset[str]:
+    """Remove continued number runs from existing source runs; never add one."""
+    original = frozenset(_spelled_runs(stream))
+    filtered = list(stream)
+    for i, token in enumerate(stream):
+        if token in _SPELLED_RUN_WORDS and _MULTIPLIER_CONTINUATION_RE.match(
+                " ".join(stream[i:i + 5])):
+            filtered[i] = "\ue024"
+    return original & frozenset(_spelled_runs(filtered))
+
+
 def spelled_quantity_ok(
     claim: Claim, sources: list[RetrievedSource]
 ) -> bool:
@@ -5869,7 +5885,19 @@ def spelled_quantity_ok(
     # CEILING: a spelled bound ("up to fifty") is refused against a spelled
     # range ("forty to fifty"), while the digit form grounds (Error-A,
     # recoverable). Upgrade path: carry the range ends of a spelled run.
-    runs = [frozenset(_spelled_runs(stream)) for stream in streams]
+    runs: list[frozenset[str]] = []
+    for source, stream in zip(sources, streams):
+        filtered = _source_spelled_runs(stream)
+        original = frozenset(_spelled_runs(stream))
+        # CEILING: a near-copy that states the whole figure ("two and a half
+        # thousand new pilots across its depots") is cut by the claim splitter at
+        # "and a", so its first piece asserts only "two" and is refused here
+        # (honest loss, OVN-1218 adversary hc_half_para1). Upgrade: read the
+        # claim's run from the unsplit draft sentence.
+        if filtered != original and _claim_contained_verbatim(
+                _tokenize(_strip_citations(claim.text)), [source]):
+            filtered = original
+        runs.append(filtered)
     for phrase in phrases:
         needle = " " + phrase + " "
         if not any(needle in j and phrase in r for j, r in zip(joined, runs)):
@@ -8736,6 +8764,12 @@ def _reader_text(claims: list[Claim], position: int,
 R3_NO_SUPPLIER = "no_structure_supplies_a_predicate"
 
 
+# Invisible or blank characters an author can put beside a list marker: format
+# (Cf), combining marks (Mn, e.g. U+034F, U+FE0F) and spaces (Zs); U+2800 (braille
+# blank, a symbol) is added explicitly. Structural view only; refusal only.
+_MARKER_GAP_CATEGORIES: frozenset[str] = frozenset({"Cf", "Mn", "Zs"})
+
+
 def r3_uncomposed(
     claims: list[Claim],
     store: dict[str, RetrievedSource],
@@ -8759,11 +8793,26 @@ def r3_uncomposed(
     for position, claim in enumerate(claims):
         working_claims = claims
         if not _r3_in_scope(working_claims, position, table_cells):
-            # Only add refusals for quoted lists: never change the supplier or
+            # Only add refusals for quoted or format-marked lists: never change
             # scope calculation for claims already handled by R3.
             # CEILING: lazy quote continuations lack this prefix; upgrade to
             # composing along a parsed Markdown tree.
             unquoted = _re.sub(r"^\s*(?:>\s*)+", "", claim.text)
+            # Remove format characters only around the marker in this temporary
+            # structural view. The authored claim is still the grounded text.
+            start = len(unquoted) - len(unquoted.lstrip())
+            marker_start = start
+            while marker_start < len(unquoted) and unicodedata.category(unquoted[marker_start]) in _MARKER_GAP_CATEGORIES:
+                marker_start += 1
+            marker = _re.match(r"(?:[-*+\u2022]|\d+[.)])", unquoted[marker_start:])
+            if marker:
+                marker_end = marker_start + marker.end()
+                end = marker_end
+                while end < len(unquoted) and (unicodedata.category(unquoted[end]) in _MARKER_GAP_CATEGORIES
+                                               or unquoted[end] == "\u2800"):
+                    end += 1
+                gap = " " if end > marker_end and not unquoted[end:end + 1].isspace() else ""
+                unquoted = unquoted[:start] + unquoted[marker_start:marker_end] + gap + unquoted[end:]
             if unquoted == claim.text or not _is_list_item_text(unquoted):
                 continue
             working_claims = list(claims)
