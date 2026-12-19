@@ -2,7 +2,11 @@
 name = "agent-assure"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["syntok", "pyyaml"]
+dependencies = [
+    "syntok",
+    "pyyaml",
+    "markdown-it-py==4.3.0",
+]
 
 [project.optional-dependencies]
 # Kept for back-compat with documented `uv sync --extra dev`; the canonical
