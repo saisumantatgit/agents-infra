@@ -244,5 +244,7 @@ diagnostic-only or NO-GO. Conversely, if real prose paraphrases rarely, flip to 
 ## Approval Block
 
 Prepared by: Claude (draft)      Date: 2026-12-18
-Sai ruling Q1 (lift / diagnostic): ______   Q3 (slogan): ______   Error-B bound accepted: ______
+Sai ruling Q1 (lift / diagnostic): LIFT, Option 4 (per-claim grounded_via=T3_NLI tag), default OFF until
+calibrated on ~150 Sai-labelled pairs (Sai, 2026-12-19, "all approved as recommended"; register D-182)
+Q3 (slogan): ______   Error-B bound accepted: ______
 Approved / Modified / Rejected: ______   Signature/date: ______

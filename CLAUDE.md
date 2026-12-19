@@ -207,7 +207,9 @@ uv run python -m calibration.run_calibration   # sweep + LOO + emit CR (module f
 
 1. **LLM inside the grounding path** ("just have a model check paraphrase"). →
    Nothing under `ground_check.py` may call an LLM. Paraphrase is the T3 NLI tier
-   (local DeBERTa, fail-closed, Phase 2b) — and even that never *creates* a PASS.
+   (local DeBERTa, non-generative, Phase 2b, unbuilt). Sai ruled LIFT (TDR-002 Q1,
+   D-182): T3 may flip UNGROUNDED→GROUNDED and so CAN create a PASS — tagged
+   `grounded_via=T3_NLI`, default OFF until calibrated on Sai-labelled pairs.
 2. **Silent fallback on malformed input** (skip a bad JSONL line, default a field).
    → Raise with the offending line/key; the store is audit evidence.
 3. **Trading Error-B for Error-A** while tuning. → Minimize Error-A subject to
