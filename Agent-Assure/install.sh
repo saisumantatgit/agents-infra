@@ -32,8 +32,9 @@ echo "Provisioning virtual environment (.venv) and installing runtime deps..."
 # and a user who can verify their own install is the point. Cost is ~5 pure-
 # Python packages. To ship a leaner end-user env instead, change this line to
 # `uv sync --no-dev` — that is Sai's call (Escalation #4), see register D-07.
-# COMMENT ONLY: this note changed no behaviour; the command below is untouched.
-uv sync >/dev/null 2>&1 || uv pip install syntok pyyaml >/dev/null 2>&1
+# The fallback pins markdown-it-py + mdurl: ground_check imports markdown_it (R1,
+# PR #71). Without them the sanity check below fails loudly on that import.
+uv sync >/dev/null 2>&1 || uv pip install syntok pyyaml markdown-it-py==4.3.0 mdurl==0.1.2 >/dev/null 2>&1
 
 # 2. Sanity check — the engine, the hook, and the gate's deps all import.
 echo "Verifying the engine, hook, and dependencies import..."
