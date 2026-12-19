@@ -3,7 +3,7 @@
 GOAL: by morning a writer's honest numbered lists are no longer refused for their own list numbers, and a user
 whose `uv sync` fails is told why, both as reviewed PRs ready for Sai's GO.
 
-Status: PROPOSED (§0, awaiting Sai's AGREED). Hard stop 03:00 IST 2026-12-20. Budget 5M Claude new tokens
+Status: AGREED by Sai 2026-12-19 (D-183); cron 9568c36b. Hard stop 03:00 IST 2026-12-20. Budget 5M Claude new tokens
 (output + cache creation, each message counted once by message id), ceiling 6M; Codex measured separately.
 Tick 20 min. MERGE RULE: never merge; PRs only; Sai's explicit GO per PR. #69 held.
 Docs branch: overnight-2026-12-19 (worktree ~/vibe-coding/Agents/ai-overnight-1219).
