@@ -1,0 +1,40 @@
+ev_one_half_thou             main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_hyph_half                 main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_digit_half                main=FAIL:UNVERIFIED_NUMBER                   branch=FAIL:UNVERIFIED_NUMBER                   
+ev_three_score               main=FAIL:UNVERIFIED_NUMBER                   branch=FAIL:UNVERIFIED_NUMBER                   
+ev_twoscore                  main=FAIL:UNVERIFIED_NUMBER                   branch=FAIL:UNVERIFIED_NUMBER                   
+ev_and_an_half               main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_half_thou_pl              main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_a_half_lakhs              main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_crores                    main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_trillion                  main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_dozen                     main=FAIL:UNVERIFIED_NUMBER                   branch=FAIL:UNVERIFIED_NUMBER                   
+ev_score_cap                 main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_score_hyph                main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_half_comma                main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_half_ten_thou             main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_quarter                   main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_threequarter              main=FAIL:UNVERIFIED_NUMBER                   branch=FAIL:UNVERIFIED_NUMBER                   
+ev_gross                     main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_half_k                    main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+ev_score_of                  main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_nbsp_half                 main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_zwsp_score                main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_shy_score                 main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_halfdot                   main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_fullwidth                 main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_turk_i_score              main=PASS:GROUNDED                            branch=FAIL:UNVERIFIED_NUMBER                   LOSS
+ev_claimtwo_digit            main=FAIL:UNVERIFIED_NUMBER                   branch=FAIL:UNVERIFIED_NUMBER                   
+fb_trunc                     main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+hp_years                     main=PASS:GROUNDED/GROUNDED                   branch=PASS:GROUNDED/GROUNDED                   
+hp_million                   main=FAIL:GROUNDED/UNGROUNDED                 branch=FAIL:GROUNDED/UNGROUNDED                 
+hp_thou                      main=FAIL:UNGROUNDED/GROUNDED                 branch=FAIL:UNVERIFIED_NUMBER/GROUNDED          
+hp_score                     main=FAIL:UNGROUNDED                          branch=FAIL:UNVERIFIED_NUMBER                   
+hp_fourscore                 main=FAIL:UNGROUNDED/GROUNDED                 branch=FAIL:UNVERIFIED_NUMBER/GROUNDED          
+hp_cite_mid                  main=PASS:GROUNDED/GROUNDED                   branch=PASS:GROUNDED/GROUNDED                   
+hp_turk                      main=FAIL:UNGROUNDED/GROUNDED                 branch=FAIL:UNVERIFIED_NUMBER/GROUNDED          
+hp_turk2                     main=PASS:GROUNDED/GROUNDED                   branch=PASS:GROUNDED/GROUNDED                   
+cr_trillion_dotless          main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+cr_trillion_dotted           main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+cr_score_dotless             main=PASS:GROUNDED                            branch=PASS:GROUNDED                            
+cr_ligature                  main=PASS:GROUNDED                            branch=PASS:GROUNDED                            

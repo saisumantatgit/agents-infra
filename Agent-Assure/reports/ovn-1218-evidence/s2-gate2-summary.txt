@@ -1,0 +1,11 @@
+tree 584ebd9b71e09c6511e6a3f8860e623d5be4905d head 224560d
+red_on_main exit=1 25 failed, 33 passed, 1 xfailed in 4.63s
+suite exit=0 2080 passed, 2 skipped, 149 xfailed in 195.96s (0:03:15)
+gold 6215b526d03147295b003d7ccb0d171f
+error_b_corpus exit=0
+error_b_corpus_v2 exit=0
+error_b_corpus_v3 exit=0
+error_a_corpus exit=0
+usage_genres exit=0
+?? tests/usage_genres/BASELINE.md
+DONE
